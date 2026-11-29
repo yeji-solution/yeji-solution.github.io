@@ -2769,15 +2769,20 @@
 <script defer src="/inquiry.js?v=20261029-device-1"></script>
 <style>
 /* Latest certification and consistent credential badges */
-.co-cert { padding: 20px 16px; gap: 12px; }
+.co-cert { position: relative; container-type: inline-size; flex-wrap: wrap; padding: 20px 16px; gap: 12px; }
 .co-cert-logo { width: 42px; height: 42px; font-size: 24px; }
 .co-cert-latest { border-color: #80c9a0; background: linear-gradient(145deg, #f0fbf4, #fff 80%); box-shadow: 0 4px 18px rgba(0,120,60,.08); }
-.credential-new { display: inline-block; flex-shrink: 0; background: #087a42; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 9px; font-weight: 800; line-height: 1.5; letter-spacing: .06em; animation: credential-glow 2.8s ease-in-out infinite; }
-.co-cert-latest .co-cert-body { width: 100%; container-type: inline-size; }
-.co-cert-latest .co-cert-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-.co-cert-latest .co-cert-type { font-size: clamp(0.6875rem, 5.5cqi, 0.8125rem); letter-spacing: -0.01em; white-space: nowrap; }
+.credential-new { position: absolute; top: 12px; right: 12px; flex-shrink: 0; background: #087a42; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 9px; font-weight: 800; line-height: 1.5; letter-spacing: .06em; animation: credential-glow 2.8s ease-in-out infinite; }
+.co-cert-body { container-type: inline-size; }
+.co-cert-type { font-size: clamp(0.6875rem, 5.5cqi, 0.8125rem); letter-spacing: -0.01em; white-space: nowrap; }
+@container (max-width: 279px) {
+  .co-cert-body { flex-basis: 100%; }
+}
 @keyframes credential-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(8,122,66,0); } 50% { box-shadow: 0 0 0 4px rgba(8,122,66,.14); background: #139653; } }
-@media (min-width: 721px) and (max-width: 1000px) { .co-cert { flex-direction: column; } }
+@media (max-width: 320px) {
+  #credentials .wrap { padding-inline: 14px; }
+  #credentials .cred-official { padding-inline: 12px; }
+}
 @media (prefers-reduced-motion: reduce) { .credential-new { animation: none; } }
 </style>
 <style>
@@ -3110,19 +3115,16 @@
         NAVER <strong>공식 인증 마케터</strong>
       </div>
       <p class="co-sub">
-        검색·디스플레이에 이어 애드부스트까지, 네이버 공식 인증으로 운영 역량을 검증받았습니다. 애드부스트 인증 시험이 시작된 2026년 11월 2일, 개시 첫날 취득했습니다.
+        검색·디스플레이에 이어 애드부스트까지, 네이버 공식 인증으로 운영 역량을 검증받았습니다.<br>
+        애드부스트 인증 시험이 시작된 2026년 11월 2일, 개시 첫날 취득했습니다.
       </p>
 
       <div class="co-grid">
         <div class="co-cert co-cert-latest">
+          <div class="co-cert-logo">N</div>
+          <span class="credential-new">NEW</span>
           <div class="co-cert-body">
-            <div class="co-cert-heading">
-              <div class="co-cert-logo">N</div>
-              <div>
-                <span class="credential-new">NEW</span>
-                <div class="co-cert-name">NAVER Ads Expert</div>
-              </div>
-            </div>
+            <div class="co-cert-name">NAVER Ads Expert</div>
             <div class="co-cert-type">네이버 애드부스트(ADVoost) 광고 인증</div>
             <div class="co-cert-meta">
               <div><b>인증번호</b>261102413FNGPA</div>
