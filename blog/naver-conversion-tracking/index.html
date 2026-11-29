@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BG8T024P56"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BG8T024P56');
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#FFFFFF" />
+<title>전환 추적이 틀리면 광고비를 헛쓴다 — 제대로 세팅하는 법 · YEJI SOLUTION</title>
+<meta name="description" content="ROAS가 나쁘게 보이는 계정의 상당수는 전환 추적이 틀렸습니다. 스마트스토어 자동 설치, 자사몰 프리미엄 로그분석 스크립트, NaPm 파라미터 유실처럼 실제로 새는 지점과 진단 순서를 정리했습니다." />
+<meta name="author" content="이명수" />
+<link rel="canonical" href="https://yeji-solution.github.io/blog/naver-conversion-tracking/" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://yeji-solution.github.io/blog/naver-conversion-tracking/" />
+<meta property="og:title" content="전환 추적이 틀리면 광고비를 헛쓴다 — 제대로 세팅하는 법" />
+<meta property="og:description" content="스마트스토어와 자사몰의 전환 추적 세팅, 실제로 누락이 생기는 지점, 숫자를 검증하는 순서." />
+<meta property="og:image" content="https://yeji-solution.github.io/og/naver-conversion-tracking.png" />
+<meta property="og:site_name" content="YEJI SOLUTION" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://yeji-solution.github.io/og/naver-conversion-tracking.png" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2300C73C'/><rect x='26' y='56' width='13' height='20' rx='3' fill='white'/><rect x='44' y='42' width='13' height='34' rx='3' fill='white'/><rect x='62' y='28' width='13' height='48' rx='3' fill='white'/></svg>" />
+<link rel="stylesheet" href="/blog/blog.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "전환 추적이 틀리면 광고비를 헛쓴다 — 제대로 세팅하는 법",
+  "description": "ROAS가 나쁘게 보이는 계정의 상당수는 전환 추적이 틀린 경우입니다. 스마트스토어와 자사몰의 세팅 방법, 누락이 생기는 지점, 검증 순서를 정리했습니다.",
+  "datePublished": "2026-11-28",
+  "dateModified": "2026-11-28",
+  "author": { "@id": "https://yeji-solution.github.io/#person" },
+  "publisher": { "@type": "Organization", "name": "YEJI SOLUTION" },
+  "mainEntityOfPage": "https://yeji-solution.github.io/blog/naver-conversion-tracking/",
+  "image": "https://yeji-solution.github.io/og-image.png"
+}
+</script>
+<script type="application/ld+json">
+{ "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://yeji-solution.github.io/"},{"@type":"ListItem","position":2,"name":"인사이트","item":"https://yeji-solution.github.io/blog/"},{"@type":"ListItem","position":3,"name":"전환 추적이 틀리면 광고비를 헛쓴다 — 제대로 세팅하는 법","item":"https://yeji-solution.github.io/blog/naver-conversion-tracking/"}] }
+</script>
+<script defer src="/inquiry.js?v=20261029-device-1"></script>
+<link rel="icon" href="/brand/mark.svg?v=3" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/brand/favicon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png?v=3">
+<link rel="stylesheet" href="/brand/header.css?v=2">
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="person-brand" href="/about/" rel="author"><span><strong>이명수</strong> <small>마케터</small></span></a>
+    <nav class="nav-menu">
+      <a href="/#results">성과</a>
+      <a href="/#philosophy">왜 다른가</a>
+      <a href="/blog/" class="is-current">인사이트</a>
+      <a href="/#contact" class="nav-cta">무료 진단 신청</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article>
+    <div class="article-head">
+      <a class="back-link" href="/blog/">← 인사이트 목록</a>
+      <div class="post-meta">
+        <span class="post-tag naver">NAVER</span>
+        <span class="post-date">2026.11.28</span>
+        <span class="post-read">읽는 데 10분</span>
+      </div>
+      <h1>전환 추적이 틀리면<br>광고비를 헛쓴다 — 제대로 세팅하는 법</h1>
+      <p class="lead">ROAS가 나쁘게 '보이는' 계정의 상당수는 실제로는 전환 추적이 틀린 경우입니다. 판단의 근거가 되는 숫자가 틀리면 그 위에서 내리는 결정이 전부 틀어집니다. 스마트스토어와 자사몰의 세팅 방법, 실제로 누락이 생기는 지점, 검증 순서를 정리했습니다.</p>
+      <div class="byline"><a class="author-link" href="/about/" rel="author">이명수 마케터</a> · NAVER Ads Expert 검색·디스플레이·애드부스트 인증 · 누적 관리 광고비 50억+ · 2026.11 내용 검토</div>
+    </div>
+
+    <div class="article-body">
+      <p>광고 최적화는 결국 <strong>숫자를 보고 판단</strong>하는 일입니다. 그런데 전환 추적이 잘못돼 있으면 실제로 잘 팔리는 키워드가 '성과 없음'으로 잡혀 꺼지고, 반대로 전환이 과다 집계되면 손해 구간에 예산이 몰립니다. 키워드 하나를 잘못 끄는 것보다 훨씬 비싼 실수입니다.</p>
+      <p>그래서 새 계정을 받으면 매출 그래프보다 전환 추적부터 확인합니다. 이 글은 그때 보는 항목과, 실제로 문제가 생기는 지점을 정리한 것입니다.</p>
+
+      <h2>전환 추적이 틀어지면 생기는 일</h2>
+      <p>예를 들어 이런 일이 벌어집니다.</p>
+      <ul>
+        <li>결제 완료 페이지가 아닌 주문 완료 페이지에 스크립트가 붙어, 무통장 입금 전에 닫은 주문도 전환으로 잡힙니다. 전환매출이 실제보다 커집니다.</li>
+        <li>간편결제로 넘어가면서 도메인이 바뀌는 구간에서 추적 파라미터가 끊깁니다. 그 결제수단의 매출이 통째로 사라집니다.</li>
+        <li>여러 캠페인이 같은 주문에 기여했는데 한쪽에만 잡히거나, 반대로 양쪽에 다 잡힙니다.</li>
+        <li>환불·취소가 전환매출에 반영되지 않아, 실제로는 남지 않은 매출로 ROAS를 계산합니다.</li>
+      </ul>
+      <p>네 가지 모두 <strong>광고를 잘못 운영한 게 아니라 숫자가 틀린 것</strong>입니다. 이 상태에서 예산을 늘리거나 줄이면, 맞는 방향으로 움직여도 결과가 반대로 보입니다.</p>
+
+      <h2>스마트스토어·브랜드스토어: 신청만 하면 되는 경우</h2>
+      <p>스마트스토어와 브랜드스토어는 스크립트를 심지 않아도 됩니다. 네이버가 스토어와 연동해 주기 때문입니다.</p>
+      <ol>
+        <li>네이버애즈에서 [도구 &gt; 전환 추적 관리 &gt; 웹사이트]로 이동해 <strong>[+ 전환 추적 신청]</strong>을 누릅니다.</li>
+        <li>스마트스토어·브랜드스토어 비즈채널을 선택하고 전환 추적 기간을 설정합니다.</li>
+        <li>신청과 동시에 상태가 <strong>'설치 완료'</strong>로 바뀝니다. 별도 작업이 필요하지 않습니다.</li>
+        <li>캠페인 설정에서 이 전환 추적 대상을 선택합니다. 이 단계를 빠뜨리면 추적이 설치돼 있어도 그 캠페인 성과에는 전환이 잡히지 않습니다.</li>
+      </ol>
+      <p>여기서 자주 놓치는 것이 <strong>랜딩 URL의 도메인과 전환 추적 대상의 도메인이 일치해야 한다</strong>는 조건입니다. 스마트스토어 주소가 아닌 별도 자사몰 도메인으로 광고를 걸면서 전환 추적 대상은 스마트스토어로 잡아 두면, 클릭은 잡히고 구매는 잡히지 않습니다. 전환 추적 대상은 그 사이트를 대표하는 최상위 도메인으로 등록하는 것이 원칙입니다.</p>
+
+      <h2>자사몰: 스크립트를 직접 심는 경우</h2>
+      <p>자사몰은 검색광고의 <strong>프리미엄 로그분석</strong>으로 추적합니다. 순서는 세 단계입니다.</p>
+      <ol>
+        <li><strong>네이버공통키(사이트 식별자)를 받습니다.</strong> 로그분석 서비스를 신청하면 영업일 기준 1~2일 뒤 발급됩니다. [도구 &gt; 프리미엄 로그 분석 &gt; 서비스 사용 현황]의 네이버공통키 열에서 확인하거나, 신청할 때 적은 메일로 받습니다.</li>
+        <li><strong>공통 스크립트를 모든 페이지에 넣습니다.</strong> wcslog.js를 불러오고, 사이트 식별자를 지정하고, 쿠키 도메인을 설정한 뒤 페이지뷰를 보냅니다. 쿠키 도메인은 보통 최상위 도메인을 넣지만, 같은 도메인 안에서 하위 경로로 다른 사이트를 운영한다면 그 경로까지 포함해야 합니다.</li>
+        <li><strong>전환 지점에 전환 이벤트를 넣습니다.</strong> 구매라면 전환 유형을 purchase로 지정하고 <strong>전환 가치(결제 금액)를 반드시 함께 보냅니다.</strong> 전환 가치가 없으면 전환수는 잡혀도 전환매출과 ROAS는 비어 보입니다.</li>
+      </ol>
+      <p>구매 이벤트를 넣을 때 실무에서 걸리는 지점이 몇 가지 있습니다.</p>
+      <ul>
+        <li>금액에는 <strong>배송비를 빼는 것</strong>을 권장합니다. 배송비까지 넣으면 전환매출이 실제 상품 매출보다 커집니다.</li>
+        <li>주문번호를 전환 ID로 넣어 두면 나중에 중복 집계를 확인하기 쉽습니다.</li>
+        <li>상품명에 작은따옴표나 큰따옴표가 들어가면 스크립트가 깨질 수 있습니다. 상품명에서 따옴표를 제거하거나 다른 문자로 바꿔야 합니다.</li>
+        <li>이벤트는 버튼을 누른 시점이 아니라 <strong>행동이 실제로 완료된 시점</strong>에 실행합니다. 장바구니 담기 버튼 클릭에 걸어 두면, 담기지 않은 클릭도 전환으로 잡힙니다.</li>
+      </ul>
+      <p>네이버 전환 스크립트에는 용도가 정해진 24종의 전환 유형과 사용자 정의 10종이 있습니다. 구매 외에 회원가입·장바구니·신청 등을 함께 심어 두면, 구매까지 이어지지 않는 구간을 나눠 볼 수 있습니다. 다만 처음부터 다 심을 필요는 없습니다. 구매와 장바구니 두 개만 정확히 심는 것이 열 개를 어설프게 심는 것보다 낫습니다.</p>
+
+      <h2>가장 흔한 누락 네 가지</h2>
+      <p>설치 자체는 했는데 숫자가 안 맞는 경우, 원인은 대개 아래 네 가지 중 하나입니다.</p>
+      <ul>
+        <li><strong>NaPm 파라미터 유실</strong> — 캠페인에 전환 추적을 설정하면 소재 URL 뒤에 추적용 파라미터가 자동으로 붙습니다. 그런데 랜딩 페이지에서 URL 디코딩이 일어나거나 리다이렉트가 걸리면 이 파라미터가 사라집니다. 그러면 그 경로로 들어온 구매는 광고 성과로 잡히지 않습니다. 리다이렉트가 꼭 필요하다면 파라미터가 유지되도록 처리해야 합니다.</li>
+        <li><strong>도메인 불일치</strong> — 전환 추적 대상과 랜딩 도메인이 다르면 추적되지 않습니다. 광고를 여러 도메인으로 보낸다면 도메인별로 정리해야 합니다.</li>
+        <li><strong>구·신 스크립트 혼용</strong> — 네이버는 같은 사이트에서 신 스크립트와 구 스크립트가 같은 종류의 전환을 보내면 중복 집계를 막기 위해 한쪽을 걸러 냅니다. 문제는 이 필터링이 <strong>영구적</strong>이라는 점입니다. 테스트 중 신 스크립트로 장바구니 전환을 한 번 보내면, 그 뒤로 구 스크립트의 장바구니 전환은 계속 걸러집니다. 되돌리는 방법이 없습니다. 그래서 테스트할 때는 전환 유형 이름 앞에 test_를 붙여 실제 유형과 섞이지 않게 합니다.</li>
+        <li><strong>결제 흐름 밖으로 나가는 구간</strong> — 간편결제, 앱 결제, 외부 PG로 넘어갔다가 돌아오는 구간에서 추적이 끊기는 경우가 있습니다. 결제수단별로 한 번씩 실제 주문을 넣어 보고, 그 주문이 광고 리포트에 잡히는지 확인하는 것이 가장 빠릅니다.</li>
+      </ul>
+
+      <div class="callout">
+        <div class="callout-ttl">전환 추적 점검 체크리스트</div>
+        <ul class="key-list">
+          <li>캠페인에 전환 추적 대상이 실제로 설정돼 있는가</li>
+          <li>랜딩 URL 도메인과 전환 추적 대상 도메인이 같은가</li>
+          <li>결제 완료 페이지에서 구매 이벤트가 실행되는가 (결제수단별로 확인)</li>
+          <li>구매 이벤트에 전환 가치(금액)가 들어가는가</li>
+          <li>광고 리포트 전환수와 실제 주문수가 비슷한가</li>
+          <li>취소·환불이 전환매출에 반영되는 기준을 알고 있는가</li>
+        </ul>
+      </div>
+
+      <h2>숫자를 검증하는 순서</h2>
+      <p>설치가 끝났다면 이제 숫자를 맞춰 볼 차례입니다. 저는 아래 순서로 확인합니다.</p>
+      <ol>
+        <li><strong>같은 기간, 같은 기준으로 비교합니다.</strong> 광고 리포트의 전환수와 쇼핑몰 관리자 화면의 주문수를 같은 날짜 범위로 놓습니다. 리포트는 전일 데이터가 아직 확정되지 않았을 수 있으므로 마감된 날짜로 비교합니다.</li>
+        <li><strong>전환 기여 기간을 확인합니다.</strong> 클릭 후 며칠 안의 구매를 그 광고의 성과로 볼지가 설정돼 있습니다. 이 기간이 길면 광고 성과가 부풀고, 짧으면 누락됩니다. 상품의 구매 주기(고민 기간)에 맞춰야 합니다.</li>
+        <li><strong>차이의 방향을 봅니다.</strong> 리포트가 주문보다 많으면 중복 집계나 취소 미반영, 적으면 파라미터 유실이나 도메인 불일치를 먼저 의심합니다. 방향만 알아도 절반은 찾은 것입니다.</li>
+        <li><strong>한 건씩 따라갑니다.</strong> 최근 주문 한 건을 골라 광고 클릭 → 랜딩 → 결제까지 실제 경로를 재현합니다. 이때 광고 미리보기나 실제 기기로 접속해 파라미터가 끝까지 살아 있는지 봅니다.</li>
+      </ol>
+      <p>오차가 5~10% 안쪽이면 대개 정상 범위입니다. 취소·반품 반영 시점, 쿠키 차단, 다른 유입 경로와의 중복 기여 때문에 완전히 일치하지는 않습니다. 문제는 오차가 20%를 넘거나, 특정 결제수단·특정 기기에서만 통째로 빠지는 경우입니다.</p>
+
+      <h2>자동입찰과 ADVoost 쇼핑은 전환 데이터로 학습합니다</h2>
+      <p>2026년에는 전환 추적이 "보고서용"이 아니라 <strong>광고 운영의 재료</strong>가 됐습니다. 파워링크 자동입찰은 예산 내 클릭 향상을 목표로 하고, 쇼핑검색광고 쇼핑몰 상품형의 자동입찰과 ADVoost 쇼핑은 전환 가치 최대화를 목표로 합니다. ADVoost 쇼핑은 1주 이내에 유효한 전환 가치를 가진 구매 완료 전환이 30건 있어야 학습이 완료 상태가 됩니다.</p>
+      <p>즉 전환 가치가 제대로 전달되지 않으면, 자동입찰은 어느 상품이 이익을 남기는지 모른 채 입찰합니다. 추적이 틀린 상태에서 ADVoost 쇼핑을 켜면 학습 자체가 잘못된 방향으로 진행됩니다. 그래서 제가 ADVoost 쇼핑을 제안할 때 가장 먼저 확인하는 것이 전환 추적 상태입니다.</p>
+
+      <h2>이명수 마케터의 1:1 점검 기준</h2>
+      <p>계정을 넘겨받은 첫날 하는 일은 정해져 있습니다. 매출을 보기 전에 숫자가 맞는지부터 확인합니다.</p>
+      <ul>
+        <li>캠페인마다 <strong>전환 추적 대상</strong>이 설정돼 있는지 목록으로 확인합니다. 하나라도 비어 있으면 그 캠페인의 성과는 신뢰하지 않습니다.</li>
+        <li>최근 30일 광고 리포트의 전환수·전환매출을 쇼핑몰 주문 데이터와 나란히 놓습니다. 차이가 20%를 넘으면 추적 복구가 첫 번째 과제입니다.</li>
+        <li>결제수단별로 주문 1건씩 테스트합니다. 특히 간편결제와 모바일 앱 결제를 따로 봅니다.</li>
+        <li>구매 이벤트에 전환 가치가 들어가는지 확인합니다. 전환수만 있고 전환매출이 비어 있으면 자동입찰이 쓸 재료가 없습니다.</li>
+        <li>자사몰이면 구·신 스크립트가 섞여 있지 않은지 확인합니다. 섞여 있으면 한쪽으로 통일하는 계획을 먼저 세웁니다.</li>
+        <li>여기까지 통과한 뒤에야 키워드와 입찰가를 봅니다. 순서를 바꾸면 같은 진단을 두 번 하게 됩니다.</li>
+      </ul>
+      <p>추적이 맞는지 스스로 확인하기 어렵다면, 광고 리포트의 전환수와 실제 주문수가 얼마나 다른지만 알려 주세요. <a href="/question/">광고 고민 한 가지 남기기</a>로 남겨 주시면 어디부터 확인할지 정리해 답변드립니다.</p>
+
+      <div class="article-cta">
+        <h3>지금 운영 중인 네이버 광고,<br>어디가 막혔는지 무료로 진단받아 보세요.</h3>
+        <p>신청 후 3영업일 내 직접 연락드립니다. 계정과 운영 조건을 확인한 뒤 점검 범위와 순서를 말씀드리겠습니다.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="/#contact">무료 진단 신청하기</a>
+          <a class="btn-ghost" href="https://open.kakao.com/o/sPhekaQi" target="_blank" rel="noopener">카카오 1:1 상담</a>
+        </div>
+      </div>
+    </article>
+
+  <!-- topic-cluster:start -->
+  <nav class="topic-cluster" aria-label="네이버 광고 가이드">
+    <div class="tc-head">
+      <span class="tc-tag naver">네이버 광고 가이드</span>
+      <p class="tc-desc">검색광고 구조·품질지수·전환 추적까지 순서대로 읽어보세요.</p>
+    </div>
+    <ul class="tc-list">
+        <li><a href="/blog/naver-search-ad-roas/">네이버 검색광고 ROAS가 떨어질 때 확인할 5가지</a></li>
+        <li><a href="/blog/naver-shopping-vs-powerlink/">네이버 쇼핑검색광고 vs 파워링크, 뭘 먼저 해야 할까</a></li>
+        <li><a href="/blog/naver-quality-index/">쇼핑광고와 파워링크, 노출 점검 기준의 차이</a></li>
+        <li><a href="/blog/naver-keyword-structure/">네이버 검색광고, 광고 그룹·키워드 구조부터 다시 짜야 하는 이유</a></li>
+    </ul>
+    <a class="tc-all" href="/blog/">인사이트 전체 보기 →</a>
+  </nav>
+  <!-- topic-cluster:end -->
+
+
+  <section class="more-posts">
+    <div class="mp-ttl">관련 인사이트</div>
+    <div class="post-list">
+      <a class="post-card" href="/blog/naver-search-ad-roas/"><div class="post-meta"><span class="post-tag naver">NAVER</span><span class="post-date">2026.06.10</span></div><h2>네이버 검색광고 ROAS가 떨어질 때 확인할 5가지</h2><div class="post-more">자세히 읽기 →</div></a>
+      <a class="post-card" href="/blog/naver-shopping-vs-powerlink/"><div class="post-meta"><span class="post-tag naver">NAVER</span><span class="post-date">2026.11.28</span></div><h2>네이버 쇼핑검색광고 vs 파워링크, 뭘 먼저 해야 할까</h2><div class="post-more">자세히 읽기 →</div></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand-name"><span class="accent-n">YEJI</span> SOLUTION</div>
+    <p class="footer-tagline">네이버·지그재그 광고 운영.<br>상담부터 성과 보고까지 직접 맡습니다.</p>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/#results">성과 사례</a>
+      <a href="/blog/">인사이트</a>
+      <a href="/#contact">무료 진단 신청</a>
+      <a href="https://open.kakao.com/o/sPhekaQi" target="_blank" rel="noopener">카카오 상담</a>
+      <a href="/privacy.html">개인정보 처리방침</a>
+    </div>
+    <div class="footer-copy">© 2026 이명수 · YEJI SOLUTION</div>
+  </div>
+</footer>
+
+<script defer src="/blog/blog.js?v=20261023-toc-2"></script>
+</body>
+</html>
