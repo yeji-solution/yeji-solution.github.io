@@ -57,7 +57,7 @@
   "alternateName": ["이명수 마케터", "마케터 이명수"],
   "givenName": "이명수",
   "jobTitle": "네이버·지그재그 퍼포먼스 마케터",
-  "description": "네이버·지그재그 광고 계정을 상담부터 세팅·운영·성과 보고까지 1:1로 직접 운영하는 퍼포먼스 마케터. 2020년부터 7년째이며 누적 관리 광고비 50억+·누적 운영 브랜드 1,000+. 예지솔루션(네이버·지그재그 공식 대행사) 소속이며 NAVER Ads Expert 공식 인증(검색·디스플레이·ADVoost, 2026 발급)과 검색광고마케터 1급·구글 GAIQ·SNS광고마케터 1급을 보유.",
+  "description": "네이버·지그재그 광고 계정을 상담부터 세팅·운영·성과 보고까지 1:1로 직접 운영하는 퍼포먼스 마케터. 2020년부터 광고를 운영하고 있습니다. 예지솔루션(네이버·지그재그 공식 대행사) 소속이며 NAVER Ads Expert 공식 인증(검색·디스플레이·ADVoost, 2026 발급)과 검색광고마케터 1급·구글 GAIQ·SNS광고마케터 1급을 보유.",
   "knowsAbout": ["네이버 검색광고", "네이버 쇼핑검색광고", "네이버 파워링크", "네이버 ADVoost", "네이버 GFA 디스플레이 광고", "지그재그 광고", "ROAS 최적화", "광고 계정 진단"],
   "hasOccupation": {
     "@type": "Occupation",
@@ -201,7 +201,7 @@
       "name": "계약 기간은 어떻게 되나요? 중간에 해지가 가능한가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "공식 대행사 구조라 계약 기간 자체가 없습니다. 언제든 해지하실 수 있고, 위약금이나 별도 조건도 없습니다. 광고비 외 추가 청구도 없습니다. 효과가 있으면 자연스럽게 길어지고, 없으면 즉시 정리하실 수 있는 구조입니다."
+        "text": "네이버·지그재그 공식 대행 운영은 별도 약정 기간이나 해지 위약금 없이 진행합니다. 다른 매체의 조건은 상담에서 안내합니다."
       }
     },
     {
@@ -209,7 +209,7 @@
       "name": "수수료는 어떻게 되나요? 대행 비용이 따로 발생하나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "별도 대행 비용은 없습니다. 네이버·지그재그 공식 파트너사 구조로 운영되기 때문에 광고주는 광고비만 집행하면 됩니다. 수수료는 매체에서 정산되는 구조라 광고주에게 추가 청구가 발생하지 않습니다. 관리비·세팅비 항목 자체가 없습니다."
+        "text": "네이버·지그재그 공식 대행 운영에는 별도 관리비나 세팅비가 없습니다. 다른 매체의 비용은 상담에서 안내합니다."
       }
     }
   ]
@@ -1323,24 +1323,6 @@
     background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.16);
     color: rgba(255,255,255,0.86);
   }
-  @keyframes badge-glow {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.68; }
-  }
-  .cta .urgency-badge.slot-available {
-    background: rgba(0,199,60,0.22); border-color: rgba(0,199,60,0.62);
-    color: #5eea7e; animation: none;
-  }
-  .cta .urgency-badge.slot-available::before { background: #5eea7e; }
-  .cta .urgency-badge.slot-limited {
-    background: rgba(255,63,126,0.22); border-color: rgba(255,63,126,0.62);
-    color: #ff8ab8; animation: none;
-  }
-  .cta .urgency-badge.slot-limited::before { background: #ff8ab8; }
-  .cta .urgency-badge.slot-closed {
-    background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.18);
-    color: rgba(255,255,255,0.50); animation: none;
-  }
   .cta .form-or { color: rgba(255,255,255,0.6); }
   .cta .form-or::before, .cta .form-or::after { background: rgba(255,255,255,0.22); }
   .cta .cta-note { color: rgba(255,255,255,0.55); }
@@ -1960,45 +1942,6 @@
     .cta h2 { font-size: clamp(24px, 6vw, 32px); }
   }
 
-  /* ===== URGENCY BADGE ===== */
-  .urgency-badge {
-    display: flex; width: fit-content; align-items: center; gap: 7px;
-    padding: 7px 16px;
-    background: rgba(255,63,126,0.07);
-    border: 1px solid rgba(255,63,126,0.22);
-    border-radius: 999px;
-    font-size: 13px; font-weight: 700;
-    color: var(--zigzag-dark);
-    margin: 0 auto 20px;
-  }
-  .urgency-badge::before {
-    content: ''; width: 7px; height: 7px; border-radius: 50%;
-    background: var(--zigzag); flex-shrink: 0;
-    animation: pulse-dot 2s ease-in-out infinite;
-  }
-  .urgency-badge.slot-available {
-    background: rgba(0,199,60,0.10); border-color: rgba(0,199,60,0.35); color: var(--naver-dark);
-  }
-  .urgency-badge.slot-available::before { background: var(--naver); }
-  .urgency-badge.slot-limited {
-    background: rgba(255,63,126,0.10); border-color: rgba(255,63,126,0.35); color: var(--zigzag-dark);
-  }
-  .urgency-badge.slot-limited::before { background: var(--zigzag); }
-  .urgency-badge.slot-closed {
-    background: rgba(139,146,160,0.12); border-color: rgba(139,146,160,0.3); color: var(--text-sub);
-  }
-  .urgency-badge.slot-closed::before { background: var(--text-dim); animation: none; }
-  .urgency-badge {
-    display: grid; grid-template-columns: 7px minmax(0, 1fr);
-    column-gap: 9px; row-gap: 2px; align-items: center;
-    max-width: 100%; border-radius: 14px; text-align: left;
-  }
-  .urgency-badge::before {
-    grid-column: 1; grid-row: 1;
-  }
-  .slot-cap, .slot-status { grid-column: 2; }
-  .slot-cap { font-weight: 800; line-height: 1.35; }
-  .slot-status { font-size: 12px; font-weight: 600; line-height: 1.45; }
   .form-process {
     display: flex; gap: 0; margin-bottom: 20px;
     border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
@@ -2805,39 +2748,18 @@
 #contact .contact-access{text-align:center;font-size:11px;color:#52617a;line-height:1.8}
 #contact .contact-access summary{display:list-item;list-style-position:inside;cursor:pointer;min-height:32px;padding:5px 0;text-decoration:underline;text-underline-offset:3px}
 #contact .contact-access p{text-align:left;background:#f5f7fb;padding:12px;border-radius:8px;margin-top:5px}
-#contact .contact-capacity{font-size:11px;line-height:1.8;text-align:center;color:#5a677d;margin:16px 0 0}
 #contact :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #2563eb;outline-offset:4px}
 #contact .form-success{max-width:none;margin:0;background:#fff;border:1px solid #b7d7cc;border-radius:24px;padding:36px;text-align:center}
 #contact .form-success p{line-height:1.9}
 #contact .form-success a{display:inline-block;margin-top:20px;text-decoration:underline;line-height:1.8;font-size:13px;color:#31518a}
 #contact .form-prefill{background:#eef4ff;color:#243e6a}
 @media(max-width:1000px){#contact .contact-grid{gap:32px}#contact .form-card{padding:25px}}
-@media(max-width:760px){#contact.contact-redesign{padding:52px 0}#contact .contact-grid{display:flex;flex-direction:column;gap:22px}#contact .contact-intro{display:contents}#contact .contact-eyebrow{order:0;margin:0}#contact h2{order:1;font-size:clamp(23px,7.1vw,28px);margin:0}#contact .contact-desktop-break{display:none}#contact .contact-form-column{order:3;width:100%}#contact .contact-benefits{order:5;margin:4px 0 0;gap:16px}#contact .contact-owner{order:6;margin:0}#contact .form-card{padding:24px 20px;border-radius:20px}#contact .form-card h3{font-size:21px}#contact .form-card .form-sub{margin-bottom:22px}#contact .form-row.row2{grid-template-columns:1fr}#contact .form-consent{gap:9px}#contact .form-more>summary{font-size:12px}#contact .contact-capacity{font-size:11px}}
+@media(max-width:760px){#contact.contact-redesign{padding:52px 0}#contact .contact-grid{display:flex;flex-direction:column;gap:22px}#contact .contact-intro{display:contents}#contact .contact-eyebrow{order:0;margin:0}#contact h2{order:1;font-size:clamp(23px,7.1vw,28px);margin:0}#contact .contact-desktop-break{display:none}#contact .contact-form-column{order:3;width:100%}#contact .contact-benefits{order:5;margin:4px 0 0;gap:16px}#contact .contact-owner{order:6;margin:0}#contact .form-card{padding:24px 20px;border-radius:20px}#contact .form-card h3{font-size:21px}#contact .form-card .form-sub{margin-bottom:22px}#contact .form-row.row2{grid-template-columns:1fr}#contact .form-consent{gap:9px}#contact .form-more>summary{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#contact *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 #contact .form-more>summary::before{color:#31518a}
 </style>
 <style>
-/* Capacity notices aligned with the site's blue and navy palette */
-#contact #urgencyBadge{
- display:grid;grid-template-columns:minmax(0,1fr);row-gap:4px;column-gap:0;
- width:fit-content;max-width:100%;padding:12px 15px;
- background:#eaf0fa;color:#243e6a;border:1px solid #d2deef;border-left:3px solid #526e9a;
- border-radius:10px;box-shadow:none;text-align:left;
-}
-#contact #urgencyBadge.slot-available,#contact #urgencyBadge.slot-limited,#contact #urgencyBadge.slot-closed{
- background:#eaf0fa;color:#243e6a;border-color:#d2deef;border-left-color:#526e9a;
-}
-#contact #urgencyBadge::before{display:none;animation:none}
-#contact #urgencyBadge .slot-cap{grid-column:1;color:#52617a;font-size:12px;font-weight:500;line-height:1.5}
-#contact #urgencyBadge .slot-status{grid-column:1;color:#243e6a;font-size:13px;font-weight:700;line-height:1.6}
-#contact #urgencyBadge{width:100%;margin:0 0 22px;padding:11px 14px;border-radius:9px}
-@media(max-width:760px){#contact #urgencyBadge .slot-cap{font-size:11px}#contact #urgencyBadge .slot-status{font-size:12px}#contact #urgencyBadge{padding:10px 12px;margin-bottom:20px}}
-</style>
-<style>
-/* One static capacity notice style; reading content precedes the final inquiry. */
-#contact #urgencyBadge,
-#contact #urgencyBadge::before{animation:none;transition:none;opacity:1}
 #insights{background:#fff;border-top:1px solid #e3e9f2;border-bottom:1px solid #e3e9f2}
 #insights .insight-card{background:#f8fafd}
 </style>
@@ -2892,23 +2814,8 @@
   margin:12px 0 0; max-width:50ch;
   font-size:15px; line-height:1.75; color:#B9C7DD; word-break:keep-all;
 }
-.oc-stats{
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
-  position:relative; z-index:1;
-  max-width:420px; margin:20px 0 0; padding:0; list-style:none;
-}
-.oc-stats li{padding-right:12px; min-width:0;}
-.oc-stats li + li{padding-left:12px; border-left:1px solid rgba(150,180,255,.18);}
-.oc-stats b{
-  display:block; color:#FFFFFF;
-  font-size:clamp(23px,2.4vw,29px); font-weight:800; line-height:1.1; letter-spacing:-.045em;
-  font-variant-numeric:tabular-nums;
-}
-.oc-stats b span{font-size:.56em; letter-spacing:-.01em; margin-left:1px; color:#7EE0A4;}
-.oc-stats em{
-  display:block; margin-top:7px; font-style:normal;
-  font-size:12.5px; font-weight:600; line-height:1.45; color:#A6B6CE; letter-spacing:.005em;
-}
+.oc-scope{margin:16px 0 0;padding-left:1.25em;color:#dce8f9;font-size:14px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;}
+.oc-scope li + li{margin-top:5px;}
 .oc-credit{
   margin:20px 0 0; font-size:12.5px; font-weight:700; line-height:1.5;
   color:#9FB3D3; letter-spacing:.005em;
@@ -2922,10 +2829,6 @@
 @media (max-width: 640px) {
   .owner-card{grid-template-columns:minmax(0,1fr); gap:10px; border-radius:22px;}
   .oc-copy{padding-block:24px 0;}
-  .oc-stats{padding-top:16px; border-top:1px solid rgba(150,180,255,.22);}
-  .oc-stats li{padding-right:8px;}
-  .oc-stats li + li{padding-left:8px;}
-  .oc-stats em{font-size:11px;}
   .oc-photo{justify-self:center; width:clamp(150px, 58%, 225px);}
 }
 </style>
@@ -3035,6 +2938,22 @@
   .hero-terms dd { font-size: clamp(22px, 2.4vw, 30px); }
 }
 </style>
+<style>
+.featured-cases{padding:clamp(28px,5vw,56px) 0;background:#f5f8fd;border-block:1px solid #e0e7f2;}
+.featured-cases h2{margin:0 0 14px;color:#1d3153;font-size:clamp(21px,2.8vw,27px);letter-spacing:-.04em;}
+.featured-cases-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.featured-case{display:block;padding:15px clamp(14px,2vw,20px);border:1px solid #d9e3f2;border-radius:12px;background:#fff;color:#203657;text-decoration:none;word-break:keep-all;overflow-wrap:anywhere;}
+.featured-case:hover{border-color:#6685b8;background:#fafdff;text-decoration:none;}
+.featured-case:focus-visible{outline:3px solid #2563eb;outline-offset:3px;}
+.featured-case h3{margin:0;font-size:13px;font-weight:700;line-height:1.4;}
+.featured-case p{margin:5px 0 8px;color:#52617a;font-size:13px;line-height:1.5;}
+.featured-metric{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;}
+.featured-metric span{color:#52617a;font-size:12px;}
+.featured-metric strong{color:#193b70;font-size:clamp(17px,2vw,22px);font-variant-numeric:tabular-nums;}
+.featured-case-target{scroll-margin-top:84px;}
+.rc-context{margin:8px 0 0;color:var(--text-sub);font-size:12px;line-height:1.6;word-break:keep-all;}
+@media(max-width:620px){.featured-cases-grid{grid-template-columns:1fr;gap:8px;}.featured-case{padding-block:11px;}}
+</style>
 <link rel="stylesheet" href="/brand/header.css?v=2">
 </head>
 <body>
@@ -3101,16 +3020,16 @@
       <h2>숫자로 보는 운영 경험</h2>
       <dl>
         <div>
-          <dt>마케팅 경력</dt>
+          <dt>광고 운영 경력<br>(2020년부터)</dt>
           <dd>7<span>년차</span></dd>
         </div>
         <div>
-          <dt>누적 관리 광고비</dt>
-          <dd>50<span>억+</span></dd>
+          <dt>네이버 공식 인증</dt>
+          <dd>3<span>종</span></dd>
         </div>
         <div>
-          <dt>누적 운영 브랜드</dt>
-          <dd>1,000<span>+</span></dd>
+          <dt>공개 운영 사례</dt>
+          <dd>12<span>건</span></dd>
         </div>
       </dl>
       <dl class="hero-terms">
@@ -3127,7 +3046,25 @@
           <dd>0<span>원</span></dd>
         </div>
       </dl>
-      <p class="hero-fee-note">네이버·지그재그는 광고비만 부담 · 관리비·위약금 0원</p>
+      <p class="hero-fee-note">첫 리포트는 계정 인계 후 7일 이내<br>관리비 0원은 네이버·지그재그 공식 대행 기준</p>
+    </div>
+  </div>
+</section>
+
+<section class="featured-cases" aria-labelledby="featured-cases-title">
+  <div class="wrap">
+    <h2 id="featured-cases-title">대표 운영 사례</h2>
+    <div class="featured-cases-grid">
+      <a class="featured-case" href="#case-naver-sport">
+        <h3>네이버 검색광고 · 헬스·스포츠용품 <span aria-hidden="true">↗</span></h3>
+        <p>상품별로 광고 그룹을 다시 구성</p>
+        <div class="featured-metric"><span>광고수익률</span><strong>596% → 1,009%</strong></div>
+      </a>
+      <a class="featured-case" href="#case-zigzag-fashion">
+        <h3>지그재그 · 여성패션 <span aria-hidden="true">↗</span></h3>
+        <p>타깃을 세분화하고 소재와 예산을 조정</p>
+        <div class="featured-metric"><span>전환매출</span><strong>4.40억 원 → 8.46억 원</strong></div>
+      </a>
     </div>
   </div>
 </section>
@@ -3140,7 +3077,7 @@
     <div class="section-head">
       <span class="eyebrow dual">CREDENTIALS</span>
       <h2 class="compact-title">공식 인증과 파트너십</h2>
-      <p class="section-sub">네이버 검색광고·디스플레이 공식 인증서를 공개합니다.</p>
+      <p class="section-sub">네이버 검색광고·디스플레이·애드부스트 공식 인증서를 확인할 수 있습니다.</p>
     </div>
 
     <!-- NAVER OFFICIAL CERTIFICATION (위계 최상위) -->
@@ -3205,7 +3142,7 @@
       </div>
 
       <div class="co-note">
-        ※ 네이버 광고 인증 페이지에서 <strong>인증번호를 직접 조회</strong>할 수 있습니다.
+        각 인증서에서 발급일과 유효기간을 확인할 수 있습니다.
       </div>
     </div>
 
@@ -3287,7 +3224,7 @@
       <p class="section-sub">네이버·지그재그·에이블리·쿠팡·오늘의집 사례를 매체별로 볼 수 있습니다.</p>
     </div>
 
-    <p class="result-method"><strong>수치 기준</strong><span class="sentence">ROAS는 전환매출을 광고비로 나눈 값입니다.</span><span class="sentence">전환매출은 광고를 통해 기록된 매출로, 전체 매출과 다릅니다.</span></p>
+    <p class="result-method"><strong>수치 기준</strong><span class="sentence">ROAS는 전환매출을 광고비로 나눈 값입니다.</span><span class="sentence">전환매출은 광고를 통해 기록된 매출입니다.</span><span class="sentence">카드의 연도는 운영 시점이며, 수치는 운영 조정 전후를 비교한 값입니다.</span></p>
 
     <!-- 플랫폼 필터 탭 -->
     <div class="result-filter" role="tablist" aria-label="플랫폼별 성과 필터">
@@ -3307,14 +3244,15 @@
       </div>
       <div class="result-grid">
 
-        <div class="result-card" id="case-naver-sport" data-featured="1">
+        <div class="result-card featured-case-target" id="case-naver-sport" data-featured="1">
           <div class="rc-header">
             <span class="rc-tag n">NAVER</span>
             <span class="rc-cat">헬스 · 스포츠용품</span>
             <span class="rc-period">2025 하반기</span>
           </div>
           <div class="rc-title"><span class="mobile-line">광고 그룹을 재설계하고</span> <span class="mobile-line">전환이 높은 상품에 예산을 배분했습니다.</span></div>
-          <p class="rc-detail"><span class="mobile-line">상품별 성과를 볼 수 있도록 그룹 구조를 정리하고,</span> <span class="mobile-line">전환이 확인된 상품에 예산을 옮긴 사례입니다.</span></p>
+          <p class="rc-detail">상품별 성과를 추적할 수 있게 광고 그룹을 나누고, 전환이 확인된 상품으로 예산을 재배분했습니다.</p>
+          <p class="rc-context">전후 집계 구간과 총 광고비는 미공개입니다.</p>
           <div class="rc-approach">
             <span class="rc-chip">광고 그룹 구조 재설계</span>
             <span class="rc-chip">고전환 상품 집중 배분</span>
@@ -3400,14 +3338,15 @@
       </div>
       <div class="result-grid">
 
-        <div class="result-card" data-featured="2">
+        <div class="result-card featured-case-target" id="case-zigzag-fashion" data-featured="2">
           <div class="rc-header">
             <span class="rc-tag z">지그재그</span>
             <span class="rc-cat">여성패션</span>
             <span class="rc-period">2025년</span>
           </div>
           <div class="rc-title"><span class="mobile-line">타깃을 세분화하고</span> <span class="mobile-line">소재와 예산 배분을 조정했습니다.</span></div>
-          <p class="rc-detail"><span class="mobile-line">타깃별 반응을 나눠 확인하고 소재와 예산을 조정한 뒤,</span> <span class="mobile-line">전환매출이 4.40억 원에서 8.46억 원으로 증가했습니다.</span></p>
+          <p class="rc-detail">타깃을 나눠 반응을 확인하고, 타깃별로 소재를 다변화하며 예산을 확대했습니다.</p>
+          <p class="rc-context">전후 집계 구간과 총 광고비는 미공개입니다.</p>
           <div class="rc-approach">
             <span class="rc-chip">타깃 세그먼트 세분화</span>
             <span class="rc-chip">소재 다변화</span>
@@ -3718,12 +3657,12 @@
     <div class="owner-card" id="ownerCard">
       <div class="oc-copy">
         <h3 class="oc-title">이명수 <span class="oc-nb">마케터</span></h3>
-        <p class="oc-lead">상담한 계정을 제가 직접 세팅하고 운영합니다. 무엇을 왜 바꿨는지, 다음에는 무엇을 확인할지 리포트로 공유합니다.</p>
+        <p class="oc-lead">상담한 계정을 제가 직접 세팅하고 운영합니다.</p>
         <p class="oc-credit">네이버 공식 인증 마케터 · 예지솔루션</p>
-        <ul class="oc-stats">
-          <li><b>7<span>년차</span></b><em>광고 운영 경력</em></li>
-          <li><b>50<span>억+</span></b><em>누적 관리 광고비</em></li>
-          <li><b>1,000<span>+</span></b><em>누적 운영 브랜드</em></li>
+        <ul class="oc-scope">
+          <li>캠페인과 광고 그룹 구조 설계</li>
+          <li>매체에 맞는 키워드·타깃·소재 점검</li>
+          <li>성과에 따른 입찰가와 예산 조정</li>
         </ul>
       </div>
       <figure class="oc-photo">
@@ -3743,29 +3682,29 @@
       </div>
       <div class="story-cell">
         <div class="num">차이 02</div>
-        <h3>빠른 성과 점검</h3>
-        <p><span class="sentence">동시에 운영하는 계정 수를 제한합니다.</span><span class="sentence"><span class="mobile-line">주간 리포트 외에도 ROAS·CTR·전환수에 변화가 보이면</span> <span class="mobile-line">먼저 공유하고 다음 조치를 함께 결정합니다.</span></span></p>
+        <h3>전환 단계별 성과 점검</h3>
+        <p>클릭률, 전환수, 광고수익률을 함께 보고 어느 단계에서 성과가 달라졌는지 살핍니다.</p>
       </div>
       <div class="story-cell">
         <div class="num">차이 03</div>
         <h3>처음부터 직접 운영</h3>
-        <p><span class="sentence">첫 상담부터 매월 리뷰까지 직접 담당합니다.</span><span class="sentence">담당자 변경이나 인수인계로 운영 흐름이 끊기지 않습니다.</span></p>
+        <p><span class="sentence">첫 상담에서 확인한 목표를 바탕으로 계정 설정과 운영을 직접 맡습니다.</span></p>
       </div>
     </div>
 
 </div></div>
 <div class="work-summary"><h3 class="work-summary-title">진단부터 운영까지, 이렇게 진행합니다.</h3>
 <div class="work-overview" aria-label="광고 운영 과정 요약">
-  <article><span class="work-overview-phase">첫 7일</span><h3>현재 상태 진단</h3><p><span class="mobile-line">계정 구조와 성과를 살펴보고,</span> <span class="mobile-line">첫 리포트로 개선 우선순위를 안내합니다.</span></p></article>
+  <article><span class="work-overview-phase">계정 인계 후 첫 7일</span><h3>현재 상태 진단</h3><p><span class="mobile-line">계정 구조와 성과를 살펴보고,</span> <span class="mobile-line">첫 리포트로 개선 우선순위를 안내합니다.</span></p></article>
   <article><span class="work-overview-phase">첫 한 달</span><h3>구조 정리와 테스트</h3><p><span class="mobile-line">키워드·타깃·소재를 점검하고,</span> <span class="mobile-line">반응에 따라 입찰과 예산을 조정합니다.</span></p></article>
-  <article><span class="work-overview-phase">이후 지속 운영</span><h3>결과 공유와 개선</h3><p><span class="mobile-line">주간 보고와 월간 리뷰로</span> <span class="mobile-line">변경 내용과 다음 운영 방향을 함께 확인합니다.</span></p></article>
+  <article><span class="work-overview-phase">이후 지속 운영</span><h3>성과 점검과 최적화</h3><p>성과 흐름을 살피고 반응이 좋은 캠페인에 예산을 재배분합니다.</p></article>
 </div>
 <details class="reading-detail" id="reading-work"><summary><span><strong>광고 운영 과정 자세히 보기</strong><span class="reading-detail-hint">첫 7일 진단부터 장기 운영까지</span></span><span class="reading-detail-icon" aria-hidden="true"></span></summary><div class="reading-detail-body"><section id="work" class="soft">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow z">HOW I WORK</span>
       <h2 class="compact-title">광고 운영 과정</h2>
-      <p class="section-sub"><span class="sentence">계정 인계 후 7일 안에 첫 리포트를 공유합니다.</span> <span class="sentence">그 뒤 매일·매주 어떤 작업을 하는지 보여드립니다.</span></p>
+      <p class="section-sub"><span class="sentence">계정 인계 후 7일 안에 첫 리포트를 공유합니다.</span></p>
     </div>
 
     <div class="timeline">
@@ -3788,7 +3727,7 @@
           <li>구매 의도 키워드 재구성</li>
           <li>썸네일 A/B 테스트 시작</li>
           <li>입찰가 골든존 탐색</li>
-          <li>주간 보고 · 매일 메신저 확인</li>
+          <li>테스트 결과와 전환 성과 점검</li>
         </ul>
       </div>
       <div class="tl">
@@ -3799,7 +3738,7 @@
           <li>(네이버) 시간대 입찰 정교화</li>
           <li>(지그재그) 기획전 선제 진입</li>
           <li>품질지수·CTR 동시 개선</li>
-          <li>월간 성과 리뷰 + 다음달 계획</li>
+          <li>성과 추이를 바탕으로 다음 운영 계획 수립</li>
         </ul>
       </div>
       <div class="tl b">
@@ -4117,7 +4056,7 @@
           </p>
 
           <a href="#contact" class="sim-cta" id="simCtaBtn">내 계정 상황 무료 상담받기</a>
-          <div class="sim-cta-meta">3영업일 내 연락 · 운영 시작 7일 내 첫 리포트</div>
+          <div class="sim-cta-meta">신청 후 3영업일 내 연락 · 계정 인계 후 7일 내 첫 리포트</div>
           <a href="#simOptions" class="sim-refine" id="simRefine" hidden>업종·운영 상태를 선택해 더 구체적으로 보기 ↓</a>
         </div>
       </div>
@@ -4170,15 +4109,15 @@
 <div class="qa">
         <button type="button" class="q" aria-expanded="true" aria-controls="qa-answer-6"><span class="question-copy"><span class="mobile-line">수수료는 어떻게 되나요?</span> <span class="mobile-line">대행 비용이 따로 발생하나요?</span></span></button>
         <div class="a" id="qa-answer-6">
-          <strong>별도 대행 비용은 없습니다.</strong>
-          <p>네이버·지그재그 공식 파트너사 구조로 운영되기 때문에, 광고주는 광고비만 집행하면 됩니다.</p><p>수수료는 매체에서 정산되는 구조라 광고주에게 추가 청구가 발생하지 않습니다.</p><p>관리비·세팅비 항목 자체가 없습니다.</p>
+          <strong>네이버·지그재그 공식 대행 운영에는 별도 관리비나 세팅비가 없습니다.</strong>
+          <p>다른 매체의 비용은 상담에서 안내합니다.</p>
         </div>
       </div>
 <div class="qa">
         <button type="button" class="q" aria-expanded="false" aria-controls="qa-answer-5"><span class="question-copy"><span class="mobile-line">계약 기간은 어떻게 되나요?</span> <span class="mobile-line">중간에 해지가 가능한가요?</span></span></button>
         <div class="a" id="qa-answer-5" hidden>
-          <strong>공식 대행사 구조라 계약 기간 자체가 없습니다.</strong>
-          <p>언제든 해지하실 수 있고, 위약금이나 별도 조건도 없습니다.</p><p>광고비 외 추가 청구도 없습니다.</p><p>효과가 있으면 자연스럽게 길어지고, 없으면 즉시 정리하실 수 있는 구조입니다.</p><p>광고주 입장에서 부담이 가장 적은 형태입니다.</p>
+          <strong>네이버·지그재그 공식 대행 운영은 별도 약정 기간이나 해지 위약금 없이 진행합니다.</strong>
+          <p>다른 매체의 조건은 상담에서 안내합니다.</p>
         </div>
       </div>
 <div class="qa">
@@ -4238,9 +4177,8 @@
       <input type="hidden" name="sim_summary" id="f-sim-summary" value="" />
       <input type="checkbox" name="botcheck" style="display:none;" />
 
-      <div class="urgency-badge" id="urgencyBadge" role="status"><span class="slot-cap">매월 신규 운영은 4팀까지만 맡습니다</span><span class="slot-status">접수 일정 확인 중</span></div>
       <div class="contact-form-label">FREE ACCOUNT CHECK</div><h3>내 광고, 어디서 막히고 있을까요?</h3>
-      <p class="form-sub">연락처를 남겨주시면 3영업일 내 직접 연락드립니다.</p>
+      <p class="form-sub">신청 후 3영업일 내 직접 연락드립니다. 운영 시작일은 상담에서 안내합니다.</p>
       <div class="form-error" id="formError" role="alert" tabindex="-1"></div>
 
       <div class="form-prefill" id="formPrefill" hidden>
@@ -4273,7 +4211,7 @@
             </div>
             <div>
               <label class="form-label" for="f-email">이메일 <span style="color: var(--text-dim); font-weight: 500;">(선택)</span></label>
-              <input class="form-input" type="email" id="f-email" name="email" maxlength="254" autocomplete="email" placeholder="리포트 받을 메일" />
+              <input class="form-input" type="email" id="f-email" name="email" maxlength="254" autocomplete="email" placeholder="연락받을 이메일" />
             </div>
           </div>
 
@@ -4742,7 +4680,7 @@
 <div class="cert-lightbox" id="certLightbox" role="dialog" aria-modal="true" aria-labelledby="certLightboxCaption">
   <div class="cert-lightbox-inner">
     <button type="button" class="cert-lightbox-close" id="certLightboxClose" aria-label="인증서 닫기">×</button>
-    <img class="cert-lightbox-img" id="certLightboxImg" src="" alt="" />
+    <img class="cert-lightbox-img" id="certLightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
     <div class="cert-lightbox-caption" id="certLightboxCaption">
       <span><b>NAVER 공식 인증</b><span id="certLightboxTitle">–</span></span>
       <span style="opacity:0.78;">인증번호로 직접 검증 가능</span>
@@ -5293,44 +5231,6 @@
   }, true);
   window.addEventListener('hashchange', function () { revealTarget(location.hash, true); });
   revealTarget(location.hash, true);
-})();
-</script>
-<!-- 신규 접수 슬롯 표시 -->
-<script>
-(function () {
-  /* 매월 신규 운영은 최대 4팀. 1~7일 4팀, 8~14일 3팀,
-     15~21일 2팀, 22~28일 1팀, 29일~월말 당월 접수 마감. */
-  var dateFormatter = new Intl.DateTimeFormat('ko-KR', {
-    timeZone: 'Asia/Seoul', year: 'numeric', month: 'numeric', day: 'numeric'
-  });
-
-  function updateSlots() {
-    var datePart = {};
-    dateFormatter.formatToParts(new Date()).forEach(function (part) {
-      if (part.type !== 'literal') datePart[part.type] = parseInt(part.value, 10);
-    });
-    var openSlots = Math.max(0, 4 - Math.floor((datePart.day - 1) / 7));
-    var dateLabel = datePart.year + '.' + String(datePart.month).padStart(2, '0') + '.' + String(datePart.day).padStart(2, '0');
-    var nextMonth = datePart.month === 12 ? 1 : datePart.month + 1;
-    var text = openSlots
-      ? datePart.month + '월 접수 가능 ' + openSlots + '팀 · ' + dateLabel + ' 기준'
-      : datePart.month + '월 모집 마감 · ' + nextMonth + '월 시작 일정 상담 가능 · ' + dateLabel + ' 기준';
-    var phase = openSlots === 0 ? 'slot-closed' : openSlots <= 2 ? 'slot-limited' : 'slot-available';
-
-    ['urgencyBadge'].forEach(function (id) {
-      var element = document.getElementById(id);
-      if (!element) return;
-      element.querySelector('.slot-status').textContent = text;
-      element.classList.remove('slot-available', 'slot-limited', 'slot-closed');
-      element.classList.add(phase);
-    });
-
-    // 페이지를 계속 열어 둔 경우에도 한국 시간 자정에 표시를 갱신한다.
-    var nextMidnight = Date.UTC(datePart.year, datePart.month - 1, datePart.day + 1, -9);
-    setTimeout(updateSlots, Math.max(1000, nextMidnight - Date.now()));
-  }
-
-  updateSlots();
 })();
 </script>
 </body>
