@@ -555,7 +555,7 @@
     margin-bottom: 22px; position: relative;
   }
   .co-grid {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 268px), 1fr)); gap: 14px;
     position: relative;
   }
   .co-cert {
@@ -2773,7 +2773,9 @@
 .co-cert-logo { width: 42px; height: 42px; font-size: 24px; }
 .co-cert-latest { border-color: #80c9a0; background: linear-gradient(145deg, #f0fbf4, #fff 80%); box-shadow: 0 4px 18px rgba(0,120,60,.08); }
 .credential-new { display: inline-block; flex-shrink: 0; background: #087a42; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 9px; font-weight: 800; line-height: 1.5; letter-spacing: .06em; animation: credential-glow 2.8s ease-in-out infinite; }
-.co-cert-latest .credential-new { margin-bottom: 8px; }
+.co-cert-latest .co-cert-body { width: 100%; container-type: inline-size; }
+.co-cert-latest .co-cert-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.co-cert-latest .co-cert-type { font-size: clamp(0.6875rem, 5.5cqi, 0.8125rem); letter-spacing: -0.01em; white-space: nowrap; }
 @keyframes credential-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(8,122,66,0); } 50% { box-shadow: 0 0 0 4px rgba(8,122,66,.14); background: #139653; } }
 @media (min-width: 721px) and (max-width: 1000px) { .co-cert { flex-direction: column; } }
 @media (prefers-reduced-motion: reduce) { .credential-new { animation: none; } }
@@ -3113,10 +3115,14 @@
 
       <div class="co-grid">
         <div class="co-cert co-cert-latest">
-          <div class="co-cert-logo">N</div>
           <div class="co-cert-body">
-            <span class="credential-new">NEW</span>
-            <div class="co-cert-name">NAVER Ads Expert</div>
+            <div class="co-cert-heading">
+              <div class="co-cert-logo">N</div>
+              <div>
+                <span class="credential-new">NEW</span>
+                <div class="co-cert-name">NAVER Ads Expert</div>
+              </div>
+            </div>
             <div class="co-cert-type">네이버 애드부스트(ADVoost) 광고 인증</div>
             <div class="co-cert-meta">
               <div><b>인증번호</b>261102413FNGPA</div>
