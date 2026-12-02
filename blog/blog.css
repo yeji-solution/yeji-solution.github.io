@@ -202,7 +202,7 @@ header {
   table-layout: fixed;
 }
 .article-body table.budget-table th:nth-child(1) { width: 20%; }
-.article-body table.budget-table th:nth-child(2) { width: 16%; }
+.article-body table.budget-table th:nth-child(2) { width: 21%; }
 .article-body thead th {
   background: var(--bg-soft); color: var(--text); font-weight: 800;
   text-align: left; padding: 11px 13px; border-bottom: 1px solid var(--line);
