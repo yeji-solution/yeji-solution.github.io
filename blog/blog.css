@@ -199,7 +199,10 @@ header {
   width: 100%; margin: 22px 0; border-collapse: separate; border-spacing: 0;
   font-size: 14.5px; line-height: 1.65; border: 1px solid var(--line);
   border-radius: 12px; overflow: hidden; background: #fff;
+  table-layout: fixed;
 }
+.article-body table.budget-table th:nth-child(1) { width: 20%; }
+.article-body table.budget-table th:nth-child(2) { width: 16%; }
 .article-body thead th {
   background: var(--bg-soft); color: var(--text); font-weight: 800;
   text-align: left; padding: 11px 13px; border-bottom: 1px solid var(--line);
