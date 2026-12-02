@@ -194,6 +194,31 @@ header {
 }
 .key-list { counter-reset: keyitem; }
 
+/* ===== 본문 표 ===== */
+.article-body table {
+  width: 100%; margin: 22px 0; border-collapse: separate; border-spacing: 0;
+  font-size: 14.5px; line-height: 1.65; border: 1px solid var(--line);
+  border-radius: 12px; overflow: hidden; background: #fff;
+}
+.article-body thead th {
+  background: var(--bg-soft); color: var(--text); font-weight: 800;
+  text-align: left; padding: 11px 13px; border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+.article-body tbody td {
+  padding: 12px 13px; border-bottom: 1px solid var(--line);
+  vertical-align: top; color: #20242c;
+}
+.article-body tbody tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 720px) {
+  .article-body table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 13.5px; }
+  .article-body thead th, .article-body tbody td { padding: 10px 11px; }
+  .article-body thead th { white-space: nowrap; }
+  .article-body tbody td { min-width: 108px; }
+  .article-body tbody td:first-child { min-width: 92px; }
+}
+
 /* ===== 글 하단 CTA ===== */
 .article-cta {
   margin: 48px 0 12px; padding: 34px 30px; border-radius: 18px;
