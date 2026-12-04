@@ -2988,16 +2988,13 @@
 #insight-hub {background:var(--bg-band)}
 #insight-hub .hub-grid {grid-template-columns:1fr}
 .hub-grid figure {margin:0;padding:0}
-.hub-screen {padding:clamp(16px,3vw,36px);background:#faf9fd;color:#24223a}
-.hub-bar,.hub-screen header {display:flex;align-items:center;justify-content:space-between;gap:10px}
-.hub-bar {color:#625795;border-bottom:1px solid #ddd7eb;padding-bottom:12px}
-.hub-screen header {position:static;background:transparent;padding:20px 0 14px;font-size:clamp(20px,3vw,28px)}
-.hub-screen header span,.hub-bar span {font-size:14px}
-.hub-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:8px;margin:0}
-.hub-metrics div {background:white;border:1px solid #e0ddec;border-radius:10px;padding:12px}
-.hub-metrics dt {font-size:15px}.hub-metrics dd {margin:5px 0 0;font-size:22px;font-weight:750}
-.hub-screen h4 {margin:20px 0 8px}.hub-screen p {font-size:17px;margin:8px 0}
-.hub-grid small {display:block;padding:8px 16px;text-align:right;color:var(--brand);font-size:14px}
+.hub-grid img {display:block;width:100%;height:auto;border-radius:var(--radius-card) var(--radius-card) 0 0}
+.hub-grid small {display:block;padding:8px 20px;text-align:right;color:var(--brand)}
+.hub-grid figcaption {padding:0 20px 20px}
+.hub-grid figcaption strong {display:block;margin-bottom:5px}
+.hub-actions {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px;margin-top:24px}
+.hub-actions article {border-top:2px solid var(--brand);padding-top:16px}
+.hub-actions h3 {margin:0 0 8px}.hub-actions p,.hub-grid figcaption {margin:0;font-size:17px;line-height:1.7}
 .report-example {margin-top:20px;padding:20px;background:white;border-radius:12px;border-left:4px solid var(--brand-accent)}
 .report-example dl {display:grid;grid-template-columns:auto 1fr;gap:8px 14px}.report-example dt {font-weight:700}.report-example dd {margin:0}
 @media(max-width:720px){.case-panels,.hub-grid {grid-template-columns:1fr}.report-example dl {display:block}.report-example dt:not(:first-child){margin-top:10px}}
@@ -4159,10 +4156,27 @@
 </section>
 
 <!-- Q&A -->
-<section id="insight-hub" aria-labelledby="hub-title"><div class="wrap evidence"><div class="section-head"><h2 id="hub-title">인사이트 허브</h2><p class="section-sub">예지솔루션이 광고 성과와 계약 일정을 점검하는 프로그램입니다. 화면별로 무엇을 확인하고 어떻게 운영에 반영하는지 살펴보세요.</p></div><div class="hub-grid"><figure><a href="/about/assets/hub-preview-summary.png" aria-label="AI 성과 요약 확대"><div class="hub-screen"><div class="hub-bar"><b>인사이트 허브</b><span>예시 데이터</span></div><header><strong>AI 성과 요약</strong><span>최근 7일</span></header><dl class="hub-metrics"><div><dt>광고비</dt><dd>360만 원</dd></div><div><dt>구매 전환</dt><dd>216건</dd></div><div><dt>전환 매출</dt><dd>1,728만 원</dd></div><div><dt>광고 수익률</dt><dd>480%</dd></div></dl><h4>AI 진단 · 종합</h4><p>직전 7일과 광고비는 같고, 구매 매출은 1,296만 원에서 1,728만 원으로 늘었습니다. 광고 수익률은 360%에서 480%로 120%p 올랐습니다.</p><p><b>다음 점검</b>　구매 증가가 특정 상품이나 행사 기간에 집중됐는지 확인합니다.</p></div><small>화면 확대</small></a></figure>
-<figure><a href="/about/assets/hub-preview-gfa.png" aria-label="GFA 소재 점검 확대"><div class="hub-screen"><div class="hub-bar"><b>인사이트 허브</b><span>예시 데이터</span></div><header><strong>GFA 소재 점검</strong><span>최근 7일</span></header><dl class="hub-metrics"><div><dt>비교 소재</dt><dd>2종</dd></div><div><dt>총 광고비</dt><dd>96만 원</dd></div></dl><h4>소재별 구매 비용</h4><p>소재 A　48만 원 집행 · 40건 구매 · 건당 <b>12,000원</b></p><p>소재 B　48만 원 집행 · 20건 구매 · 건당 <b>24,000원</b></p><p><b>다음 점검</b>　구매 비용이 두 배인 소재 B의 문구와 이미지를 검토합니다.</p></div><small>화면 확대</small></a></figure>
-<figure><a href="/about/assets/hub-preview-contracts.png" aria-label="브랜드검색 일정 확대"><div class="hub-screen"><div class="hub-bar"><b>인사이트 허브</b><span>예시 데이터</span></div><header><strong>브랜드검색 일정</strong><span>계약 관리</span></header><dl class="hub-metrics"><div><dt>관리 계약</dt><dd>18건</dd></div><div><dt>7일 내 종료</dt><dd>3건</dd></div></dl><h4>종료 예정 계약</h4><p>예시 브랜드 A　 ·　 D−1</p><p>예시 브랜드 B　 ·　 D−4</p><p>예시 브랜드 C　 ·　 D−6</p><p><b>다음 점검</b>　가장 먼저 종료되는 A부터 연장 일정을 확인합니다.</p></div><small>화면 확대</small></a></figure>
-</div><div class="report-example"><h4>첫 보고서 예시 · 행사 종료 후 소재 점검</h4><dl><dt>발견한 문제</dt><dd>행사가 끝난 뒤에도 할인을 안내하는 소재가 노출됩니다.</dd><dt>먼저 바꿀 항목</dt><dd>행사 배너를 종료하고 평소 판매용 배너로 교체합니다.</dd><dt>다음 확인</dt><dd>교체 전후의 구매 건수와 주문당 광고비를 같은 기간 기준으로 비교합니다.</dd></dl></div></div></section>
+<section id="insight-hub" aria-labelledby="hub-title">
+  <div class="wrap evidence">
+    <div class="section-head">
+      <h2 id="hub-title">인사이트 허브</h2>
+      <p class="section-sub">예지솔루션이 직접 개발한 광고 운영 관리 솔루션입니다. AI가 성과 변화를 짚어 주면 이명수 팀장과 운영팀이 소재 교체와 계약 연장 등 필요한 조치를 판단합니다.</p>
+    </div>
+    <div class="hub-grid">
+      <figure>
+        <a href="/about/assets/insight-hub-monitoring.png" aria-label="인사이트 허브 계약·일정 모니터링 화면 확대">
+          <img src="/about/assets/insight-hub-monitoring.png" width="1043" height="522" loading="lazy" alt="계약 종료 임박, 낙찰·결제 실패, 노출 시작 예정 항목별 알림 기준">
+          <small>화면 확대</small>
+        </a>
+        <figcaption><strong>계약·일정 모니터링</strong>브랜드검색 계약 종료가 가까워지면 후속 계약 여부를 확인하고, 신제품검색 낙찰·결제 실패는 즉시 점검할 항목으로 구분합니다.</figcaption>
+      </figure>
+    </div>
+    <div class="hub-actions">
+      <article><h3>AI 성과 요약</h3><p>광고비와 구매 전환, 광고 수익률의 변화를 함께 살핍니다. 광고비가 늘었는데 구매가 따라오지 않으면 팀이 어느 소재에서 변화가 시작됐는지 확인합니다.</p></article>
+      <article><h3>GFA 소재 효율 점검</h3><p>효율이 떨어진 소재의 최근 7일 추이와 AI 권장 조치를 함께 봅니다. 담당자는 행사 종료나 문구 변경 시점을 대조해 소재를 계속 쓸지, 교체할지 결정합니다.</p></article>
+    </div>
+  </div>
+</section>
 <section id="qa">
   <div class="wrap">
     <div class="section-head">
