@@ -2992,13 +2992,19 @@
 .hub-grid small {display:block;padding:8px 20px;text-align:right;color:var(--brand)}
 .hub-grid figcaption {padding:clamp(16px,3vw,30px);max-width:85ch}.hub-grid figcaption strong {font-size:clamp(20px,3vw,28px)}
 .hub-grid figcaption strong {display:block;margin-bottom:5px}
-#insight-hub {padding-block:0}
+#insight-hub {padding-block:clamp(56px,7vw,100px)}
 #insight-hub .wrap {margin-block:0}
-#insight-hub .section-head {margin-bottom:16px}
+#insight-hub .section-head {margin-bottom:clamp(28px,4vw,48px)}
 #insight-hub img {aspect-ratio:auto}
+.hub-week {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:12px;padding:0 clamp(16px,3vw,30px) 24px}
+.hub-week div {display:grid;gap:5px;background:#f6f6fa;border:1px solid #dedee7;border-radius:14px;padding:18px;color:#262643}
+.hub-week em {font-style:normal;font-size:18px;font-weight:700;color:#14675b}
+.hub-week div:first-child em {color:#554898}
+.hub-week span {color:#56566b;font-size:15px}
+.hub-week strong {font-size:17px}
 #insight-hub figcaption span {font-size:13px;color:var(--text-sub)}
 #insight-hub figcaption p {margin:4px 0 0;font-size:17px}
-#insight-hub .hub-actions {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+#insight-hub .hub-actions {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
 .hub-actions figure:first-child {grid-column:1/-1}
 .hub-actions figure {display:flex;flex-direction:column;overflow:hidden}
 .hub-actions a {display:block;margin-top:auto}
@@ -4167,12 +4173,19 @@
 <section id="insight-hub" aria-labelledby="hub-title">
   <div class="wrap evidence">
     <div class="section-head">
+      <span class="eyebrow dual">INSIGHT HUB</span>
       <h2 id="hub-title">인사이트 허브</h2>
       <p class="section-sub">예지솔루션이 직접 개발한 광고 운영 관리 솔루션입니다. AI가 성과 변화를 짚어 주면 이명수 팀장과 운영팀이 소재 교체와 계약 연장 등 필요한 조치를 판단합니다.</p>
     </div>
     <div class="hub-grid">
       <figure>
-        <figcaption><strong>광고 성과 대시보드 · AI 성과 요약</strong><span>공개용 예시 데이터</span><p>광고비 42,434,751원으로 구매 전환 583건과 전환매출 139,549,396원을 기록했습니다. 전주 대비 광고비는 3.6% 줄었고, 구매 전환은 12.1%, 전환매출은 11.6% 늘었습니다. 광고수익률은 329%로 전주 대비 15.8% 상승했습니다.</p></figcaption>
+        <figcaption><strong>광고 성과 대시보드 · AI 성과 요약</strong><span>공개용 예시 데이터</span><p>지난주보다 광고비를 157만 원 줄이면서 구매 전환은 63건 늘었습니다.</p></figcaption>
+        <div class="hub-week">
+          <div><b>광고비</b><em>▼ 3.6% 감소</em><span>전주 4,400만 원</span><strong>이번 주 4,243만 원</strong></div>
+          <div><b>구매 전환</b><em>▲ 12.1% 증가</em><span>전주 520건</span><strong>이번 주 583건</strong></div>
+          <div><b>전환매출</b><em>▲ 11.6% 증가</em><span>전주 1억 2,500만 원</span><strong>이번 주 1억 3,955만 원</strong></div>
+          <div><b>광고수익률</b><em>▲ 45%p 상승</em><span>전주 284%</span><strong>이번 주 329%</strong></div>
+        </div>
         <a href="/about/assets/insight-hub-summary-scaled.png" aria-label="AI 성과 요약 실제 화면 확대">
           <img src="/about/assets/insight-hub-summary-scaled.png" width="1620" height="578" loading="lazy" alt="상단의 네 가지 성과 지표 아래 왼쪽에 AI 종합 요약, 오른쪽에 매체별 분석이 있는 인사이트 허브 화면">
           <small>성과 대시보드 확대</small>
@@ -4181,8 +4194,8 @@
     </div>
     <div class="hub-grid hub-actions">
 <figure><figcaption class="hub-screen"><strong>계약 종료 알림</strong><p>브랜드검색 계약 2건이 각각 3일, 8일 뒤 종료됩니다. 남은 기간과 연장 진행 상태를 함께 확인합니다.</p></figcaption><a href="/about/assets/hub-contract-demo.png" aria-label="계약 종료 알림 확대"><img loading="lazy" src="/about/assets/hub-contract-demo.png" alt="계약 종료 알림 공개용 운영 화면 예시"><small>화면 확대 보기 ＋</small></a></figure>
-<figure><figcaption class="hub-screen"><strong>소재 효율 점검</strong><p>GFA 소재 2개의 클릭률이 전주보다 낮아졌습니다. 하락 폭이 가장 큰 기획전 배너부터 점검합니다.</p></figcaption><a href="/about/assets/hub-creative-demo.png" aria-label="소재 효율 점검 확대"><img loading="lazy" src="/about/assets/hub-creative-demo.png" alt="소재 효율 점검 공개용 운영 화면 예시"><small>화면 확대 보기 ＋</small></a></figure>
-<figure><figcaption class="hub-screen"><strong>후속 조치</strong><p>네이버 검색 소재의 클릭률이 1.25%에서 0.85%로 떨어졌습니다. 제목을 교체한 뒤 구매 전환까지 추적합니다.</p></figcaption><a href="/about/assets/hub-followup-demo.png" aria-label="후속 조치 확대"><img loading="lazy" src="/about/assets/hub-followup-demo.png" alt="후속 조치 공개용 운영 화면 예시"><small>화면 확대 보기 ＋</small></a></figure>
+<figure><figcaption class="hub-screen"><strong>소재 효율 점검</strong><p>GFA 소재 2개의 클릭률이 전주보다 낮아졌습니다. 기획전 배너는 월요일 1.20%에서 일요일 0.72%로 떨어져 우선 점검합니다.</p></figcaption><a href="/about/assets/hub-creative-demo.png" aria-label="소재 효율 점검 확대"><img loading="lazy" src="/about/assets/hub-creative-demo.png" alt="소재 효율 점검 공개용 운영 화면 예시"><small>화면 확대 보기 ＋</small></a></figure>
+<figure><figcaption class="hub-screen"><strong>후속 조치</strong><p>네이버 검색 소재의 클릭률이 1.25%에서 0.85%로 떨어졌습니다. 수요일에 제목을 교체한 뒤 일별 구매 전환이 3건에서 일요일 11건까지 늘었습니다.</p></figcaption><a href="/about/assets/hub-followup-demo.png" aria-label="후속 조치 확대"><img loading="lazy" src="/about/assets/hub-followup-demo.png" alt="후속 조치 공개용 운영 화면 예시"><small>화면 확대 보기 ＋</small></a></figure>
     </div>
   </div>
 </section>
