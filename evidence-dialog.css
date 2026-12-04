@@ -1,0 +1,23 @@
+#evidence-dialog {box-sizing:border-box;width:min(1040px,95vw);max-width:95vw;max-height:91dvh;margin:auto;padding:0;border:0;border-radius:18px;color:var(--brand);box-shadow:0 24px 90px #15223b40;overflow:auto}
+#evidence-dialog::backdrop {background:rgb(14 24 43 / 70%)}
+#evidence-dialog header {position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px;background:#fff;border-bottom:1px solid var(--line)}
+#evidence-kind {font-size:13px;font-weight:700;color:var(--naver-dark);margin:0 0 4px}
+#evidence-title {font-size:clamp(20px,3vw,30px);line-height:1.25;margin:0}
+.ed-body {padding:20px 24px 24px}
+#evidence-dialog button,.case-open {border:1px solid var(--line-strong);background:#fff;border-radius:9px;padding:9px 13px;min-height:44px;font:inherit;font-weight:700;cursor:pointer;color:var(--brand)}
+.case-open,#evidence-periods button[aria-pressed=true] {background:var(--brand);color:white}
+#evidence-periods,.ed-tools {display:flex;align-items:center;gap:8px;margin:16px 0 8px}.ed-tools {justify-content:space-between;flex-wrap:wrap}
+#evidence-dialog [hidden]{display:none}
+#evidence-summary p {line-height:1.65;margin:4px 0 12px;color:var(--text-sub)}
+#evidence-dialog table {width:100%;border-collapse:collapse;font-size:clamp(13px,2vw,17px);font-variant-numeric:tabular-nums}
+#evidence-dialog th,#evidence-dialog td {text-align:left;padding:9px;border-bottom:1px solid var(--line)}
+#evidence-dialog thead {background:var(--bg-band)}#evidence-dialog td:last-child {font-weight:700;color:var(--naver-dark)}
+.ed-image {overflow:auto;background:var(--bg-soft);border:1px solid var(--line);border-radius:10px}
+.ed-image img {display:block;width:auto;max-width:100%;height:auto;margin:auto}
+.ed-image.is-zoomed img {width:var(--large-width);max-width:none;margin:0}
+body:has(#evidence-dialog[open]) {overflow:hidden}
+@media(max-width:600px){#evidence-dialog header,.ed-body{padding:14px}#evidence-close{flex:none}.ed-tools{font-size:14px}}
+
+#evidence-rows caption {text-align:left;font-weight:700;padding:10px 0}
+#evidence-browse {display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+#evidence-browse button:disabled {opacity:.45;cursor:default}
