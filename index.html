@@ -2990,7 +2990,7 @@
 .hub-grid figure {margin:0;padding:0}
 .hub-grid img {display:block;width:100%;height:auto;border-radius:var(--radius-card) var(--radius-card) 0 0}
 .hub-grid small {display:block;padding:8px 20px;text-align:right;color:var(--brand)}
-.hub-grid figcaption {padding:0 20px 20px}
+.hub-grid figcaption {padding:clamp(16px,3vw,30px);max-width:85ch}.hub-grid figcaption strong {font-size:clamp(20px,3vw,28px)}
 .hub-grid figcaption strong {display:block;margin-bottom:5px}
 .hub-actions {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px;margin-top:24px}
 .hub-actions article {border-top:2px solid var(--brand);padding-top:16px}
@@ -4164,16 +4164,22 @@
     </div>
     <div class="hub-grid">
       <figure>
-        <a href="/about/assets/insight-hub-monitoring.png" aria-label="인사이트 허브 계약·일정 모니터링 화면 확대">
-          <img src="/about/assets/insight-hub-monitoring.png" width="1043" height="522" loading="lazy" alt="계약 종료 임박, 낙찰·결제 실패, 노출 시작 예정 항목별 알림 기준">
-          <small>화면 확대</small>
+        <figcaption><strong>광고 성과 대시보드 · AI 성과 요약</strong>광고비를 쓴 만큼 구매와 매출이 늘었을까요? 위쪽에는 광고비·전환수·전환매출·광고수익률이 나란히 표시됩니다. 바로 아래 ‘AI 요약 · 종합’에서는 직전 기간과 달라진 점을 읽고, 오른쪽 ‘분석’에서 어떤 매체를 먼저 살펴볼지 확인합니다.</figcaption>
+        <a href="/about/assets/insight-hub-summary-private.png" aria-label="AI 성과 요약 실제 화면 확대">
+          <img src="/about/assets/insight-hub-summary-private.png" width="1620" height="578" loading="lazy" alt="상단의 네 가지 성과 지표 아래 왼쪽에 AI 종합 요약, 오른쪽에 매체별 분석이 있는 인사이트 허브 화면">
+          <small>성과 대시보드 확대</small>
         </a>
-        <figcaption><strong>계약·일정 모니터링</strong>브랜드검색 계약 종료가 가까워지면 후속 계약 여부를 확인하고, 신제품검색 낙찰·결제 실패는 즉시 점검할 항목으로 구분합니다.</figcaption>
+      </figure>
+      <figure>
+        <figcaption><strong>계약 관리 · 알림 기준</strong>‘계약 종료 임박’은 브랜드검색 계약을 연장할 시점인지 살피는 항목입니다. ‘낙찰·결제 실패’에 붙은 ‘즉시’ 표시는 담당자가 바로 확인해야 한다는 뜻입니다.</figcaption>
+        <a href="/about/assets/insight-hub-monitoring.png" aria-label="계약 알림 기준표 확대">
+          <img src="/about/assets/insight-hub-monitoring.png" width="1043" height="522" loading="lazy" alt="계약·일정 메뉴를 펼쳤을 때 보이는 계약 종료 임박, 낙찰·결제 실패, 노출 시작 예정의 알림 기준">
+          <small>알림 기준표 확대</small>
+        </a>
       </figure>
     </div>
     <div class="hub-actions">
-      <article><h3>AI 성과 요약</h3><p>광고비와 구매 전환, 광고 수익률의 변화를 함께 살핍니다. 광고비가 늘었는데 구매가 따라오지 않으면 팀이 어느 소재에서 변화가 시작됐는지 확인합니다.</p></article>
-      <article><h3>GFA 소재 효율 점검</h3><p>효율이 떨어진 소재의 최근 7일 추이와 AI 권장 조치를 함께 봅니다. 담당자는 행사 종료나 문구 변경 시점을 대조해 소재를 계속 쓸지, 교체할지 결정합니다.</p></article>
+      <article><h3>소재 교체는 어떻게 판단하나요?</h3><p>팀은 성과 요약에서 변화가 보인 매체를 먼저 살핍니다. GFA 소재 효율 점검에서는 최근 7일 추이와 AI 권장 조치를 확인하고, 행사 종료나 문구 변경 시점과 대조해 소재를 계속 쓸지 결정합니다.</p></article>
     </div>
   </div>
 </section>
