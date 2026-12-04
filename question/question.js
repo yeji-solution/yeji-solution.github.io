@@ -22,6 +22,10 @@
     start: ['지금 집중할 상품이나 판매 목표를 먼저 정해보세요.', '주문을 어떤 경로에서 확인할 수 있는지 살펴보세요.', '처음 시험할 예산과 감당할 수 있는 범위를 정해보세요.']
   };
   var linked = false;
+  var attribution = Object.assign({}, service.attribution);
+  var mailLink = attribution.utm_source === 'mailplug' && /^[a-f0-9]{8}$/.test(attribution.utm_term || '') && Boolean(attribution.batch);
+  if (mailLink && attribution.batch === 'preview') attribution.batch = 'smtp-preview-' + attribution.utm_term;
+  var checking = mailLink;
   var emailInput = document.getElementById('reply-email');
   emailInput.required = false;
   var phoneInput = document.getElementById('reply-phone');
@@ -29,23 +33,23 @@
     var email = emailInput.value.trim(), phone = phoneInput.value.trim();
     // One contact method is enough. Group validation below handles the empty pair.
     emailInput.required = false; phoneInput.required = false;
-    document.getElementById('email-requirement').textContent = phone || linked ? '(선택)' : email ? '(입력됨)' : '(둘 중 하나)';
-    document.getElementById('phone-requirement').textContent = email || linked ? '(선택)' : phone ? '(입력됨)' : '(둘 중 하나)';
+    document.getElementById('email-requirement').textContent = phone || linked || checking ? '(선택)' : email ? '(입력됨)' : '(둘 중 하나)';
+    document.getElementById('phone-requirement').textContent = email || linked || checking ? '(선택)' : phone ? '(입력됨)' : '(둘 중 하나)';
     document.getElementById('reply-help').textContent = linked ? '기존 메일 수신 주소로 답변받을 수 있습니다. 다른 연락처는 선택입니다.' : email ? '이메일로 답변드립니다. 전화번호는 입력하지 않아도 됩니다.' : phone ? '전화번호로 연락드립니다. 이메일은 입력하지 않아도 됩니다.' : '이메일 또는 전화번호 중 한 가지만 남겨주세요.';
   }
   emailInput.addEventListener('input', contactRequirements);
   phoneInput.addEventListener('input', contactRequirements);
   contactRequirements();
-  if (service.attribution.utm_source === 'mailplug' && /^[a-f0-9]{8}$/.test(service.attribution.utm_term || '') && service.attribution.batch) {
+  if (mailLink) {
     document.getElementById('reply-help').textContent = '메일 수신 주소를 확인하고 있습니다. 확인되지 않으면 이메일 또는 전화번호 중 한 가지를 남겨주세요.';
-    fetch(service.api + '/recipient-context', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ attribution: service.attribution }) })
+    fetch(service.api + '/recipient-context', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ attribution: attribution }) })
       .then(function (response) { if (!response.ok) throw new Error('확인 실패'); return response.json(); })
       .then(function (data) {
         linked = data.can_reply_without_email === true;
+        checking = false;
         contactRequirements();
-        document.getElementById('email-requirement').textContent = '(선택)';
         document.getElementById('reply-help').textContent = linked ? '이메일을 생략하면 안내받은 메일 수신 주소로 답변드립니다. 다른 주소로 답변받으려면 입력해주세요.' : '메일 수신 주소를 확인하지 못했습니다. 이메일 또는 전화번호 중 한 가지를 남겨주세요.';
-      }).catch(function () { document.getElementById('reply-help').textContent = '메일 수신 주소를 확인하지 못했습니다. 이메일 또는 전화번호 중 한 가지를 남겨주세요.'; });
+      }).catch(function () { document.getElementById('reply-help').textContent = '접수할 때 메일 수신 주소를 다시 확인합니다.'; });
   }
   service.event('question_view');
   document.querySelectorAll('[data-topic]').forEach(function (button) {
@@ -78,19 +82,19 @@
     var email = emailInput.value.trim();
     var phone = phoneInput.value.trim();
     if (phone && (!/^[+()0-9 .-]{7,30}$/.test(phone) || phone.replace(/\D/g, '').length < 7 || phone.replace(/\D/g, '').length > 15)) { error.textContent = '연락받을 전화번호를 확인해주세요.'; error.hidden = false; phoneInput.focus(); return; }
-    if (!email && !phone && !linked) { error.textContent = '이메일 또는 전화번호 중 한 가지를 남겨주세요.'; error.hidden = false; emailInput.focus(); return; }
+    if (!email && !phone && !linked && !checking) { error.textContent = '이메일 또는 전화번호 중 한 가지를 남겨주세요.'; error.hidden = false; emailInput.focus(); return; }
     var button = form.querySelector('button[type=submit]');
     button.disabled = true; button.textContent = '질문을 전달하고 있습니다…'; form.setAttribute('aria-busy', 'true');
     fetch(service.api + '/questions', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: question, topic: topic, reply_email: email, reply_phone: phone, website: document.getElementById('question-website').value, attribution: service.attribution, tracking: service.tracking ? service.tracking() : {} })
+      body: JSON.stringify({ question: question, topic: topic, reply_email: email, reply_phone: phone, website: document.getElementById('question-website').value, attribution: attribution, tracking: service.tracking ? service.tracking() : {} })
     }).then(function (response) {
       return response.json().then(function (data) { if (!response.ok || !data.ok) throw new Error(data.error || '접수하지 못했습니다. 다시 시도해주세요.'); return data; });
     }).then(function (data) {
       form.hidden = true; form.removeAttribute('aria-busy');
       var success = document.getElementById('success'); success.hidden = false;
       document.getElementById('receipt').textContent = '접수 번호: ' + data.id;
-      document.getElementById('success-message').textContent = phone ? '남겨주신 전화번호로 연락드릴 수 있습니다.' : email ? '남겨주신 이메일로 답변드리겠습니다.' : linked ? '메일 수신 주소와 연결되는지 확인한 뒤 해당 주소로 답변드리겠습니다.' : '답변 주소를 남기지 않으셨습니다. 답변을 받고 싶으시면 접수 번호와 함께 카카오톡으로 알려주세요.';
+      document.getElementById('success-message').textContent = phone ? '남겨주신 전화번호로 연락드릴 수 있습니다.' : email ? '남겨주신 이메일로 답변드리겠습니다.' : '안내 메일을 받으신 주소로 답변드리겠습니다.';
       success.focus();
     }).catch(function (err) {
       error.textContent = (err instanceof TypeError ? '연결이 원활하지 않습니다. 작성한 내용은 유지됩니다. 잠시 후 다시 시도해주세요.' : err.message);
