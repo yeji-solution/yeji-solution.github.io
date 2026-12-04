@@ -2987,14 +2987,17 @@
 .evidence-links {display:flex;gap:20px;flex-wrap:wrap;margin-top:18px}.evidence-links a {color:var(--brand-accent);font-weight:700}
 #insight-hub {background:var(--bg-band)}
 #insight-hub .hub-grid {grid-template-columns:1fr}
-.hub-grid figure {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,40px);margin:0}
-.hub-grid a {display:block;position:relative}
-#insight-hub img {aspect-ratio:auto}
-.hub-grid small {display:block;padding:6px 12px;text-align:right;color:var(--brand);font-size:14px}
-.hub-grid figcaption {font-size:16px;line-height:1.65}
-.hub-grid figcaption strong {font-size:22px}
-.hub-example {padding:12px;background:var(--bg-band);border-radius:10px}
-@media(max-width:720px){.hub-grid figure {grid-template-columns:1fr}}
+.hub-grid figure {margin:0;padding:0}
+.hub-screen {padding:clamp(16px,3vw,36px);background:#faf9fd;color:#24223a}
+.hub-bar,.hub-screen header {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hub-bar {color:#625795;border-bottom:1px solid #ddd7eb;padding-bottom:12px}
+.hub-screen header {position:static;background:transparent;padding:20px 0 14px;font-size:clamp(20px,3vw,28px)}
+.hub-screen header span,.hub-bar span {font-size:14px}
+.hub-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:8px;margin:0}
+.hub-metrics div {background:white;border:1px solid #e0ddec;border-radius:10px;padding:12px}
+.hub-metrics dt {font-size:15px}.hub-metrics dd {margin:5px 0 0;font-size:22px;font-weight:750}
+.hub-screen h4 {margin:20px 0 8px}.hub-screen p {font-size:17px;margin:8px 0}
+.hub-grid small {display:block;padding:8px 16px;text-align:right;color:var(--brand);font-size:14px}
 .report-example {margin-top:20px;padding:20px;background:white;border-radius:12px;border-left:4px solid var(--brand-accent)}
 .report-example dl {display:grid;grid-template-columns:auto 1fr;gap:8px 14px}.report-example dt {font-weight:700}.report-example dd {margin:0}
 @media(max-width:720px){.case-panels,.hub-grid {grid-template-columns:1fr}.report-example dl {display:block}.report-example dt:not(:first-child){margin-top:10px}}
@@ -3121,7 +3124,7 @@
   </div>
 </section>
 
-<section id="insight-hub" aria-labelledby="hub-title"><div class="wrap evidence"><div class="section-head"><h2 id="hub-title">인사이트 허브</h2><p class="section-sub">예지솔루션이 광고 성과와 계약 일정을 점검하는 프로그램입니다. 화면별로 무엇을 확인하고 어떻게 운영에 반영하는지 살펴보세요.</p></div><div class="hub-grid"><figure><a href="/about/assets/insight-hub-summary-private.png" aria-label="AI 성과 요약 프로그램 화면 확대"><img loading="lazy" src="/about/assets/insight-hub-summary-private.png" alt="AI 성과 요약 프로그램 화면"/><small>화면 확대</small></a><figcaption><strong>AI 성과 요약</strong><p>광고비와 구매 매출을 함께 보고, 수익률이 달라진 이유를 찾습니다.</p><p class="hub-example">점검 예시 · 같은 광고비로 수익률이 360%에서 480%로 올랐다면 구매 매출이 늘어난 구간을 확인합니다.</p></figcaption></figure><figure><a href="/about/assets/insight-hub-gfa-private.png" aria-label="GFA 소재 점검 프로그램 화면 확대"><img loading="lazy" src="/about/assets/insight-hub-gfa-private.png" alt="GFA 소재 점검 프로그램 화면"/><small>화면 확대</small></a><figcaption><strong>GFA 소재 점검</strong><p>소재별 구매 비용을 비교해 어떤 배너부터 교체할지 정합니다.</p><p class="hub-example">점검 예시 · 구매 한 건에 A는 12,000원, B는 24,000원이 들었다면 B의 문구와 이미지를 먼저 점검합니다.</p></figcaption></figure><figure><a href="/about/assets/insight-hub-contracts-private.png" aria-label="브랜드검색 일정 프로그램 화면 확대"><img loading="lazy" src="/about/assets/insight-hub-contracts-private.png" alt="브랜드검색 일정 프로그램 화면"/><small>화면 확대</small></a><figcaption><strong>브랜드검색 일정</strong><p>계약 종료일을 확인하고 연장이 필요한 계정의 순서를 정합니다.</p><p class="hub-example">점검 예시 · 계약 18건 중 3건이 이번 주에 끝난다면 해당 계약부터 연장 여부를 확인합니다.</p></figcaption></figure></div><div class="report-example"><h4>첫 보고서 예시 · 행사 종료 후 소재 점검</h4><dl><dt>발견한 문제</dt><dd>행사가 끝난 뒤에도 할인을 안내하는 소재가 노출됩니다.</dd><dt>먼저 바꿀 항목</dt><dd>행사 배너를 종료하고 평소 판매용 배너로 교체합니다.</dd><dt>다음 확인</dt><dd>교체 전후의 구매 건수와 주문당 광고비를 같은 기간 기준으로 비교합니다.</dd></dl></div></div></section>
+
 <div class="experience-credentials">
 
 <!-- CREDENTIALS -->
@@ -4156,6 +4159,10 @@
 </section>
 
 <!-- Q&A -->
+<section id="insight-hub" aria-labelledby="hub-title"><div class="wrap evidence"><div class="section-head"><h2 id="hub-title">인사이트 허브</h2><p class="section-sub">예지솔루션이 광고 성과와 계약 일정을 점검하는 프로그램입니다. 화면별로 무엇을 확인하고 어떻게 운영에 반영하는지 살펴보세요.</p></div><div class="hub-grid"><figure><a href="/about/assets/hub-preview-summary.png" aria-label="AI 성과 요약 확대"><div class="hub-screen"><div class="hub-bar"><b>인사이트 허브</b><span>예시 데이터</span></div><header><strong>AI 성과 요약</strong><span>최근 7일</span></header><dl class="hub-metrics"><div><dt>광고비</dt><dd>360만 원</dd></div><div><dt>구매 전환</dt><dd>216건</dd></div><div><dt>전환 매출</dt><dd>1,728만 원</dd></div><div><dt>광고 수익률</dt><dd>480%</dd></div></dl><h4>AI 진단 · 종합</h4><p>직전 7일과 광고비는 같고, 구매 매출은 1,296만 원에서 1,728만 원으로 늘었습니다. 광고 수익률은 360%에서 480%로 120%p 올랐습니다.</p><p><b>다음 점검</b>　구매 증가가 특정 상품이나 행사 기간에 집중됐는지 확인합니다.</p></div><small>화면 확대</small></a></figure>
+<figure><a href="/about/assets/hub-preview-gfa.png" aria-label="GFA 소재 점검 확대"><div class="hub-screen"><div class="hub-bar"><b>인사이트 허브</b><span>예시 데이터</span></div><header><strong>GFA 소재 점검</strong><span>최근 7일</span></header><dl class="hub-metrics"><div><dt>비교 소재</dt><dd>2종</dd></div><div><dt>총 광고비</dt><dd>96만 원</dd></div></dl><h4>소재별 구매 비용</h4><p>소재 A　48만 원 집행 · 40건 구매 · 건당 <b>12,000원</b></p><p>소재 B　48만 원 집행 · 20건 구매 · 건당 <b>24,000원</b></p><p><b>다음 점검</b>　구매 비용이 두 배인 소재 B의 문구와 이미지를 검토합니다.</p></div><small>화면 확대</small></a></figure>
+<figure><a href="/about/assets/hub-preview-contracts.png" aria-label="브랜드검색 일정 확대"><div class="hub-screen"><div class="hub-bar"><b>인사이트 허브</b><span>예시 데이터</span></div><header><strong>브랜드검색 일정</strong><span>계약 관리</span></header><dl class="hub-metrics"><div><dt>관리 계약</dt><dd>18건</dd></div><div><dt>7일 내 종료</dt><dd>3건</dd></div></dl><h4>종료 예정 계약</h4><p>예시 브랜드 A　 ·　 D−1</p><p>예시 브랜드 B　 ·　 D−4</p><p>예시 브랜드 C　 ·　 D−6</p><p><b>다음 점검</b>　가장 먼저 종료되는 A부터 연장 일정을 확인합니다.</p></div><small>화면 확대</small></a></figure>
+</div><div class="report-example"><h4>첫 보고서 예시 · 행사 종료 후 소재 점검</h4><dl><dt>발견한 문제</dt><dd>행사가 끝난 뒤에도 할인을 안내하는 소재가 노출됩니다.</dd><dt>먼저 바꿀 항목</dt><dd>행사 배너를 종료하고 평소 판매용 배너로 교체합니다.</dd><dt>다음 확인</dt><dd>교체 전후의 구매 건수와 주문당 광고비를 같은 기간 기준으로 비교합니다.</dd></dl></div></div></section>
 <section id="qa">
   <div class="wrap">
     <div class="section-head">
