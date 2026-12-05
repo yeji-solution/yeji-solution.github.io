@@ -87,6 +87,10 @@
     th { width: 38%; }
     .wrap { padding: 0 18px; }
   }
+
+:where(h1, h2, h3, p, li, dd, figcaption) { word-break: keep-all; overflow-wrap: anywhere; }
+:where(h1, h2, h3) { text-wrap: balance; }
+:where(p, figcaption) { text-wrap: pretty; }
 </style>
 <script defer src="/inquiry.js?v=20261029-device-1"></script>
 </head>

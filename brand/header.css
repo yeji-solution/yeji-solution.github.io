@@ -2,3 +2,7 @@
 .person-brand strong { font-size: 21px; font-weight: 800; letter-spacing: -.055em; line-height: 1.2; }
 .person-brand small { margin-inline-start: 4px; font-size: 12px; font-weight: 600; color: #4B5C70; letter-spacing: -.015em; }
 .person-brand:hover strong { color: #176E4C; }
+
+:where(h1, h2, h3, p, li, dd, figcaption) { word-break: keep-all; overflow-wrap: anywhere; }
+:where(h1, h2, h3) { text-wrap: balance; }
+:where(p, figcaption) { text-wrap: pretty; }
