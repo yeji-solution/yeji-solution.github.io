@@ -57,6 +57,8 @@
   }
   function open(title, kind, html, items) {
     field("title").textContent = title;
+    dialog.classList.toggle("hub-preview", kind === "인사이트 허브");
+    zoom.hidden = kind === "인사이트 허브";
     field("kind").textContent = kind;
     field("summary").innerHTML = html;
     sources = items;

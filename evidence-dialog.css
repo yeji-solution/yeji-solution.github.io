@@ -21,3 +21,7 @@ body:has(#evidence-dialog[open]) {overflow:hidden}
 #evidence-rows caption {text-align:left;font-weight:700;padding:10px 0}
 #evidence-browse {display:flex;align-items:center;justify-content:space-between;margin-top:16px}
 #evidence-browse button:disabled {opacity:.45;cursor:default}
+
+#evidence-dialog.hub-preview {width:min(1140px,98vw);max-width:98vw}
+.hub-preview .ed-image img {width:100%}
+.hub-preview .ed-image:has(img[src*="hub-followup"]),.hub-preview .ed-image:has(img[src*="hub-creative"]) {max-width:740px;margin:auto}
