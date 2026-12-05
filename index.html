@@ -3006,12 +3006,13 @@
 #insight-hub figcaption p {margin:4px 0 0;font-size:17px}
 #insight-hub .hub-actions {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
 .hub-actions figure:first-child {grid-column:1/-1}
-@media(min-width:721px){#insight-hub .hub-actions {grid-template-columns:1fr}#insight-hub .hub-actions figure{display:grid;grid-template-columns:minmax(0,1fr) minmax(55%,620px);align-items:center}.hub-actions figure a{margin:0}}
+@media(min-width:721px){#insight-hub .hub-actions {grid-template-columns:1fr}#insight-hub .hub-actions figure{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.hub-actions figure a{margin:0}}
 .hub-actions figure {display:flex;flex-direction:column;overflow:hidden}
 .hub-actions a {display:block;margin-top:auto}
 @media(max-width:720px){#insight-hub .hub-actions {grid-template-columns:1fr}}
 #insight-hub figure a {display:block;width:calc(100% - clamp(48px,9vw,144px));margin:16px auto 20px;cursor:zoom-in}
 #insight-hub .hub-spend {margin:0 clamp(16px,3vw,30px);padding:12px;background:#faf9fc;border-radius:12px}
+#insight-hub .hub-spend + a {width:auto;margin-inline:clamp(16px,3vw,30px)}
 #insight-hub .hub-spend figcaption {padding:0}
 .hub-spend ol {display:flex;gap:6px;list-style:none;margin:12px 0 0;padding:0}
 .hub-spend li {flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:14px}
@@ -4186,14 +4187,14 @@
     </div>
     <div class="hub-grid">
       <figure>
-        <figcaption><strong>광고 성과 대시보드 · AI 성과 요약</strong><span>공개용 예시 데이터</span><p>지난주보다 광고비를 157만 원 줄이면서 구매 전환은 63건 늘었습니다. 광고비 1만 원당 전환매출은 2만 8,400원에서 5만 6,800원으로 늘었습니다.</p></figcaption>
+        <figcaption><strong>광고 성과 대시보드 · AI 성과 요약</strong><p>이 데모 화면에서는 지난주보다 광고비를 157만 원 줄이면서 구매 전환은 63건 늘었습니다. 광고비 1만 원당 전환매출은 2만 8,400원에서 5만 6,800원으로 늘었습니다.</p></figcaption>
         <div class="hub-week">
           <div><b>광고비</b><em>▼ 3.6% 감소</em><span>전주 4,400만 원</span><strong>이번 주 4,243만 원</strong></div>
           <div><b>구매 전환</b><em>▲ 12.1% 증가</em><span>전주 520건</span><strong>이번 주 583건</strong></div>
           <div><b>전환매출</b><em>▲ 92.8% 증가</em><span>전주 1억 2,500만 원</span><strong>이번 주 2억 4,103만 원</strong></div>
           <div><b>광고수익률</b><em>▲ 284%p 상승</em><span>전주 284%</span><strong>이번 주 568%</strong></div>
         </div>
-<figure class="hub-spend"><figcaption><strong>7일 광고비 추이</strong><span>공개용 예시 · 단위 만 원 · 반올림</span></figcaption><ol><li><b>412</b><i style="height:39.1px"></i>월</li><li><b>586</b><i style="height:55.7px"></i>화</li><li><b>735</b><i style="height:69.8px"></i>수</li><li><b>467</b><i style="height:44.4px"></i>목</li><li><b>884</b><i style="height:84.0px"></i>금</li><li><b>642</b><i style="height:61.0px"></i>토</li><li><b>517</b><i style="height:49.2px"></i>일</li></ol></figure>
+<figure class="hub-spend"><figcaption><strong>7일 광고비 추이</strong><span>단위 만 원 · 반올림</span></figcaption><ol><li><b>412</b><i style="height:39.1px"></i>월</li><li><b>586</b><i style="height:55.7px"></i>화</li><li><b>735</b><i style="height:69.8px"></i>수</li><li><b>467</b><i style="height:44.4px"></i>목</li><li><b>884</b><i style="height:84.0px"></i>금</li><li><b>642</b><i style="height:61.0px"></i>토</li><li><b>517</b><i style="height:49.2px"></i>일</li></ol></figure>
         <a href="/about/assets/insight-hub-summary-scaled.png" aria-label="AI 성과 요약 실제 화면 확대">
           <img src="/about/assets/insight-hub-summary-scaled.png" width="1620" height="578" loading="lazy" alt="상단의 네 가지 성과 지표 아래 왼쪽에 AI 종합 요약, 오른쪽에 매체별 분석이 있는 인사이트 허브 화면">
           <small>성과 대시보드 확대</small>
