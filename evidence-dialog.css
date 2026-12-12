@@ -39,6 +39,18 @@ body:has(#evidence-dialog[open]) {overflow:hidden}
 @media(max-width:600px){.creative-preview #evidence-title{font-size:20px}.creative-preview .ed-body{padding:12px}.creative-preview .ed-stage{padding-inline:48px}}
 @media(max-height:500px){#evidence-dialog.creative-preview header{padding:10px 14px}.creative-preview #evidence-title{font-size:18px}.creative-preview .ed-body{padding:10px 14px}.creative-preview #evidence-summary{display:none}.creative-preview .ed-image img{max-height:calc(100dvh - 150px)}}
 
-#evidence-dialog.hub-preview {width:min(1140px,98vw);max-width:98vw}
-.hub-preview .ed-image img {width:100%}
-.hub-preview .ed-image:has(img[src*="hub-followup"]),.hub-preview .ed-image:has(img[src*="hub-creative"]) {max-width:740px;margin:auto}
+#evidence-dialog.hub-preview {width:min(1240px,96vw);max-width:96vw}
+.hub-preview .ed-body {padding:16px 20px 20px}
+.hub-preview #evidence-summary p {font-size:14px}
+.hub-preview .ed-tools {display:none}
+.hub-preview .ed-image {max-height:62dvh;overflow:auto;overscroll-behavior:contain}
+.hub-preview .ed-image img {width:calc(100% * var(--hub-zoom,1));max-width:none;margin:0}
+#evidence-zoom {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ed-zoom-label {font-size:12px;color:var(--text-sub)}
+.ed-zoom-controls {display:flex;align-items:center;gap:6px}
+.ed-zoom-controls output {min-width:42px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums;color:var(--text-sub)}
+#evidence-zoom button {display:grid;place-items:center;padding:0;width:36px;height:36px;min-height:36px;border-radius:8px}
+#evidence-zoom #evidence-zoom-fit {width:auto;padding-inline:12px;font-size:12px}
+#evidence-zoom button:disabled {opacity:.4;cursor:default}
+#evidence-zoom button:not(:disabled):hover {border-color:var(--brand);background:var(--bg-band)}
+@media(max-width:600px){.hub-preview .ed-body{padding:12px}#evidence-zoom button{width:44px;height:44px;min-height:44px}#evidence-zoom{justify-content:center}.hub-preview .ed-image{max-height:58dvh}}

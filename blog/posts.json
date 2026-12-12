@@ -1,0 +1,209 @@
+[
+  {
+    "url": "/blog/naver-advoost-shopping/",
+    "title": "네이버 ADVoost 쇼핑 세팅, 노출 안 될 때 확인할 것",
+    "excerpt": "비즈채널과 전환 추적, 애셋그룹 아이템 세트, 캠페인 일 예산 순서와 학습 상태 3종. 노출이 0일 때 확인할 5단계까지 정리했습니다.",
+    "publishedAt": "2026-12-09",
+    "tag": "naver",
+    "label": "NAVER",
+    "readMinutes": 10
+  },
+  {
+    "url": "/blog/naver-daily-budget/",
+    "title": "네이버 광고 하루예산 1만~3만 원, 오전에 소진되지 않게 하는 법",
+    "excerpt": "캠페인·광고그룹·공유예산 중 어디에 예산이 걸리는지, 최소 입찰가 70원·50원 기준 클릭 수, 균등배분과 시간대 설정까지 정리했습니다.",
+    "publishedAt": "2026-12-02",
+    "tag": "naver",
+    "label": "NAVER",
+    "readMinutes": 9
+  },
+  {
+    "url": "/blog/naver-keyword-structure/",
+    "title": "네이버 검색광고, 광고 그룹·키워드 구조부터 다시 짜야 하는 이유",
+    "excerpt": "의도별로 그룹을 나누는 네 단계와 실무 순서, 그룹당 키워드 수, 쇼핑검색광고 제외검색어 관리까지 정리했습니다.",
+    "publishedAt": "2026-11-28",
+    "tag": "naver",
+    "label": "NAVER",
+    "readMinutes": 9
+  },
+  {
+    "url": "/blog/naver-conversion-tracking/",
+    "title": "전환 추적이 틀리면 광고비를 헛쓴다 — 제대로 세팅하는 법",
+    "excerpt": "스마트스토어 자동 설치와 자사몰 스크립트, NaPm 파라미터 유실처럼 실제로 새는 지점, 숫자를 검증하는 순서를 정리했습니다.",
+    "publishedAt": "2026-11-28",
+    "tag": "naver",
+    "label": "NAVER",
+    "readMinutes": 10
+  },
+  {
+    "url": "/blog/naver-shopping-vs-powerlink/",
+    "title": "네이버 쇼핑검색광고 vs 파워링크, 뭘 먼저 해야 할까",
+    "excerpt": "상품 성격과 하루 예산 1~3만 원 기준의 판단. ADVoost 쇼핑을 추가할 시점까지 실무 기준으로 정리했습니다.",
+    "publishedAt": "2026-11-28",
+    "tag": "naver",
+    "label": "NAVER",
+    "readMinutes": 8
+  },
+  {
+    "url": "/blog/naver-quality-index/",
+    "title": "쇼핑광고와 파워링크, 노출 점검 기준의 차이",
+    "excerpt": "품질지수는 2026년에 유형별로 종료됐습니다. 파워링크의 광고 연관지수·클릭 기대지수, 쇼핑의 소재 단위 클릭 기대지수를 읽는 법.",
+    "publishedAt": "2026-11-28",
+    "tag": "naver",
+    "label": "NAVER",
+    "readMinutes": 9
+  },
+  {
+    "url": "/blog/zigzag-thumbnail/",
+    "title": "지그재그 광고 썸네일, 클릭률을 비교하는 방법",
+    "excerpt": "노출 약 500회 시점에 소재지수 5점을 기준으로 판단하는 방법. 광고비 상위 상품부터 교체하는 우선순위까지.",
+    "publishedAt": "2026-11-28",
+    "tag": "zigzag",
+    "label": "ZIGZAG",
+    "readMinutes": 8
+  },
+  {
+    "url": "/blog/zigzag-vs-ably/",
+    "title": "지그재그 vs 에이블리, 우리 브랜드는 어디에 광고해야 할까",
+    "excerpt": "2026년 이용자·거래액 자료로 본 두 플랫폼의 차이. 규모보다 가격대와 상품 결로 판단하는 기준, 확장 순서를 정리했습니다.",
+    "publishedAt": "2026-11-28",
+    "tag": "zigzag",
+    "label": "ZIGZAG",
+    "readMinutes": 9
+  },
+  {
+    "url": "/blog/coupang-ad-start/",
+    "title": "쿠팡 광고 처음 시작할 때, 꼭 알아야 할 것",
+    "excerpt": "본전 ROAS 계산부터 AI스마트·매출 최적화·수동 성과형의 차이, 처음 2주에 하지 말아야 할 것까지 정리했습니다.",
+    "publishedAt": "2026-11-28",
+    "tag": "coupang",
+    "label": "COUPANG",
+    "readMinutes": 9
+  },
+  {
+    "url": "/blog/read-ad-results/",
+    "title": "광고 성과가 정체됐을 때, 계정에서 확인하는 순서",
+    "excerpt": "광고 그룹, 타깃, 상품별 예산을 점검하는 순서를 운영 사례로 설명합니다.",
+    "publishedAt": "2026-10-10",
+    "tag": "strategy",
+    "label": "계정 운영",
+    "readMinutes": 2
+  },
+  {
+    "url": "/blog/kakao-moment-ad-start/",
+    "title": "카카오모먼트 광고, 시작 전에 알아야 할 것들",
+    "excerpt": "검색광고와 이용 상황이 다른 매체. 목표·지면·타깃·측정 항목을 확인합니다.",
+    "publishedAt": "2026-08-03",
+    "tag": "kakao",
+    "label": "KAKAO",
+    "readMinutes": 4
+  },
+  {
+    "url": "/blog/marketer-certification-hierarchy/",
+    "title": "광고 마케터 자격과 운영 역량, 어떻게 확인할까",
+    "excerpt": "협회 자격, 매체사 인증, 파트너사 소속이 보여주는 범위와 실제 담당자를 확인할 질문.",
+    "publishedAt": "2026-06-21",
+    "tag": "strategy",
+    "label": "전략",
+    "readMinutes": 2
+  },
+  {
+    "url": "/blog/ad-budget-truth/",
+    "title": "광고비를 늘리기 전, 무엇을 확인할까",
+    "excerpt": "예산 증액 전 지출이 늘어날 구간의 클릭과 전환을 확인하는 순서.",
+    "publishedAt": "2026-06-16",
+    "tag": "strategy",
+    "label": "전략",
+    "readMinutes": 3
+  },
+  {
+    "url": "/blog/zigzag-ai-ad-optimization/",
+    "title": "지그재그 AI 광고, 성과가 멈췄을 때 점검할 4가지",
+    "excerpt": "맡겨두면 알아서 되는 게 아닌 지그재그 AI 광고. 상품군·이미지·예산을 순서대로 확인합니다.",
+    "publishedAt": "2026-06-13",
+    "tag": "zigzag",
+    "label": "ZIGZAG",
+    "readMinutes": 3
+  },
+  {
+    "url": "/blog/naver-search-ad-roas/",
+    "title": "네이버 검색광고 ROAS가 떨어질 때 확인할 5가지",
+    "excerpt": "광고비는 그대로인데 ROAS가 떨어진다면? 7년차 마케터가 가장 자주 발견하는 5가지 원인과 진단 순서.",
+    "publishedAt": "2026-06-10",
+    "tag": "naver",
+    "label": "NAVER",
+    "readMinutes": 4
+  },
+  {
+    "url": "/blog/new-brand-30days/",
+    "title": "신규 브랜드 첫 광고 30일 로드맵",
+    "excerpt": "처음 광고를 켜는 브랜드가 가장 많이 하는 실수는 '첫날부터 예산을 크게 태우는 것'입니다. 첫 30일은 매출보다 '데이터를 모으는 기간'으로 설계해야 합니다.",
+    "publishedAt": "2026-05-31",
+    "tag": "strategy",
+    "label": "전략",
+    "readMinutes": 2
+  },
+  {
+    "url": "/blog/ad-creative-ab-test/",
+    "title": "광고 소재 A/B 테스트, 제대로 하는 법 (한 번에 하나씩)",
+    "excerpt": "소재를 바꿨는데 성과가 올랐다 — 그런데 무엇 때문에 올랐는지 모른다면 그건 테스트가 아닙니다. A/B 테스트의 핵심은 '한 번에 하나만 바꾸는 것'입니다.",
+    "publishedAt": "2026-05-27",
+    "tag": "strategy",
+    "label": "전략",
+    "readMinutes": 2
+  },
+  {
+    "url": "/blog/detail-page-conversion/",
+    "title": "광고는 잘 돌아가는데 안 팔린다면 — 문제는 광고 밖에 있습니다",
+    "excerpt": "클릭은 잘 나오는데 구매로 안 이어진다면, 광고가 아니라 광고가 데려간 '그 다음'이 문제일 수 있습니다. 상세페이지·가격·후기를 먼저 보세요.",
+    "publishedAt": "2026-05-23",
+    "tag": "strategy",
+    "label": "전략",
+    "readMinutes": 2
+  },
+  {
+    "url": "/blog/roas-vs-growth/",
+    "title": "ROAS와 함께 봐야 할 매출 지표",
+    "excerpt": "ROAS가 높아져도 주문 규모가 함께 늘었는지는 별도로 확인해야 합니다. 광고비, 전환매출, 신규 고객을 함께 보는 이유를 정리했습니다.",
+    "publishedAt": "2026-05-19",
+    "tag": "strategy",
+    "label": "전략",
+    "readMinutes": 2
+  },
+  {
+    "url": "/blog/media-by-price/",
+    "title": "상품에 맞는 광고 매체, 무엇을 보고 고를까",
+    "excerpt": "고객의 구매 행동, 상품 페이지, 주문당 남는 금액을 기준으로 매체를 비교합니다.",
+    "publishedAt": "2026-05-15",
+    "tag": "strategy",
+    "label": "전략",
+    "readMinutes": 2
+  },
+  {
+    "url": "/blog/choose-agency/",
+    "title": "좋은 광고대행사 고르는 법 — '회사'가 아니라 '담당자'를 보세요",
+    "excerpt": "상담한 사람이 실제 계정 운영과 성과 보고까지 맡는지 확인해 보세요. 어떤 데이터를 근거로 변경 사항을 제안하는지도 중요합니다.",
+    "publishedAt": "2026-05-11",
+    "tag": "strategy",
+    "label": "전략",
+    "readMinutes": 2
+  },
+  {
+    "url": "/blog/ohouse-ad-guide/",
+    "title": "오늘의집 광고 운영 가이드 — 가구·인테리어 브랜드를 위한",
+    "excerpt": "오늘의집은 '보다가 사는' 발견형 커머스입니다. 검색해서 사는 네이버와 결이 다르기 때문에, 콘텐츠 같은 소재와 시각적 매력이 광고 성과를 좌우합니다.",
+    "publishedAt": "2026-05-07",
+    "tag": "ohouse",
+    "label": "오늘의집",
+    "readMinutes": 2
+  },
+  {
+    "url": "/blog/coupang-roas/",
+    "title": "쿠팡 광고 ROAS, 키워드와 상품 조건을 함께 점검하는 법",
+    "excerpt": "검색어별 지출과 전환을 살피고 가격·후기·상세페이지까지 함께 점검합니다.",
+    "publishedAt": "2026-05-03",
+    "tag": "coupang",
+    "label": "COUPANG",
+    "readMinutes": 2
+  }
+]

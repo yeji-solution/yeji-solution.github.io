@@ -31,6 +31,20 @@
     ]
   ];
   const browse = field("browse");
+  const zoomControls = field("zoom");
+  const imageFrame = image.closest(".ed-image");
+  let zoom = 1;
+  function setZoom(value) {
+    zoom = Math.max(1, Math.min(3, value));
+    dialog.style.setProperty("--hub-zoom", zoom);
+    field("zoom-level").textContent = Math.round(zoom * 100) + "%";
+    field("zoom-out").disabled = zoom === 1;
+    field("zoom-in").disabled = zoom === 3;
+    if (zoom === 1) imageFrame.scrollTo(0, 0);
+  }
+  field("zoom-out").onclick = () => setZoom(zoom - .5);
+  field("zoom-in").onclick = () => setZoom(zoom + .5);
+  field("zoom-fit").onclick = () => setZoom(1);
   let gallery = [];
   let current = 0;
   let caseIndex = -1;
@@ -48,6 +62,8 @@
   function open(title, kind, html, items) {
     field("title").textContent = title;
     dialog.classList.toggle("hub-preview", kind === "인사이트 허브");
+    zoomControls.hidden = kind !== "인사이트 허브";
+    setZoom(1);
     dialog.classList.toggle("creative-preview", gallery.length > 0);
     field("kind").textContent = kind;
     field("summary").innerHTML = html;
