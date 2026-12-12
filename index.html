@@ -2982,8 +2982,18 @@
 .case-panel,.creative-panel,.hub-grid figure {min-width:0;padding:clamp(15px,2vw,24px);background:white;border:1px solid var(--line-strong);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
 .case-panel {border-top:4px solid var(--naver-dark)}.case-value {display:block;font-size:clamp(21px,2.6vw,34px);letter-spacing:-.045em;color:var(--naver-dark)}.case-panel p {margin:10px 0 18px}
 .evidence figure {margin:0;min-width:0}.evidence figure a {display:block;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--bg-soft);cursor:zoom-in}
-.evidence img {display:block;width:100%;height:auto;aspect-ratio: 16 / 10;object-fit:contain}.creative-grid img {aspect-ratio:1;object-fit:contain}
-.evidence figcaption {font-size:13px;margin-top:6px}.creative-panel summary {cursor:pointer;color:var(--brand-accent);padding:14px 0;font-weight:700}
+.evidence img {display:block;width:100%;height:auto;aspect-ratio: 16 / 10;object-fit:contain}.creative-grid img {aspect-ratio:auto;object-fit:contain}
+.evidence .creative-grid a {overflow:visible;border-radius:0;cursor:pointer}
+.creative-panel {align-self:start}
+.creative-more {margin-top:16px}
+.creative-more summary {display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border:1px solid var(--line-strong);border-radius:9px;color:var(--brand);font-size:14px;font-weight:700;cursor:pointer;list-style:none}
+.creative-more summary::-webkit-details-marker {display:none}
+.creative-more summary::after {content:"＋"}
+.creative-more[open] summary::after {content:"−"}
+.creative-more .creative-less,.creative-more[open] .creative-more-label {display:none}
+.creative-more[open] .creative-less {display:inline}
+.creative-more .creative-grid {margin-top:16px}
+.evidence figcaption {font-size:13px;margin-top:6px}
 .evidence-links {display:flex;gap:20px;flex-wrap:wrap;margin-top:18px}.evidence-links a {color:var(--brand-accent);font-weight:700}
 #insight-hub {background:var(--bg-band)}
 #insight-hub .hub-grid {grid-template-columns:1fr}
@@ -3752,7 +3762,93 @@
 <div class="evidence" id="campaigns">
 <h3>검색광고와 GFA, 운영 전후 비교</h3><p class="evidence-intro">2026년 9월과 10월의 운영 자료입니다. 각 사례에서 대행 전후의 지표와 원본 표를 확인할 수 있습니다.</p>
 <div class="case-panels"><article class="case-panel"><h4>검색광고와 GFA 통합 운영</h4><strong class="case-value">902.37% → 1,193.08%</strong><p>9월과 10월 주요 캠페인의 광고수익률입니다. 평균 클릭당 비용은 2,121원에서 1,065원으로 낮아졌습니다.</p><button type="button" class="case-open" data-before="/email-assets/naver/highbudget-20261204-v7/case1-before-v7.png" data-after="/email-assets/naver/highbudget-20261204-v7/case1-after-v7.png">대행 전후 비교 보기</button></article><article class="case-panel"><h4>신규·재방문 고객별 행사 운영</h4><strong class="case-value">958% ~ 2,178%</strong><p>10월 행사 캠페인별 광고수익률입니다. 방문 경험에 따라 광고 대상을 나누고 행사 일정에 맞춰 소재를 운영했습니다.</p><button type="button" class="case-open" data-before="/email-assets/naver/highbudget-20261204-v7/case2-before-v7.png" data-after="/email-assets/naver/highbudget-20261204-v7/case2-after-icons.png">대행 전후 비교 보기</button></article></div>
-<h3>실제 광고 소재</h3><div class="case-panels"><article class="creative-panel"><h4>네이버 GFA 배너 8종</h4><div class="creative-grid"><figure><a href="/email-assets/naver/highbudget-20261204-v7/gfa-ref-water.jpg"><img alt="정수 필터 원본 보기" loading="lazy" src="/email-assets/naver/highbudget-20261204-v7/gfa-ref-water.jpg"/></a><figcaption>정수 필터</figcaption></figure><figure><a href="/email-assets/naver/highbudget-20261204-v7/gfa-ref-pillow.jpg"><img alt="경추 베개 원본 보기" loading="lazy" src="/email-assets/naver/highbudget-20261204-v7/gfa-ref-pillow.jpg"/></a><figcaption>경추 베개</figcaption></figure><figure><a href="/email-assets/naver/highbudget-20261204-v7/gfa-ref-essence.jpg"><img alt="에센스 원본 보기" loading="lazy" src="/email-assets/naver/highbudget-20261204-v7/gfa-ref-essence.jpg"/></a><figcaption>에센스</figcaption></figure><figure><a href="/email-assets/naver/highbudget-20261204-v7/gfa-ref-air-care.jpg"><img alt="공기 관리 제품 원본 보기" loading="lazy" src="/email-assets/naver/highbudget-20261204-v7/gfa-ref-air-care.jpg"/></a><figcaption>공기 관리 제품</figcaption></figure></div><details><summary>나머지 소재 4개 보기</summary><div class="creative-grid"><figure><a href="/email-assets/naver/highbudget-20261204-v7/gfa-ref-kids.jpg"><img alt="어린이 유산균 원본 보기" loading="lazy" src="/email-assets/naver/highbudget-20261204-v7/gfa-ref-kids.jpg"/></a><figcaption>어린이 유산균</figcaption></figure><figure><a href="/email-assets/naver/highbudget-20261204-v7/gfa-ref-hair-sale.jpg"><img alt="헤어 제품 할인 원본 보기" loading="lazy" src="/email-assets/naver/highbudget-20261204-v7/gfa-ref-hair-sale.jpg"/></a><figcaption>헤어 제품 할인</figcaption></figure><figure><a href="/email-assets/naver/highbudget-20261204-v7/gfa-ref-snacks.jpg"><img alt="간식 체험가 원본 보기" loading="lazy" src="/email-assets/naver/highbudget-20261204-v7/gfa-ref-snacks.jpg"/></a><figcaption>간식 체험가</figcaption></figure><figure><a href="/email-assets/naver/highbudget-20261204-v7/gfa-ref-supplement.jpg"><img alt="영양제 1+1 원본 보기" loading="lazy" src="/email-assets/naver/highbudget-20261204-v7/gfa-ref-supplement.jpg"/></a><figcaption>영양제 1+1</figcaption></figure></div></details></article><article class="creative-panel"><h4>메타 피드 소재 8종</h4><div class="creative-grid"><figure><a href="/email-assets/naver/highbudget-20261204-v7/meta-ref-gadget.jpg"><img alt="캐릭터 소품 원본 보기" loading="lazy" src="/email-assets/naver/highbudget-20261204-v7/meta-ref-gadget.jpg"/></a><figcaption>캐릭터 소품</figcaption></figure><figure><a href="/email-assets/naver/highbudget-20261204-v7/meta-ref-toilet.jpg"><img alt="변기 세정제 원본 보기" loading="lazy" src="/email-assets/naver/highbudget-20261204-v7/meta-ref-toilet.jpg"/></a><figcaption>변기 세정제</figcaption></figure><figure><a href="/email-assets/naver/highbudget-20261204-v7/meta-ref-dishwashing.jpg"><img alt="주방 세제 원본 보기" loading="lazy" src="/email-assets/naver/highbudget-20261204-v7/meta-ref-dishwashing.jpg"/></a><figcaption>주방 세제</figcaption></figure><figure><a href="/email-assets/naver/highbudget-20261204-v7/meta-ref-shower.jpg"><img alt="샤워 필터 원본 보기" loading="lazy" src="/email-assets/naver/highbudget-20261204-v7/meta-ref-shower.jpg"/></a><figcaption>샤워 필터</figcaption></figure></div><details><summary>나머지 소재 4개 보기</summary><div class="creative-grid"><figure><a href="/email-assets/naver/highbudget-20261204-v7/meta-ref-toothbrush.jpg"><img alt="칫솔 행사 원본 보기" loading="lazy" src="/email-assets/naver/highbudget-20261204-v7/meta-ref-toothbrush.jpg"/></a><figcaption>칫솔 행사</figcaption></figure><figure><a href="/email-assets/naver/highbudget-20261204-v7/meta-ref-sun-care.jpg"><img alt="선케어 원본 보기" loading="lazy" src="/email-assets/naver/highbudget-20261204-v7/meta-ref-sun-care.jpg"/></a><figcaption>선케어</figcaption></figure><figure><a href="/email-assets/naver/highbudget-20261204-v7/meta-ref-cream.jpg"><img alt="진정 크림 원본 보기" loading="lazy" src="/email-assets/naver/highbudget-20261204-v7/meta-ref-cream.jpg"/></a><figcaption>진정 크림</figcaption></figure><figure><a href="/email-assets/naver/highbudget-20261204-v7/meta-ref-bodywash.jpg"><img alt="바디 케어 원본 보기" loading="lazy" src="/email-assets/naver/highbudget-20261204-v7/meta-ref-bodywash.jpg"/></a><figcaption>바디 케어</figcaption></figure></div></details></article></div>
+<h3>실제 광고 소재</h3>
+<div class="case-panels">
+  <article class="creative-panel">
+    <h4>네이버 GFA 배너 8종</h4>
+    <div class="creative-grid">
+      <figure>
+        <a href="/email-assets/homepage-reference-16-final/01-hipseat.jpg"><img alt="힙시트 원본 보기" loading="lazy" src="/email-assets/homepage-reference-16-final/01-hipseat.jpg" width="1254" height="1254"/></a>
+        <figcaption>힙시트</figcaption>
+      </figure>
+      <figure>
+        <a href="/email-assets/homepage-reference-16-final/02-drynet-hiking.png"><img alt="드라이넷 등산 원본 보기" loading="lazy" src="/email-assets/homepage-reference-16-final/02-drynet-hiking.png" width="1254" height="1254"/></a>
+        <figcaption>드라이넷 등산</figcaption>
+      </figure>
+      <figure>
+        <a href="/email-assets/homepage-reference-16-final/04-stroller-warmer.jpg"><img alt="유모차워머 원본 보기" loading="lazy" src="/email-assets/homepage-reference-16-final/04-stroller-warmer.jpg" width="1254" height="1254"/></a>
+        <figcaption>유모차워머</figcaption>
+      </figure>
+      <figure>
+        <a href="/email-assets/homepage-reference-16-final/05-pacifier.jpg"><img alt="쪽쪽이 원본 보기" loading="lazy" src="/email-assets/homepage-reference-16-final/05-pacifier.jpg" width="1254" height="1254"/></a>
+        <figcaption>쪽쪽이</figcaption>
+      </figure>
+    </div>
+    <details class="creative-more">
+      <summary><span class="creative-more-label">나머지 소재 4개 보기</span><span class="creative-less">소재 접기</span></summary>
+      <div class="creative-grid">
+      <figure>
+        <a href="/email-assets/homepage-reference-16-final/06-seat-cushion.jpg"><img alt="방석 원본 보기" loading="lazy" src="/email-assets/homepage-reference-16-final/06-seat-cushion.jpg" width="1254" height="1254"/></a>
+        <figcaption>방석</figcaption>
+      </figure>
+      <figure>
+        <a href="/email-assets/homepage-reference-16-final/08-sleep-vest.jpg"><img alt="수면조끼 원본 보기" loading="lazy" src="/email-assets/homepage-reference-16-final/08-sleep-vest.jpg" width="1254" height="1254"/></a>
+        <figcaption>수면조끼</figcaption>
+      </figure>
+      <figure>
+        <a href="/email-assets/homepage-reference-16-final/09-sunglasses.jpg"><img alt="선글라스 원본 보기" loading="lazy" src="/email-assets/homepage-reference-16-final/09-sunglasses.jpg" width="1254" height="1254"/></a>
+        <figcaption>선글라스</figcaption>
+      </figure>
+      <figure>
+        <a href="/email-assets/homepage-reference-16-final/14-baby-food.jpg"><img alt="이유식 원본 보기" loading="lazy" src="/email-assets/homepage-reference-16-final/14-baby-food.jpg" width="1254" height="1254"/></a>
+        <figcaption>이유식</figcaption>
+      </figure>
+      </div>
+    </details>
+  </article>
+  <article class="creative-panel">
+    <h4>메타 피드 소재 8종</h4>
+    <div class="creative-grid">
+      <figure>
+        <a href="/email-assets/homepage-reference-16-final/03-dog-meme.png"><img alt="강아지 밈 원본 보기" loading="lazy" src="/email-assets/homepage-reference-16-final/03-dog-meme.png" width="1277" height="1232"/></a>
+        <figcaption>강아지 밈</figcaption>
+      </figure>
+      <figure>
+        <a href="/email-assets/homepage-reference-16-final/07-hamster-lotion.jpg"><img alt="햄스터 로션 원본 보기" loading="lazy" src="/email-assets/homepage-reference-16-final/07-hamster-lotion.jpg" width="1254" height="1254"/></a>
+        <figcaption>햄스터 로션</figcaption>
+      </figure>
+      <figure>
+        <a href="/email-assets/homepage-reference-16-final/10-bubble-cleanser.jpg"><img alt="버블클렌저 원본 보기" loading="lazy" src="/email-assets/homepage-reference-16-final/10-bubble-cleanser.jpg" width="1254" height="1254"/></a>
+        <figcaption>버블클렌저</figcaption>
+      </figure>
+      <figure>
+        <a href="/email-assets/homepage-reference-16-final/11-storage-box.jpg"><img alt="보관박스 원본 보기" loading="lazy" src="/email-assets/homepage-reference-16-final/11-storage-box.jpg" width="1254" height="1254"/></a>
+        <figcaption>보관박스</figcaption>
+      </figure>
+    </div>
+    <details class="creative-more">
+      <summary><span class="creative-more-label">나머지 소재 4개 보기</span><span class="creative-less">소재 접기</span></summary>
+      <div class="creative-grid">
+      <figure>
+        <a href="/email-assets/homepage-reference-16-final/12-organizer-box.jpg"><img alt="수납박스 원본 보기" loading="lazy" src="/email-assets/homepage-reference-16-final/12-organizer-box.jpg" width="1254" height="1254"/></a>
+        <figcaption>수납박스</figcaption>
+      </figure>
+      <figure>
+        <a href="/email-assets/homepage-reference-16-final/13-baby-romper.jpg"><img alt="우주복 원본 보기" loading="lazy" src="/email-assets/homepage-reference-16-final/13-baby-romper.jpg" width="1254" height="1254"/></a>
+        <figcaption>우주복</figcaption>
+      </figure>
+      <figure>
+        <a href="/email-assets/homepage-reference-16-final/15-probiotics-restock.png"><img alt="유산균 재입고 원본 보기" loading="lazy" src="/email-assets/homepage-reference-16-final/15-probiotics-restock.png" width="1254" height="1254"/></a>
+        <figcaption>유산균 재입고</figcaption>
+      </figure>
+      <figure>
+        <a href="/email-assets/homepage-reference-16-final/16-baby-pillow.png"><img alt="유아베개 원본 보기" loading="lazy" src="/email-assets/homepage-reference-16-final/16-baby-pillow.png" width="1254" height="1254"/></a>
+        <figcaption>유아베개</figcaption>
+      </figure>
+      </div>
+    </details>
+  </article>
+</div>
 <div class="evidence-links"><a href="/email-assets/naver/highbudget-20261204-v7/case-meta-v3.png">메타 운영 화면 보기 ↗</a><a href="/question/">내 광고 소재에 대해 질문하기 →</a></div></div>
     <p class="result-note">여러 조정을 함께 진행한 사례이며, 향후 동일한 성과를 보장하지 않습니다.</p>
   </div>
@@ -4402,8 +4498,15 @@
   <header><div><p id="evidence-kind"></p><h2 id="evidence-title"></h2></div><button type="button" id="evidence-close" aria-label="상세 보기 닫기">닫기 ×</button></header>
   <div class="ed-body"><div id="evidence-summary"></div>
   <div id="evidence-periods" aria-label="원본 표 기간"><button type="button">대행 전 · 9월</button><button type="button">대행 후 · 10월</button></div>
-  <div id="evidence-rows"></div><div class="ed-tools"><strong id="evidence-caption"></strong><button type="button" id="evidence-zoom" aria-pressed="false">원본 크기로 확대</button></div>
-  <div class="ed-image" tabindex="0" aria-label="이미지 확대 영역"><img id="evidence-image" alt=""></div><nav id="evidence-browse" aria-label="같은 매체의 광고 소재"><button type="button">이전 소재</button><span aria-live="polite"></span><button type="button">다음 소재</button></nav></div>
+  <div id="evidence-rows"></div><div class="ed-tools"><strong id="evidence-caption"></strong></div>
+  <div class="ed-stage">
+    <div class="ed-image"><img id="evidence-image" alt=""></div>
+    <nav id="evidence-browse" aria-label="같은 매체의 광고 소재" hidden>
+      <button type="button" aria-label="이전 소재" title="이전 소재"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+      <span id="evidence-count" aria-live="polite"></span>
+      <button type="button" aria-label="다음 소재" title="다음 소재"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    </nav>
+  </div></div>
 </dialog>
 
 <footer>

@@ -2,26 +2,24 @@
   const dialog = document.getElementById("evidence-dialog");
   const field = id => document.getElementById("evidence-" + id);
   const image = field("image");
-  const viewer = image.parentElement;
   const periods = field("periods");
-  const zoom = field("zoom");
   const notes = {
-    "정수 필터":"생수 대신 집에서 물을 거르는 상황을 제시하고, 필터와 주전자 이미지를 함께 보여줍니다.",
-    "경추 베개":"목을 짚은 사람과 베개의 측면 형태를 함께 배치해 사용 장면을 설명합니다.",
-    "에센스":"분홍색 배경에서 제품과 모델을 함께 보여주고, 할인 혜택을 별도로 강조합니다.",
-    "공기 관리 제품":"실내 공간 위에 방패 이미지를 겹쳐 항균 메시지를 전달합니다.",
-    "어린이 유산균":"아이 사진과 질문형 문구로 시작해 보호자가 제품에 관심을 갖도록 구성했습니다.",
-    "헤어 제품 할인":"주황색 행사 배경에 여러 제품을 모아 보여주고 묶음 구매 혜택을 강조합니다.",
-    "간식 체험가":"체험 가격을 가장 크게 배치하고 아래에 선택할 수 있는 상품을 보여줍니다.",
-    "영양제 1+1":"한 개를 사면 한 개를 더 받는 혜택을 제품 사진보다 먼저 읽도록 구성했습니다.",
-    "캐릭터 소품":"상자에서 캐릭터가 나오는 장면으로 소품의 모양과 개성을 보여줍니다.",
-    "변기 세정제":"변기 사용 장면과 제품을 좌우에 배치해 용도를 한눈에 알 수 있습니다.",
-    "주방 세제":"여러 제품 앞에 행사 가격을 크게 배치한 프로모션 소재입니다.",
-    "샤워 필터":"푸른 배경에 샤워기와 물방울을 배치해 설치 후 사용 장면을 전달합니다.",
-    "칫솔 행사":"칫솔과 기획 구성을 나란히 보여주고 하단 띠에 행사 가격을 표시합니다.",
-    "선케어":"푸른 배경과 제품 중심 구도로 자외선 차단 메시지를 강조합니다.",
-    "진정 크림":"제품과 사용 시간을 함께 보여주며 진정에 초점을 둔 문구를 강조합니다.",
-    "바디 케어":"피부 고민을 먼저 제시하고 질감 확대 이미지와 제품을 함께 배치했습니다."
+    "힙시트":"아이를 안은 사용 장면과 허리가 편하다는 문구로 힙시트의 사용 이점을 보여줍니다.",
+    "드라이넷 등산":"등산 장면과 베이스레이어 제품을 함께 배치하고 가격과 체온 유지 메시지를 강조합니다.",
+    "유모차워머":"유모차용 워머 제품을 크게 보여주고 겨울 외출에서의 활용과 혜택을 안내합니다.",
+    "쪽쪽이":"아이가 쪽쪽이를 사용하는 장면에 할인율과 행사 가격을 크게 배치했습니다.",
+    "방석":"방석의 형태와 사용 시 편안함을 보여주고 2개 구성의 할인 가격을 강조합니다.",
+    "수면조끼":"잠든 아기의 사용 장면에 수면조끼 행사 가격과 종료 시점을 함께 표시했습니다.",
+    "선글라스":"선글라스 제품 사진과 재입고 소식을 함께 보여주며 가벼운 무게를 강조합니다.",
+    "이유식":"이유식 보온 용기의 사용 편의와 할인 혜택을 비밀링크 문구로 안내합니다.",
+    "강아지 밈":"강아지의 전후 모습을 과장한 밈으로 관심을 끌고 장 건강 제품을 소개합니다.",
+    "햄스터 로션":"햄스터 밈과 대화형 문구를 활용해 로션과 연말 구성 혜택을 소개합니다.",
+    "버블클렌저":"아이들의 목욕 장면으로 놀이하듯 사용할 수 있는 버블클렌저를 소개합니다.",
+    "보관박스":"캐릭터와 집 밖 보관 메시지로 계절옷과 캠핑용품 등의 보관을 제안합니다.",
+    "수납박스":"반복되는 캐릭터 반응과 단계별 할인율로 수납박스 행사 혜택을 강조합니다.",
+    "우주복":"아이가 움직이는 장면에 편안함과 당일 할인 혜택을 함께 보여줍니다.",
+    "유산균 재입고":"과장된 반응 이미지와 재입고 문구로 유산균의 판매 재개와 가격을 알립니다.",
+    "유아베개":"선착순 비밀링크 행사와 할인율, 추가 구성 혜택을 강하게 강조합니다."
   };
   const campaignRows = [
     [
@@ -37,13 +35,6 @@
   let current = 0;
   let caseIndex = -1;
   let sources = [];
-  function setZoom(on) {
-    viewer.classList.toggle("is-zoomed", on);
-    viewer.style.setProperty("--large-width", Math.max(image.naturalWidth, viewer.clientWidth * 1.65) + "px");
-    zoom.setAttribute("aria-pressed", String(on));
-    zoom.textContent = on ? "화면에 맞추기" : "원본 크기로 확대";
-    viewer.scrollLeft = 0;
-  }
   function display(index) {
     const item = sources[index];
     const rows = field("rows");
@@ -52,13 +43,12 @@
     image.src = item.url;
     image.alt = item.caption;
     field("caption").textContent = item.caption;
-    setZoom(false);
     Array.from(periods.children).forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
   }
   function open(title, kind, html, items) {
     field("title").textContent = title;
     dialog.classList.toggle("hub-preview", kind === "인사이트 허브");
-    zoom.hidden = kind === "인사이트 허브";
+    dialog.classList.toggle("creative-preview", gallery.length > 0);
     field("kind").textContent = kind;
     field("summary").innerHTML = html;
     sources = items;
@@ -66,7 +56,7 @@
     display(0);
     browse.hidden = !gallery.length;
     if (gallery.length) {
-      browse.querySelector("span").textContent = (current+1)+" / "+gallery.length;
+      field("count").textContent = (current+1)+" / "+gallery.length;
       browse.firstElementChild.disabled = current === 0;
       browse.lastElementChild.disabled = current === gallery.length-1;
     }
@@ -103,7 +93,13 @@
   Array.from(periods.children).forEach((b,i) => b.onclick = () => display(i));
   browse.firstElementChild.onclick = () => gallery[current-1]?.click();
   browse.lastElementChild.onclick = () => gallery[current+1]?.click();
-  zoom.onclick = () => setZoom(!viewer.classList.contains("is-zoomed"));
+  dialog.addEventListener("keydown", event => {
+    if (!gallery.length) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      gallery[current + (event.key === "ArrowLeft" ? -1 : 1)]?.click();
+    }
+  });
   field("close").onclick = () => dialog.close();
   dialog.addEventListener("click", e => { if(e.target === dialog) {const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();} });
 })();
