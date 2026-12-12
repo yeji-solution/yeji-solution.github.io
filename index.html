@@ -2988,15 +2988,15 @@
 .evidence figure {margin:0;min-width:0}.evidence figure a {display:block;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--bg-soft);cursor:zoom-in}
 .evidence img {display:block;width:100%;height:auto;aspect-ratio: 16 / 10;object-fit:contain}.creative-grid img {aspect-ratio:auto;object-fit:contain}
 .evidence .creative-grid a {overflow:visible;border-radius:0;cursor:pointer}
-.creative-panel {align-self:start}
-.creative-more {margin-top:16px}
-.creative-more summary {display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border:1px solid var(--line-strong);border-radius:9px;color:var(--brand);font-size:14px;font-weight:700;cursor:pointer;list-style:none}
+.creative-panel {display:flex;flex-direction:column}
+.creative-more {display:flex;flex:1;flex-direction:column;margin-top:16px}
+.creative-more summary {display:flex;order:1;margin-top:auto;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border:1px solid var(--line-strong);border-radius:9px;color:var(--brand);font-size:14px;font-weight:700;cursor:pointer;list-style:none}
 .creative-more summary::-webkit-details-marker {display:none}
 .creative-more summary::after {content:"＋"}
 .creative-more[open] summary::after {content:"−"}
 .creative-more .creative-less,.creative-more[open] .creative-more-label {display:none}
 .creative-more[open] .creative-less {display:inline}
-.creative-more .creative-grid {margin-top:16px}
+.creative-more .creative-grid {margin-bottom:16px}
 .evidence figcaption {font-size:13px;margin-top:6px}
 .evidence .creative-reference-note {margin:0 0 20px;color:var(--text-dim);font-size:13px;line-height:1.7}
 .evidence-links {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
@@ -3852,7 +3852,7 @@
       </figure>
     </div>
     <details class="creative-more">
-      <summary><span class="creative-more-label">나머지 소재 4개 보기</span><span class="creative-less">소재 접기</span></summary>
+      <summary><span class="creative-more-label">나머지 소재 8개 보기</span><span class="creative-less">소재 접기</span></summary>
       <div class="creative-grid">
       <figure>
         <a href="/email-assets/homepage-reference-16-final/12-organizer-box.jpg"><img alt="수납박스 원본 보기" loading="lazy" src="/email-assets/homepage-reference-16-final/12-organizer-box.jpg" width="1254" height="1254"/></a>
@@ -3870,9 +3870,6 @@
         <a href="/email-assets/homepage-reference-16-final/16-baby-pillow.png"><img alt="유아베개 원본 보기" loading="lazy" src="/email-assets/homepage-reference-16-final/16-baby-pillow.png" width="1254" height="1254"/></a>
         <figcaption>유아베개</figcaption>
       </figure>
-      </div>
-    </details>
-    <div class="creative-grid" id="outdoor-references">
       <figure>
         <a href="/email-assets/zigzag/outdoor-final-2026-12-13/01-womens-lightweight-padding.jpg"><img alt="여성 경량 패딩 원본 보기" loading="lazy" src="/email-assets/zigzag/outdoor-final-2026-12-13/01-womens-lightweight-padding.jpg" width="1080" height="1080"/></a>
         <figcaption>여성 경량 패딩</figcaption>
@@ -3889,7 +3886,8 @@
         <a href="/email-assets/zigzag/outdoor-final-2026-12-13/04-lightweight-hiking-shoes.jpg"><img alt="경량 등산화 원본 보기" loading="lazy" src="/email-assets/zigzag/outdoor-final-2026-12-13/04-lightweight-hiking-shoes.jpg" width="1080" height="1080"/></a>
         <figcaption>경량 등산화</figcaption>
       </figure>
-    </div>
+      </div>
+    </details>
   </article>
 </div>
 <div class="evidence-links">
