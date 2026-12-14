@@ -2988,7 +2988,7 @@
 .evidence figure {margin:0;min-width:0}.evidence figure a {display:block;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--bg-soft);cursor:zoom-in}
 .evidence img {display:block;width:100%;height:auto;aspect-ratio: 16 / 10;object-fit:contain}.creative-grid img {aspect-ratio:auto;object-fit:contain}
 .evidence .creative-grid a {overflow:visible;border-radius:0;cursor:pointer}
-.creative-panel {display:flex;flex-direction:column;align-self:start}
+.creative-panel {display:flex;flex-direction:column;align-self:start;scroll-margin-top:84px}
 .creative-more {display:flex;flex:1;flex-direction:column;margin-top:16px}
 .creative-more summary {display:flex;order:1;margin-top:auto;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border:1px solid var(--line-strong);border-radius:9px;color:var(--brand);font-size:14px;font-weight:700;cursor:pointer;list-style:none}
 .creative-more summary::-webkit-details-marker {display:none}
@@ -5541,6 +5541,19 @@
 
   updateSchedule();
 })();
+</script>
+<script>
+document.querySelectorAll('.creative-more > summary').forEach(function (summary) {
+  summary.addEventListener('click', function (event) {
+    var details = summary.parentElement;
+    if (!details.open) return;
+
+    event.preventDefault();
+    details.open = false;
+    summary.focus({ preventScroll: true });
+    details.closest('.creative-panel').scrollIntoView({ behavior: 'instant', block: 'start' });
+  });
+});
 </script>
 </body>
 </html>
