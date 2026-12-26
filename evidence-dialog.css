@@ -55,6 +55,6 @@ body:has(#evidence-dialog[open]) {overflow:hidden}
 #evidence-zoom button:not(:disabled):hover {border-color:var(--brand);background:var(--bg-band)}
 @media(max-width:600px){.hub-preview .ed-body{padding:12px}#evidence-zoom button{width:44px;height:44px;min-height:44px}#evidence-zoom{justify-content:center}.hub-preview .ed-image{max-height:58dvh}}
 
-.zz-refs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}.zz-refs button[aria-pressed=true]{background:var(--brand);color:#fff}
+.zz-refs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}#evidence-dialog .zz-refs button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
 .zz-table th,.zz-table td{white-space:nowrap}
 @media(max-width:600px){.zz-table{font-size:12.5px}.zz-table th,.zz-table td{padding:8px 5px;white-space:normal}}
