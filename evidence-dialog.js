@@ -142,6 +142,30 @@
       });
     });
   });
+  const metaRefs = [
+    {name:"뷰티", key:"beauty", spend:"1,713만 → 1.25억", sales:"2,532만 → 4.75억", roas:"148% → 381%"},
+    {name:"패션", key:"fashion", spend:"2,290만 → 1.02억", sales:"2,889만 → 3.68억", roas:"126% → 361%"}
+  ];
+  function metaSources(ref) {
+    return [{url:"/media/meta-ref/"+ref.key+"-before-wm.webp",caption:ref.name+" · 운영 전 광고관리자 화면"},{url:"/media/meta-ref/"+ref.key+"-after-wm.webp",caption:ref.name+" · 운영 후 광고관리자 화면"}];
+  }
+  document.querySelectorAll(".meta-open").forEach(trigger => {
+    trigger.setAttribute("aria-haspopup","dialog");
+    trigger.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      caseIndex = -1;
+      gallery = [];
+      const table = "<table class='zz-table'><thead><tr><th>사례</th><th>광고비</th><th>구매 매출</th><th>광고수익률</th></tr></thead><tbody>" + metaRefs.map(r => "<tr><th scope='row'>"+r.name+"</th><td>"+r.spend+"</td><td>"+r.sales+"</td><td>"+r.roas+"</td></tr>").join("") + "</tbody></table>";
+      const picker = "<div class='zz-refs' role='group' aria-label='사례 선택'>" + metaRefs.map((r,i) => "<button type='button' data-ref='"+i+"' aria-pressed='"+(i===0)+"'>"+r.name+"</button>").join("") + "</div>";
+      open("메타 운영 사례 2개","메타 광고관리자","<p>각 화면에 보이는 캠페인의 합계입니다. 사례를 고르면 아래에서 원본 화면을 볼 수 있습니다.</p>"+table+picker,metaSources(metaRefs[0]),["운영 전","운영 후"]);
+      field("summary").querySelectorAll(".zz-refs button").forEach(btn => btn.onclick = () => {
+        field("summary").querySelectorAll(".zz-refs button").forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
+        sources = metaSources(metaRefs[Number(btn.dataset.ref)]);
+        display(0);
+      });
+    });
+  });
   Array.from(periods.children).forEach((b,i) => b.onclick = () => display(i));
   browse.firstElementChild.onclick = () => gallery[current-1]?.click();
   browse.lastElementChild.onclick = () => gallery[current+1]?.click();
