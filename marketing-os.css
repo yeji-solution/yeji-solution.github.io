@@ -99,3 +99,5 @@
   .t-st{grid-area:st}.t-ch{grid-area:ch}.t-due{grid-area:due}.t-ti{grid-area:ti;font-size:15px}.t-cl{grid-area:cl}
   .ops-copy li span{display:none}.ops-copy ul{gap:8px}
 }
+
+.os-sub{margin:0 0 12px;font-size:clamp(18px,2vw,21px);font-weight:800;color:var(--text)}
