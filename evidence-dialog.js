@@ -118,15 +118,28 @@
       open("네이버 검색광고·디스플레이 운영 전후","네이버 광고관리자","<p>광고관리자 캠페인 18개 합계입니다.</p>"+table,[{url:"/media/naver-admgr/admgr-before-wm.webp",caption:"운영 전 광고관리자 화면"},{url:"/media/naver-admgr/admgr-after-wm.webp",caption:"운영 후 광고관리자 화면"}],["운영 전","운영 후"]);
     });
   });
+  const zzRefs = [
+    {name:"여성패션", key:"fashion", spend:"7,054만 → 8,371만", sales:"4.40억 → 8.46억", roas:"624% → 1,011%"},
+    {name:"패션 잡화", key:"acc", spend:"4,217만 → 5,463만", sales:"2.39억 → 5.50억", roas:"567% → 1,007%"},
+    {name:"일상복", key:"ably", spend:"1,338만 → 2,715만", sales:"8,842만 → 1.94억", roas:"661% → 715%"}
+  ];
+  function zzSources(ref) {
+    return [{url:"/media/zigzag-ref/"+ref.key+"-before-wm.webp",caption:ref.name+" · 운영 전 광고관리자 화면"},{url:"/media/zigzag-ref/"+ref.key+"-after-wm.webp",caption:ref.name+" · 운영 후 광고관리자 화면"}];
+  }
   document.querySelectorAll(".zz-open").forEach(trigger => {
     trigger.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       caseIndex = -1;
       gallery = [];
-      const rows = [["광고비","70,542,180원","83,710,450원"],["광고수익률","624%","1,011%"],["전환매출","4.40억 원","8.46억 원"],["클릭률","1.8%","3.1%"]];
-      const table = "<table><thead><tr><th>지표</th><th>운영 전</th><th>운영 후</th></tr></thead><tbody>" + rows.map(row => "<tr><th scope='row'>"+row[0]+"</th><td>"+row[1]+"</td><td>"+row[2]+"</td></tr>").join("") + "</tbody></table>";
-      open("지그재그 여성패션 운영 전후","지그재그 광고관리자","<p>각 월의 광고관리자 전체 광고 지표입니다.</p>"+table,[{url:"/media/zigzag-ref/fashion-before-wm.webp",caption:"운영 전 광고관리자 화면"},{url:"/media/zigzag-ref/fashion-after-wm.webp",caption:"운영 후 광고관리자 화면"}],["운영 전","운영 후"]);
+      const table = "<table class='zz-table'><thead><tr><th>사례</th><th>광고비</th><th>전환매출</th><th>광고수익률</th></tr></thead><tbody>" + zzRefs.map(r => "<tr><th scope='row'>"+r.name+"</th><td>"+r.spend+"</td><td>"+r.sales+"</td><td>"+r.roas+"</td></tr>").join("") + "</tbody></table>";
+      const picker = "<div class='zz-refs' role='group' aria-label='사례 선택'>" + zzRefs.map((r,i) => "<button type='button' data-ref='"+i+"' aria-pressed='"+(i===0)+"'>"+r.name+"</button>").join("") + "</div>";
+      open("지그재그 운영 사례 3개","지그재그 광고관리자","<p>각 사례의 광고관리자 전체 광고 지표입니다. 사례를 고르면 아래에서 원본 화면을 볼 수 있습니다.</p>"+table+picker,zzSources(zzRefs[0]),["운영 전","운영 후"]);
+      field("summary").querySelectorAll(".zz-refs button").forEach(btn => btn.onclick = () => {
+        field("summary").querySelectorAll(".zz-refs button").forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
+        sources = zzSources(zzRefs[Number(btn.dataset.ref)]);
+        display(0);
+      });
     });
   });
   Array.from(periods.children).forEach((b,i) => b.onclick = () => display(i));
