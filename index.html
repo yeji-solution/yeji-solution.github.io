@@ -3117,7 +3117,8 @@
 .hero-proof-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .hero-proof-rows > span { display: grid; gap: 4px; padding: 12px 14px; border-radius: 10px; background: #f3f6fb; }
 .hero-proof-row-label { color: #52617a; font-size: 13px; font-weight: 700; }
-.hero-proof-row-value { color: #435470; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hero-proof-row-value { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 5px; color: #435470; font-size: 15px; font-variant-numeric: tabular-nums; }
+.hero-proof-row-value > * { white-space: nowrap; }
 .hero-proof-row-value strong { color: #193b70; font-size: 18px; font-weight: 800; }
 .hero-proof-footer { display: flex; align-items: center; justify-content: space-between; gap: 9px; padding-top: 12px; border-top: 1px solid #e6ecf5; color: #435470; font-size: 14px; }
 .hero-proof-footer > span:last-child { flex: none; color: #203d69; font-size: 13px; font-weight: 700; }
@@ -3195,8 +3196,8 @@
       <span class="hero-proof-label">구매완료 광고수익률</span>
       <span class="hero-proof-metric"><span class="hero-proof-before">902.37%</span><span class="hero-proof-arrow" aria-label="에서">→</span><strong>1,193.08%</strong></span>
       <span class="hero-proof-rows">
-        <span><span class="hero-proof-row-label">평균 클릭당 비용</span><span class="hero-proof-row-value">2,121원 → <strong>1,065원</strong></span></span>
-        <span><span class="hero-proof-row-label">광고비</span><span class="hero-proof-row-value">1,216만 → <strong>2,152만 원</strong></span></span>
+        <span><span class="hero-proof-row-label">평균 클릭당 비용</span><span class="hero-proof-row-value"><span>2,121원 →</span> <strong>1,065원</strong></span></span>
+        <span><span class="hero-proof-row-label">광고비</span><span class="hero-proof-row-value"><span>1,216만 →</span> <strong>2,152만 원</strong></span></span>
       </span>
       <span class="hero-proof-footer"><span>월별 캠페인 64개 집계</span><span>원본 표 보기 <span aria-hidden="true">→</span></span></span>
     </a>
