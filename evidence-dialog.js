@@ -63,8 +63,8 @@
     const names = labels || ["대행 전 · 9월","대행 후 · 10월"];
     Array.from(periods.children).forEach((b,i) => { b.textContent = names[i] || ""; });
     field("title").textContent = title;
-    dialog.classList.toggle("hub-preview", kind === "인사이트 허브");
-    zoomControls.hidden = kind !== "인사이트 허브";
+    dialog.classList.toggle("hub-preview", kind === "이명수 마케팅 OS");
+    zoomControls.hidden = kind !== "이명수 마케팅 OS";
     setZoom(1);
     dialog.classList.toggle("creative-preview", gallery.length > 0);
     field("kind").textContent = kind;
@@ -91,7 +91,7 @@
       open(button.closest("article").querySelector("h4").textContent,"2026년 운영 사례","<p>"+scope+"</p>"+table,[{url:button.dataset.before,caption:"2026년 9월 원본 표"},{url:button.dataset.after,caption:"2026년 10월 원본 표"}],["2026년 9월","2026년 10월"]);
     };
   });
-  document.querySelectorAll(".evidence figure a,.evidence-links a[href$='.png']").forEach(link => {
+  document.querySelectorAll(".evidence figure a,.evidence-links a[href$='.png'],.os-ops a").forEach(link => {
     link.setAttribute("aria-haspopup","dialog");
     link.onclick = event => {
       event.preventDefault();
@@ -101,7 +101,7 @@
       current = gallery.indexOf(link);
       const figure = link.closest("figure");
       const title = figure?.querySelector("strong")?.textContent || figure?.querySelector("figcaption")?.textContent || "메타 운영 화면";
-      const kind = link.closest(".creative-panel")?.querySelector("h4").textContent.replace(/ \d+종$/,"") || (link.closest(".hub-grid") ? "인사이트 허브" : "메타 광고");
+      const kind = link.closest(".creative-panel")?.querySelector("h4").textContent.replace(/ \d+종$/,"") || (link.closest(".os-ops") ? "이명수 마케팅 OS" : "메타 광고");
       const note = Array.from(figure?.querySelectorAll(".hub-screen dd") || [], item => item.textContent).join(" ") || notes[title] || figure?.querySelector("figcaption")?.textContent || "신규 고객과 재방문 고객을 나누어 살펴본 운영 화면입니다.";
       open(title,kind,"<p>"+note+"</p>",[{url:link.href,caption:title+" · 상세 이미지"}]);
     };
@@ -115,7 +115,7 @@
       gallery = [];
       const rows = [["총비용","15,890,325원","27,672,803원"],["총 전환매출","1.03억 원","5.61억 원"],["총 전환수","3,670건","10,580건"],["구매완료 광고수익률","647.10%","729.18%"]];
       const table = "<table><thead><tr><th>지표</th><th>운영 전</th><th>운영 후</th></tr></thead><tbody>" + rows.map(row => "<tr><th scope='row'>"+row[0]+"</th><td>"+row[1]+"</td><td>"+row[2]+"</td></tr>").join("") + "</tbody></table>";
-      open("네이버 검색광고·디스플레이 운영 전후","네이버 광고관리자","<p>광고관리자 캠페인 18개 합계입니다.</p>"+table,[{url:"/media/naver-admgr/admgr-before-wm.webp",caption:"운영 전 광고관리자 화면"},{url:"/media/naver-admgr/admgr-after-wm.webp",caption:"운영 후 광고관리자 화면"}],["운영 전","운영 후"]);
+      open("네이버 검색광고·디스플레이 운영 전후","네이버 광고관리자","<p>광고관리자 캠페인 18개 합계입니다.</p>"+table,[{url:"/media/naver-admgr/admgr-before-wm.webp?v=2",caption:"운영 전 광고관리자 화면"},{url:"/media/naver-admgr/admgr-after-wm.webp?v=2",caption:"운영 후 광고관리자 화면"}],["운영 전","운영 후"]);
     });
   });
   const zzRefs = [
