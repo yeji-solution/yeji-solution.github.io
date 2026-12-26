@@ -8,7 +8,7 @@
   const search = document.getElementById('postSearch');
   const count = document.getElementById('postCount');
   const filters = [...document.querySelectorAll('.blog-filter')];
-  let cards = [];
+  let cards = [...feed.querySelectorAll('a[data-category]')];
   let category = 'all';
 
   const element = (tag, className, text) => {
@@ -75,6 +75,11 @@
       update();
     })
     .catch(() => {
+      if (cards.length) {
+        feed.setAttribute('aria-busy','false');
+        update();
+        return;
+      }
       feed.replaceChildren(element('p', 'post-feed-message', '글을 불러오지 못했습니다. 새로고침해 주세요.'));
       feed.setAttribute('aria-busy', 'false');
       if (count) count.textContent = '';
