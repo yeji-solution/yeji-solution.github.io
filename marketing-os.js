@@ -1,7 +1,7 @@
 (() => {
   const root = document.getElementById("osCal");
   if (!root) return;
-  const API = "https://sharn-calendar-public.lmsnism.workers.dev/events";
+  const API = "https://mslee-os-calendar.lmsnism.workers.dev/events";
   const CACHE = "os-calendar-v1";
   const COLORS = {"네이버": "#03a94d", "지그재그": "#ff3f7e", "에이블리": "#7357e0"};
   const PLATFORMS = ["전체", "네이버", "지그재그", "에이블리"];
@@ -88,28 +88,18 @@
     return `<div class="os-grid">${html}</div><div class="os-detail" aria-live="polite"><h4>${md(selected)} 일정 ${all.length}건</h4>${all.length ? `<ul class="os-list">${all.slice(0, limit).map(item).join("")}</ul>${more}` : `<p class="os-empty">이 날은 확인된 일정이 없어요.</p>`}</div>`;
   }
 
-  function renderList() {
-    const list = visible();
-    const groups = [
-      ["진행 중", list.filter((e) => status(e)[0] === "on").sort((a, b) => a.end.localeCompare(b.end))],
-      ["신청 받는 중", list.filter((e) => status(e)[0] === "apply").sort((a, b) => a.applyEnd.localeCompare(b.applyEnd))],
-      ["진행 예정", list.filter((e) => status(e)[0] === "soon" && diff(today, e.start) <= 60).sort((a, b) => a.start.localeCompare(b.start))],
-    ];
-    return groups.map(([title, g]) => `<div class="os-group"><h4>${title} ${g.length}건</h4>${g.length ? `<ul class="os-list">${g.slice(0, 10).map(item).join("")}</ul>${g.length > 10 ? `<p class="os-meta">외 ${g.length - 10}건은 달력에서 볼 수 있어요.</p>` : ""}` : `<p class="os-empty">해당하는 일정이 없어요.</p>`}</div>`).join("");
-  }
-
   function render() {
     const list = visible(), count = (k) => list.filter((e) => status(e)[0] === k).length;
     const [y, m] = month.split("-");
     root.innerHTML = `
       <div class="os-cal-top">
         <div class="os-month"><button type="button" class="os-nav" data-move="-1" aria-label="이전 달">‹</button><h3>${y}년 ${Number(m)}월</h3><button type="button" class="os-nav" data-move="1" aria-label="다음 달">›</button></div>
-        <div class="os-tools"><button type="button" class="os-today">오늘</button><div class="os-view" role="group" aria-label="보기 방식"><button type="button" data-view="calendar" aria-pressed="${view === "calendar"}">달력</button><button type="button" data-view="list" aria-pressed="${view === "list"}">목록</button></div></div>
+        <div class="os-tools"><button type="button" class="os-today">오늘</button></div>
       </div>
       <div class="os-filter" role="group" aria-label="플랫폼">${PLATFORMS.map((p) => `<button type="button" data-platform="${p}" aria-pressed="${p === platform}">${COLORS[p] ? `<i style="--c:${COLORS[p]}"></i>` : ""}${p}</button>`).join("")}</div>
       <div class="os-summary"><div class="on"><b>진행 중</b><strong>${count("on")}건</strong></div><div class="apply"><b>신청 받는 중</b><strong>${count("apply")}건</strong></div><div class="soon"><b>진행 예정</b><strong>${count("soon")}건</strong></div></div>
-      ${view === "calendar" ? renderCalendar() : renderList()}
-      <p class="os-meta">${syncedAt ? "션스페이스 기준 " + esc(syncedAt) + " 업데이트 · " : ""}행사명과 일정만 공개합니다</p>`;
+      ${renderCalendar()}
+      <p class="os-meta">${syncedAt ? esc(syncedAt) + " 업데이트 · " : ""}행사명과 일정만 공개합니다</p>`;
   }
 
   root.addEventListener("click", (ev) => {
