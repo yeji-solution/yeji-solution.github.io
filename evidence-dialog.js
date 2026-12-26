@@ -148,7 +148,7 @@
     {name:"패션", key:"fashion", spend:"2,290만 → 1.02억", sales:"2,889만 → 3.68억", roas:"126% → 361%"}
   ];
   function metaSources(ref) {
-    return [{url:"/media/meta-ref/"+ref.key+"-before-wm.webp?v=3",caption:ref.name+" · 운영 전 광고관리자 화면"},{url:"/media/meta-ref/"+ref.key+"-after-wm.webp?v=3",caption:ref.name+" · 운영 후 광고관리자 화면"}];
+    return [{url:"/media/meta-ref/"+ref.key+"-before-wm.webp?v=4",caption:ref.name+" · 운영 전 광고관리자 화면"},{url:"/media/meta-ref/"+ref.key+"-after-wm.webp?v=4",caption:ref.name+" · 운영 후 광고관리자 화면"}];
   }
   document.querySelectorAll(".meta-open").forEach(trigger => {
     trigger.setAttribute("aria-haspopup","dialog");
