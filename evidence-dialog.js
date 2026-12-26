@@ -96,12 +96,12 @@
     link.onclick = event => {
       event.preventDefault();
       caseIndex = -1;
-      const panel = link.closest(".creative-panel");
+      const panel = link.closest(".creative-panel,.creative-show");
       gallery = panel ? Array.from(panel.querySelectorAll("figure a")) : [];
       current = gallery.indexOf(link);
       const figure = link.closest("figure");
       const title = figure?.querySelector("strong")?.textContent || figure?.querySelector("figcaption")?.textContent || "메타 운영 화면";
-      const kind = link.closest(".creative-panel")?.querySelector("h4").textContent.replace(/ \d+종$/,"") || (link.closest(".os-ops") ? "이명수 마케팅 OS" : "메타 광고");
+      const kind = link.closest(".creative-show") ? "아웃도어 광고 소재" : link.closest(".creative-panel")?.querySelector("h4").textContent.replace(/ \d+종$/,"") || (link.closest(".os-ops") ? "이명수 마케팅 OS" : "메타 광고");
       const note = Array.from(figure?.querySelectorAll(".hub-screen dd") || [], item => item.textContent).join(" ") || notes[title] || figure?.querySelector("figcaption")?.textContent || "신규 고객과 재방문 고객을 나누어 살펴본 운영 화면입니다.";
       open(title,kind,"<p>"+note+"</p>",[{url:link.href,caption:title+" · 상세 이미지"}]);
     };

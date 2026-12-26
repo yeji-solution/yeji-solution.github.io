@@ -3045,7 +3045,7 @@
 </style>
 <link rel="stylesheet" href="/evidence-dialog.css?v=20261226-zz4">
 <link rel="stylesheet" href="/marketing-os.css?v=3">
-<script src="/evidence-dialog.js?v=20261226-os2" defer></script>
+<script src="/evidence-dialog.js?v=20261226-cs1" defer></script>
 <script src="/blog/post-list.js?v=20261226" defer></script>
 <script src="/reply-date.js?v=20261226" defer></script>
 <script src="/contact-phone.js?v=20261226" defer></script>
@@ -3054,21 +3054,60 @@
 @media(max-width:768px){body:has(#contact:focus-within) .to-top{visibility:hidden}}
 .case-note{margin:14px 0 0;color:#506079;line-height:1.65;font-size:14px}
 .ops-merged{margin-top:8px}
-.ops-merged-title{margin:0 0 18px;font-size:clamp(21px,2.6vw,27px);font-weight:800;letter-spacing:-.02em}
-.ops-merged-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
-.ops-merged-grid article{padding:clamp(18px,2.2vw,24px);background:#fff;border:1px solid var(--line-strong);border-radius:var(--radius-card)}
-.ops-merged-tag{display:inline-block;margin-bottom:12px;padding:4px 10px;border-radius:999px;background:var(--bg-band-strong);color:var(--brand);font-size:13px;font-weight:800}
-.ops-merged-grid ul,.ops-merged-grid ol{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.ops-merged-title{margin:0 0 6px;font-size:clamp(21px,2.6vw,27px);font-weight:800;letter-spacing:-.02em}
+.ops-merged-lead{margin:0 0 20px;color:var(--text-sub);font-size:15px}
+.ops-merged-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.ops-merged-grid article{position:relative;overflow:hidden;padding:clamp(20px,2.2vw,26px);background:linear-gradient(180deg,#fff 0%,#fbfcfe 100%);border:1px solid var(--line-strong);border-radius:18px;box-shadow:0 10px 28px #172b4810;transition:transform .25s ease,box-shadow .25s ease}
+.ops-merged-grid article::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--acc)}
+.ops-merged-grid article:hover{transform:translateY(-3px);box-shadow:0 16px 34px #172b481c}
+.ops-merged-grid article:nth-child(1){--acc:#1b2a4e;--soft:#e9eef5}
+.ops-merged-grid article:nth-child(2){--acc:#2f6bff;--soft:#e8f0ff}
+.ops-merged-grid article:nth-child(3){--acc:#00b33c;--soft:#e4f7ea}
+.ops-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.ops-ico{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--acc)}
+.ops-ico svg{width:21px;height:21px}
+.ops-merged-tag{font-size:17px;font-weight:800;color:var(--text);letter-spacing:-.01em}
+.ops-merged-grid ul,.ops-merged-grid ol{display:grid;gap:14px;margin:0;padding:0;list-style:none}
 .ops-merged-grid li{font-size:14.5px;line-height:1.55;color:var(--text-sub)}
 .ops-merged-grid li b{display:block;margin-bottom:2px;font-size:15.5px;color:var(--text)}
-.ops-merged-grid ol{counter-reset:op}
-.ops-merged-grid ol li{position:relative;padding-left:30px;counter-increment:op}
-.ops-merged-grid ol li::before{content:counter(op);position:absolute;left:0;top:1px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:800}
-.ops-fit li{position:relative;padding-left:22px;font-weight:600;color:var(--text)!important}
-.ops-fit li::before{content:'✓';position:absolute;left:0;color:var(--naver);font-weight:800}
-.ops-less{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line-strong);font-size:13.5px;line-height:1.55;color:var(--text-dim)}
-.ops-less b{display:block;color:var(--text-sub)}
-@media(max-width:860px){.ops-merged-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}.ops-merged-grid article{scroll-snap-align:start}}
+.ops-std li{position:relative;padding-left:16px}
+.ops-std li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:2px;background:var(--acc)}
+.ops-merged-grid ol{counter-reset:op;position:relative}
+.ops-merged-grid ol::before{content:"";position:absolute;left:13px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--acc),#2f6bff22)}
+.ops-merged-grid ol li{position:relative;padding-left:40px;counter-increment:op}
+.ops-merged-grid ol li::before{content:counter(op);position:absolute;left:0;top:0;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--acc);color:var(--acc);font-size:13px;font-weight:800;box-shadow:0 0 0 4px #fff}
+.ops-fit{gap:9px!important}
+.ops-fit li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:var(--soft);font-weight:650;color:var(--text)!important}
+.ops-fit li::before{content:"✓";display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;font-size:11px;font-weight:900}
+.ops-less{margin:14px 0 0;padding:11px 13px;border-radius:12px;background:#f5f6f8;font-size:13.5px;line-height:1.55;color:var(--text-dim)}
+.ops-less b{display:block;margin-bottom:2px;color:var(--text-sub)}
+.ops-merged-grid.reveal article{opacity:0;transform:translateY(18px)}
+.ops-merged-grid.reveal.in article{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.ops-merged-grid.reveal.in article:nth-child(2){transition-delay:.12s}.ops-merged-grid.reveal.in article:nth-child(3){transition-delay:.24s}
+@media(max-width:860px){.ops-merged-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}.ops-merged-grid article{scroll-snap-align:start}.ops-merged-grid article:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.ops-merged-grid.reveal article{opacity:1!important;transform:none!important}}
+.creative-show{position:relative;max-width:820px;margin:8px auto 40px;padding:28px 0 0;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#2a4a7a 0%,#15233b 55%,#0f1a2d 100%);box-shadow:0 18px 44px #172b4830}
+.creative-show::after{content:"";position:absolute;left:50%;top:44%;width:60%;height:60%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#00c73c33,transparent);pointer-events:none}
+.cs-stage{position:relative;z-index:1;height:clamp(220px,40vw,340px);perspective:1100px}
+.cs-card{position:absolute;left:50%;top:0;width:clamp(200px,36vw,320px);margin:0;transform:translateX(-50%);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s ease,filter .6s ease;will-change:transform}
+.cs-card a{display:block;border-radius:16px;overflow:hidden;box-shadow:0 18px 36px #0008;cursor:pointer}
+.cs-card img{display:block;width:100%;height:auto;aspect-ratio:1}
+.cs-card figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cs-card[data-pos="0"]{z-index:4;transform:translateX(-50%) translateZ(0) scale(1)}
+.cs-card[data-pos="1"]{z-index:3;transform:translateX(12%) translateZ(-160px) rotateY(-28deg) scale(.86);filter:brightness(.72)}
+.cs-card[data-pos="-1"]{z-index:3;transform:translateX(-112%) translateZ(-160px) rotateY(28deg) scale(.86);filter:brightness(.72)}
+.cs-card[data-pos="2"]{z-index:1;transform:translateX(-50%) translateZ(-320px) scale(.7);opacity:0}
+.creative-show:not(.in) .cs-card{opacity:0;transform:translateX(-50%) translateY(60px) scale(.8)!important}
+.creative-show.in .cs-card:nth-child(2){transition-delay:.08s}.creative-show.in .cs-card:nth-child(3){transition-delay:.16s}.creative-show.in .cs-card:nth-child(4){transition-delay:.24s}
+.creative-show.ready .cs-card{transition-delay:0s!important}
+.cs-bar{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:18px 20px 16px;color:#fff}
+.cs-title{font-size:13px;font-weight:700;color:#b4c3dc}
+.cs-name{font-size:15px;font-weight:800}
+.cs-dots{display:flex;gap:6px;margin-left:auto}
+.cs-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#ffffff4d;cursor:pointer;transition:width .3s,background .3s}
+.cs-dots button[aria-current="true"]{width:24px;background:#00c73c}
+@media(max-width:720px){.creative-show{margin:4px auto 28px;padding-top:20px;border-radius:18px}.cs-card{width:52vw}.cs-card[data-pos="1"]{transform:translateX(8%) translateZ(-140px) rotateY(-26deg) scale(.82)}.cs-card[data-pos="-1"]{transform:translateX(-108%) translateZ(-140px) rotateY(26deg) scale(.82)}.cs-stage{height:52vw}.cs-title{display:none}.cs-bar{padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){.cs-card{transition:none}}
 #simulator{scroll-margin-top:74px}
 #simulator .sim-start{display:none}
 #simulator.sim-collapsed .sim-start{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:6px;border:0;border-radius:12px;background:var(--brand);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
@@ -3107,7 +3146,6 @@
 .hero-film video { display: block; width: 100%; height: auto; aspect-ratio: 8/5; background: #122435; }
 .hero-film figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 16px; color: #fff; font-size: 14px; font-weight: 650; }
 .hero-film figcaption a { display: inline-flex; align-items: center; min-height: 44px; color: #b4f5da; }
-.creative-film { max-width: 720px; margin: 0 auto 20px; }
 .hero-proof { display: grid; align-content: start; gap: 14px; min-width: 0; padding: clamp(20px, 2.6vw, 32px); border: 1px solid #d9e3f2; border-top: 4px solid var(--brand); border-radius: 18px; background: #fff; color: #203657; text-decoration: none; word-break: keep-all; box-shadow: 0 12px 30px #172b481f; }
 .hero-proof:hover { text-decoration: none; box-shadow: 0 16px 34px #172b482e; }
 .hero-proof:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
@@ -4000,12 +4038,15 @@
 <div class="evidence" id="campaigns">
 <h3>실제 광고 소재</h3>
 <p class="creative-reference-note">실제 광고 소재를 바탕으로 만든 레퍼런스 예시입니다. 브랜드 로고는 MS LEE 로고로 교체했습니다.</p>
-<figure class="hero-film creative-film">
-  <video id="creative-film" muted playsinline loop preload="none" poster="/media/outdoor-creatives.jpg" width="960" height="600" aria-label="여성 경량 패딩, 등산 메쉬캡, 드라이넷 베이스레이어, 경량 등산화의 광고 소재를 차례로 보여주는 영상">
-    <source src="/media/outdoor-creatives.mp4" type="video/mp4">
-  </video>
-  <figcaption><span>아웃도어 광고 소재 레퍼런스</span></figcaption>
-</figure>
+<div class="creative-show" id="creativeShow" aria-roledescription="carousel" aria-label="아웃도어 광고 소재 레퍼런스 4종">
+  <div class="cs-stage">
+    <figure class="cs-card" data-i="0"><a href="/email-assets/zigzag/outdoor-final-2026-12-13/01-womens-lightweight-padding.jpg"><img src="/email-assets/zigzag/outdoor-final-2026-12-13/thumb/01-womens-lightweight-padding.jpg" alt="여성 경량 패딩 광고 소재" width="640" height="640" loading="lazy" decoding="async"></a><figcaption>여성 경량 패딩</figcaption></figure>
+    <figure class="cs-card" data-i="1"><a href="/email-assets/zigzag/outdoor-final-2026-12-13/02-hiking-mesh-cap.jpg"><img src="/email-assets/zigzag/outdoor-final-2026-12-13/thumb/02-hiking-mesh-cap.jpg" alt="등산 메쉬캡 광고 소재" width="640" height="640" loading="lazy" decoding="async"></a><figcaption>등산 메쉬캡</figcaption></figure>
+    <figure class="cs-card" data-i="2"><a href="/email-assets/zigzag/outdoor-final-2026-12-13/03-drynet-base-layer.jpg"><img src="/email-assets/zigzag/outdoor-final-2026-12-13/thumb/03-drynet-base-layer.jpg" alt="드라이넷 베이스레이어 광고 소재" width="640" height="640" loading="lazy" decoding="async"></a><figcaption>드라이넷 베이스레이어</figcaption></figure>
+    <figure class="cs-card" data-i="3"><a href="/email-assets/zigzag/outdoor-final-2026-12-13/04-lightweight-hiking-shoes.jpg"><img src="/email-assets/zigzag/outdoor-final-2026-12-13/thumb/04-lightweight-hiking-shoes.jpg" alt="경량 등산화 광고 소재" width="640" height="640" loading="lazy" decoding="async"></a><figcaption>경량 등산화</figcaption></figure>
+  </div>
+  <div class="cs-bar"><span class="cs-title">아웃도어 광고 소재 레퍼런스</span><span class="cs-name" aria-live="polite">여성 경량 패딩</span><span class="cs-dots"><button type="button" aria-label="여성 경량 패딩 보기" data-go="0"></button><button type="button" aria-label="등산 메쉬캡 보기" data-go="1"></button><button type="button" aria-label="드라이넷 베이스레이어 보기" data-go="2"></button><button type="button" aria-label="경량 등산화 보기" data-go="3"></button></span></div>
+</div>
 <div class="case-panels">
   <article class="creative-panel">
     <h4>네이버 GFA 배너 10종</h4>
@@ -4111,17 +4152,18 @@
   <div class="wrap">
 <div class="ops-merged" id="reading-principles">
 <h3 class="ops-merged-title">이렇게 운영합니다</h3>
-<div class="ops-merged-grid">
+<p class="ops-merged-lead">기준을 정하고, 단계별로 점검하며, 끝까지 직접 운영합니다.</p>
+<div class="ops-merged-grid reveal">
   <article>
-    <span class="ops-merged-tag">운영 기준</span>
-    <ul>
+    <div class="ops-head"><span class="ops-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><span class="ops-merged-tag">운영 기준</span></div>
+    <ul class="ops-std">
       <li><b>데이터 기반 예산 제안</b>상품 가격대·타깃·구매 패턴을 비교해 매체별 예산을 제안합니다.</li>
       <li><b>전환 단계별 성과 점검</b>클릭률·전환수·광고수익률을 함께 보고 성과가 달라진 단계를 찾습니다.</li>
       <li><b>처음부터 직접 운영</b>첫 상담에서 정한 목표로 계정 설정과 운영을 직접 맡습니다.</li>
     </ul>
   </article>
   <article>
-    <span class="ops-merged-tag">진행 과정</span>
+    <div class="ops-head"><span class="ops-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="ops-merged-tag">진행 과정</span></div>
     <ol>
       <li><b>계정 인계 후 첫 7일</b>계정 구조와 성과를 진단하고, 첫 리포트로 개선 우선순위를 안내합니다.</li>
       <li><b>첫 한 달</b>키워드·타깃·소재를 정리하고, 반응에 따라 입찰과 예산을 조정합니다.</li>
@@ -4129,7 +4171,7 @@
     </ol>
   </article>
   <article id="fit">
-    <span class="ops-merged-tag">잘 맞는 광고주</span>
+    <div class="ops-head"><span class="ops-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="ops-merged-tag">잘 맞는 광고주</span></div>
     <ul class="ops-fit">
       <li>객단가가 있는 네이버 판매자</li>
       <li>2030 여성 타깃 패션·뷰티 상품</li>
@@ -4195,23 +4237,6 @@
     </div>
   </div>
 </section></div></details>
-</div>
-
-<div class="sim-shortcut-section reading-shortcut">
-  <div class="wrap">
-    <a href="#simulator" class="sim-shortcut" id="simShortcut">
-      <span class="ss-icon" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 17l5-5 4 4 7-8"/><path d="M15 8h4v4"/>
-        </svg>
-      </span>
-      <span class="ss-text">
-        <strong>내 광고, 30초 셀프 진단</strong>
-        <span class="ss-sub">매체와 운영 상태를 선택해 먼저 확인할 항목을 살펴보세요</span>
-      </span>
-      <span class="ss-arrow" aria-hidden="true">→</span>
-    </a>
-  </div>
 </div>
 
 <p class="reading-guide">궁금한 항목을 펼쳐 운영 방법과 점검 기준을 확인하세요.</p>
@@ -5695,18 +5720,9 @@ function playHeroWhenVisible(video) {
     update();
   }
 }
-playHeroWhenVisible(document.getElementById('creative-film'));
-document.querySelector('.hero-film a').addEventListener('click', event => {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  const source = event.currentTarget.getAttribute('href');
-  const galleryLink = document.querySelector('.creative-panel a[href="' + source + '"]');
-  if (galleryLink?.onclick) {
-    event.preventDefault();
-    galleryLink.click();
-  }
-});
 </script>
 <script src="/marketing-os.js?v=5" defer></script>
+<script src="/creative-show.js?v=1" defer></script>
 <script src="/new-badge.js?v=2" defer></script>
 </body>
 </html>
