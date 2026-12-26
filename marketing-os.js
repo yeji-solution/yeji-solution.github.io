@@ -12,7 +12,7 @@
   const md = (d) => d ? Number(d.slice(5, 7)) + "/" + Number(d.slice(8, 10)) : "";
   const addDays = (d, n) => { const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
   const diff = (a, b) => Math.round((new Date(b + "T00:00:00Z") - new Date(a + "T00:00:00Z")) / 864e5);
-  let events = [], platform = "전체", view = "calendar", selected = today, month = today.slice(0, 7), syncedAt = null;
+  let expanded = false, events = [], platform = "전체", view = "calendar", selected = today, month = today.slice(0, 7), syncedAt = null;
 
   function normalize(list) {
     const seen = new Map();
@@ -83,7 +83,9 @@
       html += `<button type="button" class="os-day${d.slice(0, 7) !== month ? " out" : ""}${d === today ? " today" : ""}" data-day="${d}" aria-pressed="${d === selected}" aria-label="${md(d)} 일정 ${all.length}건"><span class="n">${Number(d.slice(8))}</span>${chips.slice(0, 3).join("")}${chips.length > 3 ? `<span class="os-more">+${chips.length - 3}</span>` : ""}<span class="os-dots">${dots}</span></button>`;
     }
     const {all} = onDay(selected);
-    return `<div class="os-grid">${html}</div><div class="os-detail" aria-live="polite"><h4>${md(selected)} 일정 ${all.length}건</h4>${all.length ? `<ul class="os-list">${all.map(item).join("")}</ul>` : `<p class="os-empty">이 날은 확인된 일정이 없어요.</p>`}</div>`;
+    const limit = expanded ? all.length : (matchMedia("(max-width:720px)").matches ? 3 : 4);
+    const more = all.length > limit ? `<button type="button" class="os-more-btn" data-expand="1">${all.length - limit}건 더 보기</button>` : "";
+    return `<div class="os-grid">${html}</div><div class="os-detail" aria-live="polite"><h4>${md(selected)} 일정 ${all.length}건</h4>${all.length ? `<ul class="os-list">${all.slice(0, limit).map(item).join("")}</ul>${more}` : `<p class="os-empty">이 날은 확인된 일정이 없어요.</p>`}</div>`;
   }
 
   function renderList() {
@@ -113,6 +115,8 @@
   root.addEventListener("click", (ev) => {
     const b = ev.target.closest("button");
     if (!b) return;
+    if (b.dataset.expand) { expanded = true; render(); return; }
+    expanded = false;
     if (b.dataset.move) { const t = new Date(month + "-01T00:00:00Z"); t.setUTCMonth(t.getUTCMonth() + Number(b.dataset.move)); month = t.toISOString().slice(0, 7); selected = month === today.slice(0, 7) ? today : month + "-01"; }
     else if (b.classList.contains("os-today")) { month = today.slice(0, 7); selected = today; view = "calendar"; }
     else if (b.dataset.view) view = b.dataset.view;

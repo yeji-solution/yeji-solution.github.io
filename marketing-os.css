@@ -63,3 +63,5 @@
   .os-ops{grid-template-columns:1fr}
 }
 @media(max-width:720px){.os-day.today .n{align-self:center}}
+.os-more-btn{margin-top:8px;width:100%;height:40px;border:1px dashed var(--line-strong);border-radius:10px;background:#fff;color:var(--brand);font-size:14px;font-weight:700}
+@media(max-width:720px){.os-ops li span{display:none}.os-ops ul{gap:8px}.os-ops li b{font-size:15px}}
