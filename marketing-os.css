@@ -105,7 +105,8 @@
 .ops-call b{display:block;font-size:15.5px;color:var(--text);margin-bottom:3px}
 .ops-call span{display:block;font-size:14px;line-height:1.55;color:var(--text-sub)}
 .ops-flow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0;font-size:14px;font-weight:700;color:var(--text-sub)}
-.ops-flow span{padding:3px 10px;border-radius:99px;background:var(--bg-band-strong);color:var(--brand)}
+.ops-flow .g{padding:0;background:none;color:inherit;white-space:nowrap}
+.ops-flow .g span{padding:3px 10px;border-radius:99px;background:var(--bg-band-strong);color:var(--brand)}
 .ops-flow b{color:#ff7a1a}
 @media(max-width:1000px){
   .os-ops{grid-template-columns:1fr}
