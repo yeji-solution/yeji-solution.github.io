@@ -125,8 +125,8 @@
       caseIndex = -1;
       gallery = [];
       const rows = [["광고비","70,542,180원","83,710,450원"],["광고수익률","624%","1,011%"],["전환매출","4.40억 원","8.46억 원"],["클릭률","1.8%","3.1%"]];
-      const table = "<table><thead><tr><th>지표</th><th>2024년 12월</th><th>2025년 1월</th></tr></thead><tbody>" + rows.map(row => "<tr><th scope='row'>"+row[0]+"</th><td>"+row[1]+"</td><td>"+row[2]+"</td></tr>").join("") + "</tbody></table>";
-      open("지그재그 여성패션 운영 전후","지그재그 광고관리자","<p>각 월의 광고관리자 전체 광고 지표입니다.</p>"+table,[{url:"/media/zigzag-ref/fashion-before-wm.webp",caption:"2024년 12월 광고관리자 화면"},{url:"/media/zigzag-ref/fashion-after-wm.webp",caption:"2025년 1월 광고관리자 화면"}],["2024년 12월","2025년 1월"]);
+      const table = "<table><thead><tr><th>지표</th><th>운영 전</th><th>운영 후</th></tr></thead><tbody>" + rows.map(row => "<tr><th scope='row'>"+row[0]+"</th><td>"+row[1]+"</td><td>"+row[2]+"</td></tr>").join("") + "</tbody></table>";
+      open("지그재그 여성패션 운영 전후","지그재그 광고관리자","<p>각 월의 광고관리자 전체 광고 지표입니다.</p>"+table,[{url:"/media/zigzag-ref/fashion-before-wm.webp",caption:"운영 전 광고관리자 화면"},{url:"/media/zigzag-ref/fashion-after-wm.webp",caption:"운영 후 광고관리자 화면"}],["운영 전","운영 후"]);
     });
   });
   Array.from(periods.children).forEach((b,i) => b.onclick = () => display(i));
