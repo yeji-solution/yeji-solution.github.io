@@ -4,8 +4,8 @@
 #evidence-kind {font-size:13px;font-weight:700;color:var(--naver-dark);margin:0 0 4px}
 #evidence-title {font-size:clamp(20px,3vw,30px);line-height:1.25;margin:0}
 .ed-body {padding:20px 24px 24px}
-#evidence-dialog button,.case-open {border:1px solid var(--line-strong);background:#fff;border-radius:9px;padding:9px 13px;min-height:44px;font:inherit;font-weight:700;cursor:pointer;color:var(--brand)}
-.case-open,#evidence-periods button[aria-pressed=true] {background:var(--brand);color:white}
+#evidence-dialog button,.case-open,.case-panel .nv-open {border:1px solid var(--line-strong);background:#fff;border-radius:9px;padding:9px 13px;min-height:44px;font:inherit;font-weight:700;cursor:pointer;color:var(--brand)}
+.case-open,.case-panel .nv-open,#evidence-periods button[aria-pressed=true] {background:var(--brand);color:white}
 #evidence-periods,.ed-tools {display:flex;align-items:center;gap:8px;margin:16px 0 8px}.ed-tools {justify-content:space-between;flex-wrap:wrap}
 #evidence-dialog [hidden]{display:none}
 #evidence-summary p {line-height:1.65;margin:4px 0 12px;color:var(--text-sub)}

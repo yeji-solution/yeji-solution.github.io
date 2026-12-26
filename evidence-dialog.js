@@ -85,10 +85,8 @@
     button.onclick = () => {
       caseIndex = index;
       gallery = [];
-      const rows = index === 0 ? [
-        ["평균 클릭당 비용","2,121원","1,065원"],["총 광고비","1,216만 원","2,152만 원"],["구매완료 광고수익률","902.37%","1,193.08%"]
-      ] : [["표에 표시된 캠페인","3개","4개"],["구매완료 수 합계","2건","470건"],["캠페인별 광고수익률","자료 미표시","958% ~ 2,178%"]];
-      const scope = index === 0 ? "각 월의 캠페인 64개 집계 기준입니다." : "표에 나온 캠페인의 구성과 수가 다릅니다. 구매완료 수는 표시된 행의 합계이며, 10월 광고수익률은 캠페인별 범위입니다.";
+      const rows = [["표에 표시된 캠페인","3개","4개"],["구매완료 수 합계","2건","470건"],["캠페인별 광고수익률","자료 미표시","958% ~ 2,178%"]];
+      const scope = "표에 나온 캠페인의 구성과 수가 다릅니다. 구매완료 수는 표시된 행의 합계이며, 10월 광고수익률은 캠페인별 범위입니다.";
       const table = "<table><thead><tr><th>지표</th><th>2026년 9월</th><th>2026년 10월</th></tr></thead><tbody>" + rows.map(row => "<tr><th scope='row'>"+row[0]+"</th><td>"+row[1]+"</td><td>"+row[2]+"</td></tr>").join("")+"</tbody></table>";
       open(button.closest("article").querySelector("h4").textContent,"2026년 운영 사례","<p>"+scope+"</p>"+table,[{url:button.dataset.before,caption:"2026년 9월 원본 표"},{url:button.dataset.after,caption:"2026년 10월 원본 표"}],["2026년 9월","2026년 10월"]);
     };
