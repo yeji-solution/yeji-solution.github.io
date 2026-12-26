@@ -93,6 +93,7 @@
     }).then(function (data) {
       form.hidden = true; form.removeAttribute('aria-busy');
       var success = document.getElementById('success'); success.hidden = false;
+      success.querySelector('[data-accepted-date]').textContent = window.nextBusinessDay?.() || '다음 영업일';
       document.getElementById('receipt').textContent = '접수 번호: ' + data.id;
       document.getElementById('success-message').textContent = phone ? '남겨주신 전화번호로 연락드릴 수 있습니다.' : email ? '남겨주신 이메일로 답변드리겠습니다.' : '안내 메일을 받으신 주소로 답변드리겠습니다.';
       success.focus();
