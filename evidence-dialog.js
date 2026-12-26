@@ -115,7 +115,7 @@
       gallery = [];
       const rows = [["총비용","15,890,325원","27,672,803원"],["총 전환매출","1.03억 원","5.61억 원"],["총 전환수","3,670건","10,580건"],["구매완료 광고수익률","647.10%","729.18%"]];
       const table = "<table><thead><tr><th>지표</th><th>운영 전</th><th>운영 후</th></tr></thead><tbody>" + rows.map(row => "<tr><th scope='row'>"+row[0]+"</th><td>"+row[1]+"</td><td>"+row[2]+"</td></tr>").join("") + "</tbody></table>";
-      open("네이버 검색광고·디스플레이 운영 전후","네이버 광고관리자","<p>광고관리자 캠페인 18개 합계입니다.</p>"+table,[{url:"/media/naver-admgr/admgr-before-wm.webp?v=4",caption:"운영 전 광고관리자 화면"},{url:"/media/naver-admgr/admgr-after-wm.webp?v=4",caption:"운영 후 광고관리자 화면"}],["운영 전","운영 후"]);
+      open("네이버 검색광고·디스플레이 운영 전후","네이버 광고관리자","<p>광고관리자 캠페인 18개 합계입니다.</p>"+table,[{url:"/media/naver-admgr/admgr-before-wm.webp?v=5",caption:"운영 전 광고관리자 화면"},{url:"/media/naver-admgr/admgr-after-wm.webp?v=5",caption:"운영 후 광고관리자 화면"}],["운영 전","운영 후"]);
     });
   });
   const zzRefs = [
@@ -124,7 +124,7 @@
     {name:"일상복", key:"ably", spend:"1,338만 → 2,715만", sales:"8,842만 → 1.94억", roas:"661% → 715%"}
   ];
   function zzSources(ref) {
-    return [{url:"/media/zigzag-ref/"+ref.key+"-before-wm.webp?v=2",caption:ref.name+" · 운영 전 광고관리자 화면"},{url:"/media/zigzag-ref/"+ref.key+"-after-wm.webp?v=2",caption:ref.name+" · 운영 후 광고관리자 화면"}];
+    return [{url:"/media/zigzag-ref/"+ref.key+"-before-wm.webp?v=3",caption:ref.name+" · 운영 전 광고관리자 화면"},{url:"/media/zigzag-ref/"+ref.key+"-after-wm.webp?v=3",caption:ref.name+" · 운영 후 광고관리자 화면"}];
   }
   document.querySelectorAll(".zz-open").forEach(trigger => {
     trigger.addEventListener("click", event => {
@@ -148,7 +148,7 @@
     {name:"패션", key:"fashion", spend:"2,290만 → 1.02억", sales:"2,889만 → 3.68억", roas:"126% → 361%"}
   ];
   function metaSources(ref) {
-    return [{url:"/media/meta-ref/"+ref.key+"-before-wm.webp?v=2",caption:ref.name+" · 운영 전 광고관리자 화면"},{url:"/media/meta-ref/"+ref.key+"-after-wm.webp?v=2",caption:ref.name+" · 운영 후 광고관리자 화면"}];
+    return [{url:"/media/meta-ref/"+ref.key+"-before-wm.webp?v=3",caption:ref.name+" · 운영 전 광고관리자 화면"},{url:"/media/meta-ref/"+ref.key+"-after-wm.webp?v=3",caption:ref.name+" · 운영 후 광고관리자 화면"}];
   }
   document.querySelectorAll(".meta-open").forEach(trigger => {
     trigger.setAttribute("aria-haspopup","dialog");
