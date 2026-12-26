@@ -59,7 +59,9 @@
     field("caption").textContent = item.caption;
     Array.from(periods.children).forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
   }
-  function open(title, kind, html, items) {
+  function open(title, kind, html, items, labels) {
+    const names = labels || ["대행 전 · 9월","대행 후 · 10월"];
+    Array.from(periods.children).forEach((b,i) => { b.textContent = names[i] || ""; });
     field("title").textContent = title;
     dialog.classList.toggle("hub-preview", kind === "인사이트 허브");
     zoomControls.hidden = kind !== "인사이트 허브";
@@ -105,6 +107,17 @@
       const note = Array.from(figure?.querySelectorAll(".hub-screen dd") || [], item => item.textContent).join(" ") || notes[title] || figure?.querySelector("figcaption")?.textContent || "신규 고객과 재방문 고객을 나누어 살펴본 운영 화면입니다.";
       open(title,kind,"<p>"+note+"</p>",[{url:link.href,caption:title+" · 상세 이미지"}]);
     };
+  });
+  document.querySelectorAll(".zz-open").forEach(trigger => {
+    trigger.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      caseIndex = -1;
+      gallery = [];
+      const rows = [["광고비","70,542,180원","83,710,450원"],["광고수익률","624%","1,011%"],["전환매출","4.40억 원","8.46억 원"],["클릭률","1.8%","3.1%"]];
+      const table = "<table><thead><tr><th>지표</th><th>2024년 12월</th><th>2025년 1월</th></tr></thead><tbody>" + rows.map(row => "<tr><th scope='row'>"+row[0]+"</th><td>"+row[1]+"</td><td>"+row[2]+"</td></tr>").join("") + "</tbody></table>";
+      open("지그재그 여성패션 운영 전후","지그재그 광고관리자","<p>각 월의 광고관리자 전체 광고 지표입니다.</p>"+table,[{url:"/media/zigzag-ref/fashion-before.webp",caption:"2024년 12월 광고관리자 화면"},{url:"/media/zigzag-ref/fashion-after.webp",caption:"2025년 1월 광고관리자 화면"}],["2024년 12월","2025년 1월"]);
+    });
   });
   Array.from(periods.children).forEach((b,i) => b.onclick = () => display(i));
   browse.firstElementChild.onclick = () => gallery[current-1]?.click();

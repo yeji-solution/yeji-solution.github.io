@@ -2173,12 +2173,6 @@
   .rc-summary { font-size: 14px; color: var(--text); font-weight: 700; line-height: 1.4; }
   .rc-metrics { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 10px; background: #F5F7FB; }
   .rc-row { display: flex; align-items: center; gap: 6px; font-size: 13px; }
-  .rc-screens { margin: 0; display: flex; flex-direction: column; gap: 6px; }
-  .rc-screens-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-  .rc-screens-grid a { display: flex; flex-direction: column; gap: 4px; color: var(--text-dim); font-size: 11.5px; font-weight: 600; text-decoration: none; }
-  .rc-screens-grid img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
-  .rc-screens-grid a:hover img { border-color: var(--zigzag); }
-  .rc-screens figcaption { font-size: 11px; line-height: 1.5; color: var(--text-dim); }
   .rc-row + .rc-row { padding-top: 8px; border-top: 1px solid var(--line); }
   .rc-label { color: var(--text-dim); font-size: 11.5px; font-weight: 600; min-width: 72px; }
   .rc-before { color: var(--text-dim); }
@@ -3068,7 +3062,7 @@
 @media(max-width:720px){.case-panels,.hub-grid {grid-template-columns:1fr}.report-example dl {display:block}.report-example dt:not(:first-child){margin-top:10px}}
 </style>
 <link rel="stylesheet" href="/evidence-dialog.css?v=20261212-polish">
-<script src="/evidence-dialog.js?v=20261212-polish" defer></script>
+<script src="/evidence-dialog.js?v=20261226-zz" defer></script>
 <script src="/blog/post-list.js?v=20261226" defer></script>
 <script src="/reply-date.js?v=20261226" defer></script>
 <script src="/contact-phone.js?v=20261226" defer></script>
@@ -3129,6 +3123,19 @@
 .hero-proof-footer { display: flex; align-items: center; justify-content: space-between; gap: 9px; padding-top: 12px; border-top: 1px solid #e6ecf5; color: #435470; font-size: 14px; }
 .hero-proof-footer > span:last-child { flex: none; color: #203d69; font-size: 13px; font-weight: 700; }
 @media (max-width: 380px) { .hero-proof-rows { grid-template-columns: 1fr; } }
+.hero-proofs { display: grid; gap: 14px; min-width: 0; }
+.hero-proofs .hero-proof { gap: 12px; padding: clamp(18px, 2vw, 26px); }
+.hero-proofs .hero-proof-metric strong { font-size: clamp(34px, 3.6vw, 46px); }
+.hero-proof-zigzag { border-top-color: #863555; }
+.hero-proof-zigzag .hero-proof-metric strong { color: #863555; }
+.hero-proof-zigzag .hero-proof-rows > span { background: #fbf2f5; }
+.hero-proof-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; padding: 10px 18px; border: 0; border-radius: 12px; background: var(--brand); color: #fff; font: inherit; font-size: 15px; font-weight: 800; text-decoration: none; cursor: pointer; box-shadow: 0 4px 12px #172b4829; transition: background .16s, transform .16s, box-shadow .16s; }
+.hero-proof-btn::after { content: "→"; font-weight: 700; }
+.hero-proof-btn:hover { color: #fff; text-decoration: none; transform: translateY(-1px); box-shadow: 0 8px 18px #172b4838; filter: brightness(1.1); }
+.hero-proof-btn:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+.hero-proof-zigzag .hero-proof-btn { background: #863555; }
+.featured-case-footer > span:last-child { display: inline-flex; align-items: center; gap: 4px; padding: 8px 14px; border-radius: 999px; background: var(--case-accent); color: #fff !important; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .hero-proof-btn { transition: none; } .hero-proof-btn:hover { transform: none; } }
 @media (min-width: 960px) {
   .hero .hero-experience { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.6fr 1.25fr; gap: 14px 24px; align-items: center; }
   .hero-experience h2, .hero-experience .hero-terms, .hero-experience .hero-fee-note { margin: 0; }
@@ -3197,16 +3204,28 @@
         <a href="https://open.kakao.com/o/sPhekaQi" target="_blank" rel="noopener noreferrer" class="btn-hero-kakao">카카오 1:1 상담</a>
       </div>
     </div>
-    <a class="hero-proof featured-main" href="#campaigns" aria-haspopup="dialog">
-      <span class="hero-proof-eyebrow">실제 운영 전후 <span>· 2026년 9월 → 10월</span></span>
-      <span class="hero-proof-label">구매완료 광고수익률</span>
-      <span class="hero-proof-metric"><span class="hero-proof-before">902.37%</span><span class="hero-proof-arrow" aria-label="에서">→</span><strong>1,193.08%</strong></span>
-      <span class="hero-proof-rows">
-        <span><span class="hero-proof-row-label">평균 클릭당 비용</span><span class="hero-proof-row-value"><span>2,121원 →</span> <strong>1,065원</strong></span></span>
-        <span><span class="hero-proof-row-label">광고비</span><span class="hero-proof-row-value"><span>1,216만 →</span> <strong>2,152만 원</strong></span></span>
-      </span>
-      <span class="hero-proof-footer"><span>월별 캠페인 64개 집계</span><span>원본 표 보기 <span aria-hidden="true">→</span></span></span>
-    </a>
+    <div class="hero-proofs">
+      <div class="hero-proof">
+        <span class="hero-proof-eyebrow">네이버 검색광고·GFA <span>· 2026년 9월 → 10월</span></span>
+        <span class="hero-proof-label">구매완료 광고수익률</span>
+        <span class="hero-proof-metric"><span class="hero-proof-before">902.37%</span><span class="hero-proof-arrow" aria-label="에서">→</span><strong>1,193.08%</strong></span>
+        <span class="hero-proof-rows">
+          <span><span class="hero-proof-row-label">평균 클릭당 비용</span><span class="hero-proof-row-value"><span>2,121원 →</span> <strong>1,065원</strong></span></span>
+          <span><span class="hero-proof-row-label">광고비</span><span class="hero-proof-row-value"><span>1,216만 →</span> <strong>2,152만 원</strong></span></span>
+        </span>
+        <a class="hero-proof-btn featured-main" href="#campaigns" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>원본 표 보기</a>
+      </div>
+      <div class="hero-proof hero-proof-zigzag">
+        <span class="hero-proof-eyebrow">지그재그 · 여성패션 <span>· 2024년 12월 → 2025년 1월</span></span>
+        <span class="hero-proof-label">광고수익률</span>
+        <span class="hero-proof-metric"><span class="hero-proof-before">624%</span><span class="hero-proof-arrow" aria-label="에서">→</span><strong>1,011%</strong></span>
+        <span class="hero-proof-rows">
+          <span><span class="hero-proof-row-label">전환매출</span><span class="hero-proof-row-value"><span>4.40억 →</span> <strong>8.46억 원</strong></span></span>
+          <span><span class="hero-proof-row-label">광고비</span><span class="hero-proof-row-value"><span>7,054만 →</span> <strong>8,371만 원</strong></span></span>
+        </span>
+        <button type="button" class="hero-proof-btn zz-open" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14h4M7 17h7"/></svg>광고관리자 화면 보기</button>
+      </div>
+    </div>
     <div class="hero-experience">
       <h2>숫자로 보는 운영 경험</h2>
       <dl>
@@ -3254,13 +3273,13 @@
         </div>
         <div class="featured-case-footer"><p>광고비 1,216만 → 2,152만 원</p><span>원본 표 보기 <span aria-hidden="true">→</span></span></div>
       </a>
-      <a class="featured-case featured-case-zigzag" href="#case-zigzag-fashion">
+      <a class="featured-case featured-case-zigzag zz-open" href="#case-zigzag-fashion" aria-haspopup="dialog">
         <h3>지그재그 <span>· 여성패션</span></h3>
         <div>
           <span class="featured-metric-label">전환매출</span>
           <div class="featured-metric"><span class="featured-before">4.40억 원</span><span class="featured-arrow" aria-label="에서">→</span><strong>8.46억 원</strong><span class="featured-delta">+92%</span></div>
         </div>
-        <div class="featured-case-footer"><p>광고비 7,054만 → 8,371만 원</p><span>상세 보기 <span aria-hidden="true">→</span></span></div>
+        <div class="featured-case-footer"><p>광고비 7,054만 → 8,371만 원</p><span>광고관리자 화면 보기 <span aria-hidden="true">→</span></span></div>
       </a>
     </div>
     <p class="case-note">광고수익률은 광고비 대비 전환매출입니다. 예산과 판매 시기가 달라 운영 변경만의 효과로 해석하기는 어렵습니다.</p>
@@ -3663,7 +3682,6 @@
           </div>
           <div class="rc-title"><span class="mobile-line">타깃을 세분화하고</span> <span class="mobile-line">소재와 예산 배분을 조정했습니다.</span></div>
           <p class="rc-detail">타깃을 나눠 반응을 확인하고, 타깃별로 소재를 다변화하며 예산을 확대했습니다.</p>
-          <p class="rc-context">광고관리자 기준 2024년 12월과 2025년 1월 비교입니다.</p>
           <div class="rc-approach">
             <span class="rc-chip">타깃 세그먼트 세분화</span>
             <span class="rc-chip">소재 다변화</span>
@@ -3692,21 +3710,7 @@
               <span class="rc-after">3.1%</span>
               <span class="rc-delta">+1.3%p</span>
             </div>
-            <div class="rc-row">
-              <span class="rc-label">광고비</span>
-              <span class="rc-before">7,054만원</span>
-              <span class="rc-sep">→</span>
-              <span class="rc-after">8,371만원</span>
-              <span class="rc-delta">+19%</span>
-            </div>
           </div>
-          <figure class="rc-screens">
-            <div class="rc-screens-grid">
-              <a href="/media/zigzag-ref/fashion-before.webp" target="_blank" rel="noopener"><span>2024.12</span><img src="/media/zigzag-ref/fashion-before-kpi2.webp" width="1098" height="514" loading="lazy" decoding="async" alt="여성패션 2024.12 광고관리자 지표 화면"></a>
-              <a href="/media/zigzag-ref/fashion-after.webp" target="_blank" rel="noopener"><span>2025.01</span><img src="/media/zigzag-ref/fashion-after-kpi2.webp" width="1098" height="514" loading="lazy" decoding="async" alt="여성패션 2025.01 광고관리자 지표 화면"></a>
-            </div>
-            <figcaption>광고관리자 지표 일부입니다. 누르면 전체 화면이 열립니다. 화면 하단 안내대로 실제 운영 성과를 바탕으로 만든 예시 화면입니다.</figcaption>
-          </figure>
         </div>
 
         <div class="result-card">
@@ -3717,7 +3721,6 @@
           </div>
           <div class="rc-title"><span class="mobile-line">카테고리마다 입찰과 ROAS 목표를</span> <span class="mobile-line">따로 설정했습니다.</span></div>
           <p class="rc-detail"><span class="mobile-line">서로 다른 상품군에 같은 목표를 적용하지 않도록</span> <span class="mobile-line">카테고리별 운영 기준을 분리했습니다.</span></p>
-          <p class="rc-context">광고관리자 기준 2025년 4월과 6월 비교입니다.</p>
           <div class="rc-approach">
             <span class="rc-chip">카테고리별 입찰 분리</span>
             <span class="rc-chip">ROAS 목표 세분화</span>
@@ -3746,21 +3749,7 @@
               <span class="rc-after">3.4%</span>
               <span class="rc-delta">+1.4%p</span>
             </div>
-            <div class="rc-row">
-              <span class="rc-label">광고비</span>
-              <span class="rc-before">4,217만원</span>
-              <span class="rc-sep">→</span>
-              <span class="rc-after">5,463만원</span>
-              <span class="rc-delta">+30%</span>
-            </div>
           </div>
-          <figure class="rc-screens">
-            <div class="rc-screens-grid">
-              <a href="/media/zigzag-ref/acc-before.webp" target="_blank" rel="noopener"><span>2025.04</span><img src="/media/zigzag-ref/acc-before-kpi2.webp" width="1098" height="514" loading="lazy" decoding="async" alt="패션 잡화 2025.04 광고관리자 지표 화면"></a>
-              <a href="/media/zigzag-ref/acc-after.webp" target="_blank" rel="noopener"><span>2025.06</span><img src="/media/zigzag-ref/acc-after-kpi2.webp" width="1098" height="514" loading="lazy" decoding="async" alt="패션 잡화 2025.06 광고관리자 지표 화면"></a>
-            </div>
-            <figcaption>광고관리자 지표 일부입니다. 누르면 전체 화면이 열립니다. 화면 하단 안내대로 실제 운영 성과를 바탕으로 만든 예시 화면입니다.</figcaption>
-          </figure>
         </div>
 
         <div class="result-card" data-featured="3">
@@ -3771,7 +3760,6 @@
           </div>
           <div class="rc-title"><span class="mobile-line">신규 고객 타깃을 확장하고</span> <span class="mobile-line">시즌 상품에 맞춰 소재를 바꿨습니다.</span></div>
           <p class="rc-detail"><span class="mobile-line">새 고객층으로 노출 범위를 넓히면서 시즌 상품 소재를 교체한 뒤,</span> <span class="mobile-line">전환매출이 8,842만 원에서 1.94억 원으로 증가했습니다.</span></p>
-          <p class="rc-context">광고관리자 기준 2025년 10월과 11월 비교입니다.</p>
           <div class="rc-approach">
             <span class="rc-chip">시즌 컬렉션 연동</span>
             <span class="rc-chip">신규 유저 타깃 확장</span>
@@ -3800,21 +3788,7 @@
               <span class="rc-after">3.6%</span>
               <span class="rc-delta">+1.5%p</span>
             </div>
-            <div class="rc-row">
-              <span class="rc-label">광고비</span>
-              <span class="rc-before">1,338만원</span>
-              <span class="rc-sep">→</span>
-              <span class="rc-after">2,715만원</span>
-              <span class="rc-delta">+103%</span>
-            </div>
           </div>
-          <figure class="rc-screens">
-            <div class="rc-screens-grid">
-              <a href="/media/zigzag-ref/ably-before.webp" target="_blank" rel="noopener"><span>2025.10</span><img src="/media/zigzag-ref/ably-before-kpi2.webp" width="1098" height="514" loading="lazy" decoding="async" alt="일상복 2025.10 광고관리자 지표 화면"></a>
-              <a href="/media/zigzag-ref/ably-after.webp" target="_blank" rel="noopener"><span>2025.11</span><img src="/media/zigzag-ref/ably-after-kpi2.webp" width="1098" height="514" loading="lazy" decoding="async" alt="일상복 2025.11 광고관리자 지표 화면"></a>
-            </div>
-            <figcaption>광고관리자 지표 일부입니다. 누르면 전체 화면이 열립니다. 화면 하단 안내대로 실제 운영 성과를 바탕으로 만든 예시 화면입니다.</figcaption>
-          </figure>
         </div>
 
       </div>
