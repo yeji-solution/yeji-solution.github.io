@@ -3137,6 +3137,15 @@
 .featured-case-footer > span:last-child { display: inline-flex; align-items: center; gap: 4px; padding: 8px 14px; border-radius: 999px; background: var(--case-accent); color: #fff !important; font-weight: 800; }
 @media (prefers-reduced-motion: reduce) { .hero-proof-btn { transition: none; } .hero-proof-btn:hover { transform: none; } }
 @media (min-width: 960px) {
+  .hero .hero-grid { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+  .hero .hero-text { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 32px; }
+  .hero .hero-text h1 { margin: 0; }
+  .hero .hero-text .hero-cta { margin: 0 0 6px; }
+  .hero-proofs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+  .hero-proofs .hero-proof { grid-template-rows: auto auto auto 1fr auto; }
+  .hero-proofs .hero-proof-rows { align-self: start; }
+}
+@media (min-width: 960px) {
   .hero .hero-experience { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.6fr 1.25fr; gap: 14px 24px; align-items: center; }
   .hero-experience h2, .hero-experience .hero-terms, .hero-experience .hero-fee-note { margin: 0; }
   .hero-experience .hero-terms { border-top: 0; border-left: 1px solid #ffffff38; padding: 0 0 0 20px; }
