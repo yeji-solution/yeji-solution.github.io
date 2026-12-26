@@ -142,3 +142,21 @@
     if (!cached) root.innerHTML = '<p class="os-empty">지금은 일정을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>';
   });
 })();
+
+(function () {
+  var app = document.querySelector(".ops-app");
+  var more = app && app.querySelector(".ops-more");
+  if (more) more.addEventListener("click", function () {
+    var open = app.classList.toggle("open");
+    more.setAttribute("aria-expanded", open ? "true" : "false");
+    more.textContent = open ? "접기" : "할 일 7건 더 보기";
+  });
+  var end = document.querySelector("#contact h2.end-line");
+  if (!end) return;
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  end.classList.add("el-ready");
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { end.classList.add("in"); io.disconnect(); } });
+  }, { threshold: 0.4 });
+  io.observe(end);
+})();
