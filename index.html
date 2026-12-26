@@ -3391,9 +3391,8 @@
             <label class="sim-toggle"><input type="radio" name="simMedium" value="naver_search" checked /><span>네이버 검색</span></label>
             <label class="sim-toggle"><input type="radio" name="simMedium" value="naver_gfa" /><span>네이버 GFA</span></label>
             <label class="sim-toggle"><input type="radio" name="simMedium" value="zigzag" /><span>지그재그</span></label>
+            <label class="sim-toggle"><input type="radio" name="simMedium" value="meta" /><span>메타</span></label>
             <label class="sim-toggle"><input type="radio" name="simMedium" value="coupang" /><span>쿠팡</span></label>
-            <label class="sim-toggle"><input type="radio" name="simMedium" value="ohouse" /><span>오늘의집</span></label>
-            <label class="sim-toggle"><input type="radio" name="simMedium" value="kakao" /><span>카카오</span></label>
           </div>
         </div>
 
@@ -4613,6 +4612,7 @@
             <div class="form-checkbox-group">
               <label class="form-checkbox"><input type="checkbox" name="media" value="네이버" />네이버</label>
               <label class="form-checkbox"><input type="checkbox" name="media" value="지그재그" />지그재그</label>
+              <label class="form-checkbox"><input type="checkbox" name="media" value="메타" />메타</label>
               <label class="form-checkbox"><input type="checkbox" name="media" value="카카오" />카카오</label>
               <label class="form-checkbox"><input type="checkbox" name="media" value="쿠팡" />쿠팡</label>
               <label class="form-checkbox"><input type="checkbox" name="media" value="오늘의집" />오늘의집</label>
@@ -5122,7 +5122,7 @@
         ['비교 기간과 집계 기준 확인', '기간이나 전환 집계 기준이 다른 숫자가 섞이지 않았는지, 추적 설정 변경이 있었는지 확인하세요.'],
         ['상품별 이익을 반영해 예산 검토', '원가·수수료·배송 부담을 반영해 허용 광고비를 정하고, 그 기준으로 상품별 예산 배분을 검토하세요.']
       ],
-      related: '관련 사례: 네이버 검색광고 육아용품. 상품별 성과를 볼 수 있도록 그룹을 정리하고 예산·입찰을 함께 조정한 뒤 ROAS 596% → 1,009%로 집계됐습니다. 전후 집계 기간과 세부 광고비는 비공개이며, 동일 성과를 보장하는 수치는 아닙니다.'
+      related: '관련 사례: 네이버 검색광고·디스플레이. 광고관리자 캠페인 18개 합계 기준으로 전환매출이 1.03억 원에서 5.61억 원으로 늘었습니다. 동일 성과를 보장하는 수치는 아닙니다.'
     },
     unsure: {
       label: '무엇부터 봐야 할지 모르겠어요',
@@ -5251,56 +5251,30 @@
         roas_stagnant:'고마진 상품 집중 + 비효율 SKU 예산 축소'
       }
     },
-    ohouse: {
-      label: '오늘의집',
-      industries: [
-        { v:'furniture', l:'가구' },
-        { v:'deco',      l:'소품·데코' },
-        { v:'light',     l:'조명' },
-        { v:'bedding',   l:'침구' },
-        { v:'bath',      l:'욕실' },
-        { v:'kitchen',   l:'주방' },
-        { v:'etc',       l:'기타' }
-      ],
-      checks: [
-        { issue:'no_style',     label:'소재 이미지를 공간 분위기에 맞게 스타일링하지 않았다' },
-        { issue:'no_content',   label:'집들이·노하우 콘텐츠와 광고를 연계하지 않는다' },
-        { issue:'no_audience',  label:'인테리어 스타일(북유럽·모던 등) 타깃을 지정하지 않았다' },
-        { issue:'no_cpc',       label:'경쟁 상품 대비 CPC를 확인하지 않는다' },
-        { issue:'roas_stagnant',label:'3개월간 ROAS가 정체·하락했다' }
-      ],
-      priorityMap: {
-        no_style:     '공간 스타일링 소재 제작 + 분위기 소재 A/B 테스트',
-        no_content:   '집들이·노하우 콘텐츠 연계 광고 기획',
-        no_audience:  '인테리어 스타일 타깃 세분화',
-        no_cpc:       'CPC 경쟁 분석 + 입찰가 재조정',
-        roas_stagnant:'고ROAS 상품 집중 + 시즌 기획 연계'
-      }
-    },
-    kakao: {
-      label: '카카오모먼트',
+    meta: {
+      label: '메타',
       industries: [
         { v:'beauty',  l:'뷰티' },
         { v:'fashion', l:'패션' },
         { v:'food',    l:'식품' },
         { v:'health',  l:'건강' },
-        { v:'edu',     l:'교육' },
-        { v:'finance', l:'금융' },
+        { v:'baby',    l:'유아·육아' },
+        { v:'living',  l:'생활용품' },
         { v:'etc',     l:'기타' }
       ],
       checks: [
-        { issue:'no_pixel',     label:'카카오 픽셀을 설치하지 않아 전환 데이터가 없다' },
-        { issue:'no_creative',  label:'소재를 카카오 피드 스크롤 환경에 맞게 최적화하지 않았다' },
-        { issue:'no_retarget',  label:'리타겟팅 오디언스를 구성하지 않았다' },
-        { issue:'wrong_goal',   label:'캠페인 목표를 클릭 최적화만으로 설정하고 있다' },
-        { issue:'roas_stagnant',label:'3개월간 ROAS가 정체·하락했다' }
+        { issue:'no_pixel',      label:'메타 픽셀이나 전환 API로 구매를 추적하지 않는다' },
+        { issue:'wrong_goal',    label:'캠페인 목표를 트래픽·도달로만 운영하고 있다' },
+        { issue:'old_creative',  label:'광고 소재를 한 달 넘게 교체하지 않았다' },
+        { issue:'no_retarget',   label:'방문자·장바구니 리타겟팅을 따로 운영하지 않는다' },
+        { issue:'roas_stagnant', label:'3개월간 ROAS가 정체·하락했다' }
       ],
       priorityMap: {
-        no_pixel:     '카카오 픽셀 설치 + 전환 최적화 캠페인 전환',
-        no_creative:  '피드 스크롤 최적화 소재 제작 (세로형·슬라이드)',
-        no_retarget:  '방문자·장바구니 기반 리타겟팅 구성',
-        wrong_goal:   '전환 최적화 목표로 캠페인 재설정',
-        roas_stagnant:'오디언스 세분화 + 타깃별 소재 분리'
+        no_pixel:      '픽셀·전환 API 연결 → 구매 최적화 캠페인 전환',
+        wrong_goal:    '구매 전환 목표로 캠페인 재설정',
+        old_creative:  '소재 교체 주기 단축 + 소재별 성과 비교',
+        no_retarget:   '방문자·장바구니 리타겟팅 캠페인 분리',
+        roas_stagnant: '성과 좋은 캠페인으로 예산 재배분 + 비효율 캠페인 정리'
       }
     }
   };
@@ -5310,8 +5284,7 @@
     naver_gfa: '소재별 클릭률 · 전환 추적 · 타깃별 전환',
     zigzag: '상품별 주문수 · 소재 클릭률 · 캠페인별 광고비',
     coupang: '상품별 광고비 · 클릭당 비용 · 주문 전환',
-    ohouse: '상품별 전환 · 소재 클릭률 · 입찰 단가',
-    kakao: '픽셀 전환 · 소재 클릭률 · 오디언스별 광고비'
+    meta: '캠페인별 지출 · 구매 수 · 구매 매출'
   };
   /* 측정 기반이 없으면 다른 조정 효과도 판단하기 어렵다. 나머지는 비용 누수,
      성과 변화, 소재·타깃 순으로 안내하며 실제 계정에서는 재정렬한다. */
@@ -5481,7 +5454,7 @@
     var mediaCheckMap = {
       naver_search: ['네이버'], naver_gfa: ['네이버'],
       zigzag: ['지그재그'], coupang: ['쿠팡'],
-      ohouse: ['오늘의집'], kakao: ['카카오']
+      meta: ['메타']
     };
     var targets = mediaCheckMap[s.medium] || [];
     Array.prototype.forEach.call(document.querySelectorAll('input[name="media"]'), function(cb){
