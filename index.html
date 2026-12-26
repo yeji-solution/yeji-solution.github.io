@@ -3321,7 +3321,7 @@
       <div class="hero-proof hero-proof-meta">
         <span class="hero-proof-eyebrow">메타</span>
         <span class="hero-proof-label">구매 매출 <em class="hero-proof-x">약 20배</em></span>
-        <span class="hero-proof-metric"><span class="hero-proof-before">2,052만</span><span class="hero-proof-arrow" aria-label="에서">→</span><strong data-count-from="0.21" data-count-to="4.18" data-count-fmt="eok">4.18억 원</strong></span>
+        <span class="hero-proof-metric"><span class="hero-proof-before">0.21억</span><span class="hero-proof-arrow" aria-label="에서">→</span><strong data-count-from="0.21" data-count-to="4.18" data-count-fmt="eok">4.18억 원</strong></span>
         <span class="hero-proof-rows">
           <span><span class="hero-proof-row-label">광고수익률</span><span class="hero-proof-row-value"><span>145% →</span> <strong>372%</strong></span></span>
           <span><span class="hero-proof-row-label">광고비</span><span class="hero-proof-row-value"><span>1,415만 →</span> <strong>1.12억 원</strong></span></span>
@@ -5720,10 +5720,10 @@ function playHeroWhenVisible(video) {
 (()=>{const els=document.querySelectorAll('.hero-proof-metric strong[data-count-to]');
 if(!els.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const fmt=(v,f)=>f==='pct'?Math.round(v).toLocaleString('ko-KR')+'%':v.toFixed(2)+'억 원';
-const run=el=>{const a=+el.dataset.countFrom,b=+el.dataset.countTo,f=el.dataset.countFmt,t0=performance.now(),D=1100;
-const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(a+(b-a)*e,f);if(k<1)requestAnimationFrame(step);else el.textContent=el.dataset.final;};
+const run=el=>{const id=(el._cid=(el._cid||0)+1);const a=+el.dataset.countFrom,b=+el.dataset.countTo,f=el.dataset.countFmt,t0=performance.now(),D=1100;
+const step=t=>{if(el._cid!==id)return;const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(a+(b-a)*e,f);if(k<1)requestAnimationFrame(step);else el.textContent=el.dataset.final;};
 requestAnimationFrame(step);};
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);run(en.target);}}),{threshold:.6});
+const io=new IntersectionObserver(es=>es.forEach(en=>{const el=en.target;if(en.intersectionRatio>=.6){if(!el.dataset.shown){el.dataset.shown='1';run(el);}}else if(!en.isIntersecting&&el.dataset.shown){el.dataset.shown='';el.textContent=fmt(+el.dataset.countFrom,el.dataset.countFmt);}}),{threshold:[0,.6]});
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>els.forEach(el=>{el.dataset.final=el.textContent;el.setAttribute('aria-label',el.textContent);
 el.style.display='inline-block';el.style.minWidth=Math.ceil(el.getBoundingClientRect().width)+'px';
 el.textContent=fmt(+el.dataset.countFrom,el.dataset.countFmt);io.observe(el);}));})();
