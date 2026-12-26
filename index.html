@@ -3145,6 +3145,16 @@
   @media(hover:hover){.featured-case:hover{transform:translateY(-3px)}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* mobile: swipe rows to keep the page short */
+@media(max-width:720px){
+  #results.results-collapsed[data-active-filter="all"] .results-collection{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;gap:12px;margin:0 -20px 20px;padding:0 20px 8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:start}
+  #results.results-collapsed[data-active-filter="all"] .results-collection::-webkit-scrollbar{display:none}
+  #results.results-collapsed[data-active-filter="all"] .result-card[data-featured]{scroll-snap-align:center}
+  #insights .insight-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;margin:8px -20px 0;padding:0 20px 8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  #insights .insight-grid::-webkit-scrollbar{display:none}
+  #insights .insight-card{scroll-snap-align:center}
+}
 </style>
 <style>
 .hero-film { margin: 0; min-width: 0; overflow: hidden; background: #15233b; border-radius: 18px; box-shadow: 0 12px 30px #172b481f; }
