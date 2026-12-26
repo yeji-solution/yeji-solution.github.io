@@ -14,7 +14,7 @@
       dots.forEach((b, k) => b.setAttribute("aria-current", String(k === active)));
       name.textContent = cards[active].querySelector("figcaption").textContent;
     };
-    const run = () => { clearInterval(timer); timer = null; if (visible && !hover && !still && !document.hidden) timer = setInterval(() => set(active + 1), 2800 + idx * 350); };
+    const run = () => { clearInterval(timer); timer = null; if (visible && !hover && !still && !document.hidden) timer = setInterval(() => set(active + 1), 1500 + idx * 200); };
     set(0);
     show.querySelector(".cs-stage").addEventListener("click", (e) => {
       const card = e.target.closest(".cs-card");
