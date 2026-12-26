@@ -143,9 +143,9 @@
     });
   });
   const metaRefs = [
+    {name:"데일리웨어", key:"daily", spend:"1,415만 → 1.12억", sales:"2,052만 → 4.18억", roas:"145% → 372%"},
     {name:"뷰티", key:"beauty", spend:"1,713만 → 1.25억", sales:"2,532만 → 4.75억", roas:"148% → 381%"},
-    {name:"패션", key:"fashion", spend:"2,290만 → 1.02억", sales:"2,889만 → 3.68억", roas:"126% → 361%"},
-    {name:"데일리웨어", key:"daily", spend:"1,415만 → 1.12억", sales:"2,052만 → 4.18억", roas:"145% → 372%"}
+    {name:"패션", key:"fashion", spend:"2,290만 → 1.02억", sales:"2,889만 → 3.68억", roas:"126% → 361%"}
   ];
   function metaSources(ref) {
     return [{url:"/media/meta-ref/"+ref.key+"-before-wm.webp",caption:ref.name+" · 운영 전 광고관리자 화면"},{url:"/media/meta-ref/"+ref.key+"-after-wm.webp",caption:ref.name+" · 운영 후 광고관리자 화면"}];
