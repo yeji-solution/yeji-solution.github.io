@@ -3173,7 +3173,7 @@
       <video id="creative-film" controls muted playsinline loop preload="none" poster="/media/outdoor-creatives.jpg" width="960" height="600" aria-label="여성 경량 패딩, 등산 메쉬캡, 드라이넷 베이스레이어, 경량 등산화의 광고 소재를 차례로 보여주는 영상">
         <source src="/media/outdoor-creatives.mp4" type="video/mp4">
       </video>
-      <figcaption><span>아웃도어 광고 소재 레퍼런스</span><a href="#creative-outdoor">소재 원본 보기 ↗</a></figcaption>
+      <figcaption><span>아웃도어 광고 소재 레퍼런스</span><a href="/email-assets/zigzag/outdoor-final-2026-12-13/01-womens-lightweight-padding.jpg">소재 원본 보기 ↗</a></figcaption>
     </figure>
     <div class="hero-experience">
       <h2>숫자로 보는 운영 경험</h2>
@@ -4003,7 +4003,7 @@
         <figcaption>수면조끼</figcaption>
       </figure>
     </div>
-    <details id="creative-outdoor" class="creative-more">
+    <details class="creative-more">
       <summary><span class="creative-more-label">추가 소재 더보기</span><span class="creative-less">소재 접기</span></summary>
       <div class="creative-grid">
       <figure>
@@ -5656,8 +5656,14 @@ function playHeroWhenVisible(video) {
   }
 }
 playHeroWhenVisible(document.getElementById('creative-film'));
-document.querySelector('.hero-film a').addEventListener('click', () => {
-  document.getElementById('creative-outdoor').open = true;
+document.querySelector('.hero-film a').addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const source = event.currentTarget.getAttribute('href');
+  const galleryLink = document.querySelector('.creative-panel a[href="' + source + '"]');
+  if (galleryLink?.onclick) {
+    event.preventDefault();
+    galleryLink.click();
+  }
 });
 </script>
 </body>
