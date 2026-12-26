@@ -108,6 +108,18 @@
       open(title,kind,"<p>"+note+"</p>",[{url:link.href,caption:title+" · 상세 이미지"}]);
     };
   });
+  document.querySelectorAll(".nv-open").forEach(trigger => {
+    trigger.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      caseIndex = -1;
+      gallery = [];
+      const rows = [["총비용","15,890,325원","27,672,803원"],["총 전환매출","1.03억 원","5.61억 원"],["총 전환수","3,670건","10,580건"],["구매완료 광고수익률","647.10%","729.18%"]];
+      const table = "<table><thead><tr><th>지표</th><th>운영 전</th><th>운영 후</th></tr></thead><tbody>" + rows.map(row => "<tr><th scope='row'>"+row[0]+"</th><td>"+row[1]+"</td><td>"+row[2]+"</td></tr>").join("") + "</tbody></table>";
+      open("네이버 검색광고·디스플레이 운영 전후","네이버 광고관리자","<p>광고관리자 캠페인 18개 합계입니다.</p>"+table,[{url:"/media/naver-admgr/admgr-before-wm.webp",caption:"운영 전 광고관리자 화면"},{url:"/media/naver-admgr/admgr-after-wm.webp",caption:"운영 후 광고관리자 화면"}],["운영 전","운영 후"]);
+    });
+  });
   document.querySelectorAll(".zz-open").forEach(trigger => {
     trigger.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
