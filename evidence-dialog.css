@@ -57,4 +57,4 @@ body:has(#evidence-dialog[open]) {overflow:hidden}
 
 .zz-refs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}#evidence-dialog .zz-refs button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
 .zz-table th,.zz-table td{white-space:nowrap}
-@media(max-width:600px){.zz-table{font-size:12.5px}.zz-table th,.zz-table td{padding:8px 5px;white-space:normal}}
+@media(max-width:600px){.zz-table{font-size:12.5px}.zz-table th,.zz-table td{padding:8px 5px;white-space:normal}.zz-table .nw{white-space:nowrap}}
