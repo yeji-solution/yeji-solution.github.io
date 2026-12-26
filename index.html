@@ -2830,6 +2830,11 @@
   font-size:clamp(15px,1.5vw,19px); line-height:1.65; color:#D6E2F4; word-break:keep-all;
 }
 .oc-credit{margin:10px 0 0;color:#b7c9e7;font-size:clamp(13px,1.15vw,15px);font-weight:650;line-height:1.5;}
+.oc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.5vw,20px);margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(185,207,247,.28);}
+.oc-stats > div{min-width:0;display:flex;flex-direction:column;gap:7px;}
+.oc-stats dt{order:1;color:#c7d6ed;font-size:clamp(12px,1.2vw,15px);line-height:1.35;word-break:keep-all;}
+.oc-stats dd{margin:0;color:#fff;font-size:clamp(24px,3.5vw,44px);font-weight:800;line-height:1.1;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.oc-stats dd span{margin-left:1px;color:#a0f3d4;font-size:.55em;}
 .oc-photo{
   position:relative; z-index:1; align-self:end;
   margin:0; filter:drop-shadow(0 0 18px rgba(140,180,255,.2));
@@ -3060,11 +3065,8 @@
 <script src="/reply-date.js?v=20261226" defer></script>
 <script src="/contact-phone.js?v=20261226" defer></script>
 <style>
-.hero-proof{display:inline-flex;justify-content:center;align-items:center;color:#1d3153;border:1px solid #b4c2da;border-radius:10px;background:#fff;font-weight:700}
-.hero-proof:hover,.hero-proof:focus-visible{border-color:#1d3153;background:#ebf1fc}
 @media(max-width:370px){.hero-cta>a{font-size:12px;padding-inline:3px}}
 @media(max-width:768px){body:has(#contact:focus-within) .to-top{visibility:hidden}}
-.hero .hero-copy{font-size:clamp(15px,1.55vw,18px);line-height:1.65;color:#435470;margin:18px 0 0;max-width:22em;text-wrap:pretty}
 .case-note{margin:14px 0 0;color:#506079;line-height:1.65;font-size:14px}
 #simulator{scroll-margin-top:74px}
 .sim-result .sim-priorities .sp-item{overflow-wrap:anywhere}
@@ -3093,6 +3095,18 @@
   @media(hover:hover){.featured-case:hover{transform:translateY(-3px)}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.hero-film { margin: 0; min-width: 0; overflow: hidden; background: #15233b; border-radius: 18px; box-shadow: 0 12px 30px #172b481f; }
+.hero-film video { display: block; width: 100%; height: auto; aspect-ratio: 8/5; background: #122435; }
+.hero-film figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 16px; color: #fff; font-size: 14px; font-weight: 650; }
+.hero-film figcaption a { display: inline-flex; align-items: center; min-height: 44px; color: #b4f5da; }
+@media (min-width: 960px) {
+  .hero .hero-experience { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.6fr 1.25fr; gap: 14px 24px; align-items: center; }
+  .hero-experience h2, .hero-experience .hero-terms, .hero-experience .hero-fee-note { margin: 0; }
+  .hero-experience .hero-terms { border-top: 0; border-left: 1px solid #ffffff38; padding: 0 0 0 20px; }
+  .hero-experience .hero-fee-note { grid-column: 2 / -1; }
+}
 </style>
 </head>
 <body>
@@ -3148,16 +3162,21 @@
 <section class="hero" id="main">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <h1><span>네이버·지그재그 광고,</span> <strong>이명수 팀장이</strong> <span>직접 운영합니다.</span></h1>
-      <p class="hero-copy">검색어와 상품별 지출을 살펴보고, 광고비를 어디서 줄이고 늘릴지 알려드립니다.</p>
+      <h1><span>같은 광고비가</span> <strong>더 일하게 만드는 것</strong> <span>이 진짜 운영입니다.</span></h1>
 
       <div class="hero-cta">
-        <a href="#contact" class="btn-primary">내 광고 무료 진단받기</a>
-        <a href="#campaigns" class="hero-proof" aria-haspopup="dialog">운영 전후 표 보기</a>
+        <a href="#contact" class="btn-primary">무료 진단 신청하기</a>
+        <a href="https://open.kakao.com/o/sPhekaQi" target="_blank" rel="noopener noreferrer" class="btn-hero-kakao">카카오 1:1 상담</a>
       </div>
     </div>
+    <figure class="hero-film">
+      <video id="creative-film" controls muted playsinline loop preload="none" poster="/media/outdoor-creatives.jpg" width="960" height="600" aria-label="여성 경량 패딩, 등산 메쉬캡, 드라이넷 베이스레이어, 경량 등산화의 광고 소재를 차례로 보여주는 영상">
+        <source src="/media/outdoor-creatives.mp4" type="video/mp4">
+      </video>
+      <figcaption><span>아웃도어 광고 소재 레퍼런스</span><a href="/email-assets/zigzag/outdoor-final-2026-12-13/01-womens-lightweight-padding.jpg">소재 원본 보기 ↗</a></figcaption>
+    </figure>
     <div class="hero-experience">
-      <h2>이명수 마케터의 누적 운영 경험</h2>
+      <h2>숫자로 보는 운영 경험</h2>
       <dl>
         <div>
           <dt>광고 운영 경력</dt>
@@ -3309,6 +3328,11 @@
         <h3 class="oc-title">이명수 <span class="oc-nb">마케터</span></h3>
         <p class="oc-credit">예지솔루션 이명수 팀장 · 네이버 공식 인증 마케터</p>
         <p class="oc-lead">캠페인 구조를 설계하고, 성과에 맞춰 타깃·소재·입찰가와 예산을 조정합니다.</p>
+        <dl class="oc-stats">
+          <div><dt>광고 운영 경력</dt><dd>7<span>년차</span></dd></div>
+          <div><dt>누적 관리 광고비</dt><dd>50<span>억+</span></dd></div>
+          <div><dt>누적 운영 브랜드</dt><dd>1,000<span>+</span></dd></div>
+        </dl>
         <a class="owner-link" href="/about/">경력과 운영 방식 자세히 보기 ↗</a>
       </div>
       <figure class="oc-photo">
@@ -4602,7 +4626,7 @@
     <div class="footer-grid">
       <div>
         <div class="footer-brand-name"><span class="accent-n">YEJI</span> SOLUTION</div>
-        <p class="footer-tagline">이명수 마케터 · 네이버·지그재그 광고 전문.</p>
+        <p class="footer-tagline">이명수 마케터 · 네이버·지그재그 광고 전문. 7년차 1:1 전담 운영.</p>
         <div class="footer-badge-row">
           <span class="footer-badge-pill">네이버 프리미어 파트너</span>
           <span class="footer-badge-pill">지그재그 프리미어 에이전시</span>
@@ -5527,7 +5551,7 @@
   }
   document.addEventListener('click', function (event) {
     var link = event.target.closest('a[href^="#"]');
-    if (link?.matches('.featured-main,.hero-proof') && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+    if (link?.matches('.featured-main') && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
       var open = document.querySelector('#campaigns .case-open');
       if (open?.onclick && typeof HTMLDialogElement !== 'undefined') {
         event.preventDefault();
@@ -5586,6 +5610,60 @@ document.querySelectorAll('.creative-more > summary').forEach(function (summary)
     summary.focus({ preventScroll: true });
     details.closest('.creative-panel').scrollIntoView({ behavior: 'instant', block: 'start' });
   });
+});
+</script>
+<script>
+function playHeroWhenVisible(video) {
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = true;
+  let userPaused = false;
+  let pauseRequested = false;
+
+  function update() {
+    if (!visible || document.hidden) {
+      if (!video.paused) {
+        pauseRequested = true;
+        video.pause();
+      }
+      return;
+    }
+    if (!userPaused && !preference.matches && !navigator.connection?.saveData) {
+      video.play().catch(() => { /* The native play control remains available. */ });
+    }
+  }
+
+  video.addEventListener('pause', () => {
+    if (!pauseRequested) userPaused = true;
+    pauseRequested = false;
+  });
+  video.addEventListener('play', () => { userPaused = false; });
+  document.addEventListener('visibilitychange', update);
+  preference.addEventListener('change', () => {
+    if (preference.matches && !video.paused) {
+      pauseRequested = true;
+      video.pause();
+    } else {
+      update();
+    }
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }).observe(video);
+  } else {
+    update();
+  }
+}
+playHeroWhenVisible(document.getElementById('creative-film'));
+document.querySelector('.hero-film a').addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const source = event.currentTarget.getAttribute('href');
+  const galleryLink = document.querySelector('.creative-panel a[href="' + source + '"]');
+  if (galleryLink?.onclick) {
+    event.preventDefault();
+    galleryLink.click();
+  }
 });
 </script>
 </body>
