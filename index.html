@@ -5720,8 +5720,8 @@ function playHeroWhenVisible(video) {
 (()=>{const els=document.querySelectorAll('.hero-proof-metric strong[data-count-to]');
 if(!els.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const fmt=(v,f)=>f==='pct'?Math.round(v).toLocaleString('ko-KR')+'%':v.toFixed(2)+'억 원';
-const run=el=>{const id=(el._cid=(el._cid||0)+1);const a=+el.dataset.countFrom,b=+el.dataset.countTo,f=el.dataset.countFmt,t0=performance.now(),D=1100;
-const step=t=>{if(el._cid!==id)return;const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(a+(b-a)*e,f);if(k<1)requestAnimationFrame(step);else el.textContent=el.dataset.final;};
+const run=el=>{const id=(el._cid=(el._cid||0)+1);const a=+el.dataset.countFrom,b=+el.dataset.countTo,f=el.dataset.countFmt,D=1100;let t0=null;
+const step=t=>{if(el._cid!==id)return;if(t0===null)t0=t;const k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,3);el.textContent=fmt(a+(b-a)*e,f);if(k<1)requestAnimationFrame(step);else el.textContent=el.dataset.final;};
 requestAnimationFrame(step);};
 const io=new IntersectionObserver(es=>es.forEach(en=>{const el=en.target;if(en.intersectionRatio>=.6){if(!el.dataset.shown){el.dataset.shown='1';run(el);}}else if(!en.isIntersecting&&el.dataset.shown){el.dataset.shown='';el.textContent=fmt(+el.dataset.countFrom,el.dataset.countFmt);}}),{threshold:[0,.6]});
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>els.forEach(el=>{el.dataset.final=el.textContent;el.setAttribute('aria-label',el.textContent);
