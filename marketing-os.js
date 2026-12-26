@@ -60,7 +60,9 @@
   };
   const onDay = (d) => {
     const list = visible();
-    const dl = list.filter((e) => e.applyEnd === d && !(e.start && e.start <= d && d <= e.end));
+    const names = new Set();
+    const dl = list.filter((e) => e.applyEnd === d && !(e.start && e.start <= d && d <= e.end))
+      .filter((e) => { const k = e.platform + e.name.replace(/[^가-힣a-zA-Z0-9]/g, ""); return !names.has(k) && names.add(k); });
     const run = list.filter((e) => e.start && e.start <= d && d <= e.end)
       .sort((a, b) => diff(a.start, a.end) - diff(b.start, b.end));
     return {dl, run, all: [...dl, ...run]};
