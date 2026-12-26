@@ -140,11 +140,13 @@
   let cached = null;
   try { cached = JSON.parse(localStorage.getItem(CACHE) || "null"); } catch {}
   if (cached) apply(cached);
+  // 하루 한 번만 새로 받아 옵니다. 그 사이에는 이 브라우저에 저장한 일정을 씁니다.
+  if (cached && cached.savedAt && Date.now() - cached.savedAt < 864e5) return;
   const ctrl = new AbortController();
   setTimeout(() => ctrl.abort(), 8000);
   fetch(API, {signal: ctrl.signal}).then((r) => r.ok ? r.json() : Promise.reject(r.status)).then((data) => {
     if (!Array.isArray(data.events)) throw 0;
-    try { localStorage.setItem(CACHE, JSON.stringify(data)); } catch {}
+    try { localStorage.setItem(CACHE, JSON.stringify({...data, savedAt: Date.now()})); } catch {}
     apply(data);
   }).catch(() => {
     if (!cached) root.innerHTML = '<p class="os-empty">지금은 일정을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>';
