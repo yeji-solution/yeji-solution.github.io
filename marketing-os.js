@@ -26,12 +26,16 @@
       };
       const last = [e.end, e.applyEnd, e.start].filter(Boolean).sort().pop();
       if (!last || diff(last, today) > 70) continue;
-      const key = [e.platform, e.name.replace(/[\s'"‘’]/g, ""), e.start, e.end].join("|");
-      const prev = seen.get(key);
-      if (!prev) seen.set(key, e);
-      else if (!prev.applyEnd && e.applyEnd) prev.applyEnd = e.applyEnd;
+      const n = e.name.replace(/20(\d\d)년/g, "$1년").replace(/[^가-힣a-zA-Z0-9]/g, "");
+      const group = [e.platform, e.start, e.end].join("|");
+      const list = seen.get(group) || [];
+      const prev = list.find((x) => x.n.includes(n) || n.includes(x.n));
+      if (!prev) { list.push({n, e}); seen.set(group, list); continue; }
+      if (e.name.length < prev.e.name.length) { prev.e.name = e.name; prev.n = n; }
+      if (!prev.e.tag && e.tag) prev.e.tag = e.tag;
+      if (e.applyEnd && (!prev.e.applyEnd || e.applyEnd > prev.e.applyEnd)) prev.e.applyEnd = e.applyEnd;
     }
-    return [...seen.values()];
+    return [...seen.values()].flat().map((x) => x.e);
   }
 
   function status(e) {
