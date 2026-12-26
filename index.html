@@ -3018,42 +3018,24 @@
 #results {padding-bottom:clamp(40px,4.5vw,64px)}
 #campaigns {margin-bottom:20px}
 #results .result-note {margin-top:20px}
-#insight-hub {background:var(--bg-band)}
-#insight-hub .hub-grid {grid-template-columns:1fr}
 .hub-grid figure {margin:0;padding:0}
 .hub-grid img {display:block;width:100%;height:auto;border-radius:var(--radius-card) var(--radius-card) 0 0}
 .hub-grid small {display:block;padding:8px 20px;text-align:right;color:var(--brand)}
 .hub-grid figcaption {padding:clamp(16px,3vw,30px);max-width:85ch}.hub-grid figcaption strong {font-size:clamp(20px,3vw,28px)}
 .hub-grid figcaption strong {display:block;margin-bottom:5px}
-#insight-hub {padding-block:clamp(56px,7vw,100px)}
-#insight-hub .wrap {margin-block:0}
-#insight-hub .section-head {margin-bottom:clamp(28px,4vw,48px)}
-#insight-hub img {aspect-ratio:auto}
 .hub-week {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:12px;padding:0 clamp(16px,3vw,30px) 24px}
 .hub-week div {display:grid;gap:5px;background:#f6f6fa;border:1px solid #dedee7;border-radius:14px;padding:18px;color:#262643}
 .hub-week em {font-style:normal;font-size:18px;font-weight:700;color:#14675b}
 .hub-week div:first-child em {color:#554898}
 .hub-week span {color:#56566b;font-size:15px}
 .hub-week strong {font-size:17px}
-#insight-hub figcaption span {font-size:13px;color:var(--text-sub)}
-#insight-hub figcaption p {margin:4px 0 0;font-size:17px}
-#insight-hub .hub-actions {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
 .hub-actions figure:first-child {grid-column:1/-1}
-@media(min-width:721px){#insight-hub .hub-actions {grid-template-columns:1fr}#insight-hub .hub-actions figure{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}}
 .hub-actions figure {display:flex;flex-direction:column;overflow:hidden}
 .hub-actions a {display:block;margin-top:auto}
 .hub-screen dl {margin:14px 0 0;line-height:1.65}
 .hub-screen dt {margin-top:12px;color:var(--brand);font-weight:700}
 .hub-screen dd {margin:2px 0 0;word-break:keep-all;overflow-wrap:anywhere}
-@media(max-width:720px){#insight-hub .hub-actions {grid-template-columns:1fr}}
-#insight-hub figure a {display:block;width:calc(100% - clamp(24px,4vw,48px));margin:12px auto 20px;cursor:zoom-in}
-#insight-hub .hub-actions figure a {width:calc(100% - 24px);margin:12px}
-#insight-hub figure a:hover {border-color:#9cacc5;box-shadow:0 4px 14px rgb(24 46 82 / 8%)}
-#insight-hub .hub-zoom-hint {display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:10px 12px;background:#f8fafd;font-size:12px;font-weight:700;line-height:1.5}
 .hub-zoom-hint svg {width:15px;height:15px;flex:none}
-#insight-hub .hub-spend {margin:0 clamp(16px,3vw,30px);padding:12px;background:#faf9fc;border-radius:12px}
-#insight-hub .hub-spend + a {width:auto;margin-inline:clamp(16px,3vw,30px)}
-#insight-hub .hub-spend figcaption {padding:0}
 .hub-spend ol {display:flex;gap:6px;list-style:none;margin:12px 0 0;padding:0}
 .hub-spend li {flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:14px}
 .hub-spend i {display:block;width:min(60%,44px);background:#7268ab;border-radius:4px 4px 0 0}
@@ -3062,7 +3044,8 @@
 @media(max-width:720px){.case-panels,.hub-grid {grid-template-columns:1fr}.report-example dl {display:block}.report-example dt:not(:first-child){margin-top:10px}}
 </style>
 <link rel="stylesheet" href="/evidence-dialog.css?v=20261226-zz4">
-<script src="/evidence-dialog.js?v=20261226-zz3" defer></script>
+<link rel="stylesheet" href="/marketing-os.css?v=1">
+<script src="/evidence-dialog.js?v=20261226-os1" defer></script>
 <script src="/blog/post-list.js?v=20261226" defer></script>
 <script src="/reply-date.js?v=20261226" defer></script>
 <script src="/contact-phone.js?v=20261226" defer></script>
@@ -3070,7 +3053,28 @@
 @media(max-width:370px){.hero-cta>a{font-size:12px;padding-inline:3px}}
 @media(max-width:768px){body:has(#contact:focus-within) .to-top{visibility:hidden}}
 .case-note{margin:14px 0 0;color:#506079;line-height:1.65;font-size:14px}
+.ops-merged{margin-top:8px}
+.ops-merged-title{margin:0 0 18px;font-size:clamp(21px,2.6vw,27px);font-weight:800;letter-spacing:-.02em}
+.ops-merged-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.ops-merged-grid article{padding:clamp(18px,2.2vw,24px);background:#fff;border:1px solid var(--line-strong);border-radius:var(--radius-card)}
+.ops-merged-tag{display:inline-block;margin-bottom:12px;padding:4px 10px;border-radius:999px;background:var(--bg-band-strong);color:var(--brand);font-size:13px;font-weight:800}
+.ops-merged-grid ul,.ops-merged-grid ol{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.ops-merged-grid li{font-size:14.5px;line-height:1.55;color:var(--text-sub)}
+.ops-merged-grid li b{display:block;margin-bottom:2px;font-size:15.5px;color:var(--text)}
+.ops-merged-grid ol{counter-reset:op}
+.ops-merged-grid ol li{position:relative;padding-left:30px;counter-increment:op}
+.ops-merged-grid ol li::before{content:counter(op);position:absolute;left:0;top:1px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:800}
+.ops-fit li{position:relative;padding-left:22px;font-weight:600;color:var(--text)!important}
+.ops-fit li::before{content:'✓';position:absolute;left:0;color:var(--naver);font-weight:800}
+.ops-less{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line-strong);font-size:13.5px;line-height:1.55;color:var(--text-dim)}
+.ops-less b{display:block;color:var(--text-sub)}
+@media(max-width:860px){.ops-merged-grid{grid-template-columns:1fr}}
 #simulator{scroll-margin-top:74px}
+#simulator .sim-start{display:none}
+#simulator.sim-collapsed .sim-start{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:6px;border:0;border-radius:12px;background:var(--brand);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+#simulator.sim-collapsed .sim-input .sim-field:nth-of-type(3),#simulator.sim-collapsed .sim-result,#simulator.sim-collapsed .sim-refine-contact{display:none}
+#simulator.sim-collapsed .sim-grid{grid-template-columns:minmax(0,640px);justify-content:center}
+
 .sim-result .sim-priorities .sp-item{overflow-wrap:anywhere}
 #formPrefill[hidden]{display:none}
 #simContext{margin:0 0 8px;font-size:15px;line-height:1.65}
@@ -3103,7 +3107,7 @@
 .hero-film video { display: block; width: 100%; height: auto; aspect-ratio: 8/5; background: #122435; }
 .hero-film figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 16px; color: #fff; font-size: 14px; font-weight: 650; }
 .hero-film figcaption a { display: inline-flex; align-items: center; min-height: 44px; color: #b4f5da; }
-.creative-film { max-width: 720px; margin: 0 0 20px; }
+.creative-film { max-width: 720px; margin: 0 auto 20px; }
 .creative-film figcaption a { min-height: 36px; margin: 8px 0; padding: 0 14px; border-radius: 999px; background: #fff; color: #1d3153; font-weight: 700; text-decoration: none; }
 .hero-proof { display: grid; align-content: start; gap: 14px; min-width: 0; padding: clamp(20px, 2.6vw, 32px); border: 1px solid #d9e3f2; border-top: 4px solid var(--brand); border-radius: 18px; background: #fff; color: #203657; text-decoration: none; word-break: keep-all; box-shadow: 0 12px 30px #172b481f; }
 .hero-proof:hover { text-decoration: none; box-shadow: 0 16px 34px #172b482e; }
@@ -3181,6 +3185,8 @@
       <a href="#credentials">자격·인증</a>
       <a href="#results">성과</a>
       <a href="#cases">점검 패턴</a>
+    <a href="#marketing-os">마케팅 OS</a>
+      <a href="#marketing-os">마케팅 OS</a>
       <a href="#simulator">셀프 진단</a>
       <a href="#qa">Q&A</a>
       <a href="/blog/">인사이트</a>
@@ -3273,7 +3279,7 @@
 </section>
 
 <!-- DIAGNOSIS SIMULATOR -->
-<section id="simulator">
+<section id="simulator" class="sim-collapsed">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow dual">DIAGNOSIS SIMULATOR</span>
@@ -3309,6 +3315,7 @@
           <label class="sim-label" for="simIndustry">업종</label>
           <select class="sim-select" id="simIndustry"></select>
         </div>
+        <button type="button" class="sim-start" id="simStart" aria-controls="simulator">진단 시작</button>
 
         <div class="sim-field">
           <label class="sim-label">현재 운영 상태 <span style="color:var(--text-dim);font-weight:600;text-transform:none;letter-spacing:0;">(해당되는 것 모두)</span></label>
@@ -4052,7 +4059,7 @@
     </details>
   </article>
   <article class="creative-panel">
-    <h4>메타 피드 소재 10종</h4>
+    <h4>메타 피드 소재 6종</h4>
     <div class="creative-grid">
       <figure>
         <a href="/email-assets/homepage-reference-16-final/01-hipseat.jpg"><img alt="힙시트 원본 보기" loading="lazy" decoding="async" src="/email-assets/homepage-reference-16-final/thumb/01-hipseat.jpg" width="640" height="640"/></a>
@@ -4082,22 +4089,6 @@
         <a href="/email-assets/homepage-reference-16-final/02-drynet-hiking.png"><img alt="드라이넷 등산 원본 보기" loading="lazy" decoding="async" src="/email-assets/homepage-reference-16-final/thumb/02-drynet-hiking.jpg" width="640" height="640"/></a>
         <figcaption>드라이넷 등산</figcaption>
       </figure>
-      <figure>
-        <a href="/email-assets/zigzag/outdoor-final-2026-12-13/01-womens-lightweight-padding.jpg"><img alt="여성 경량 패딩 원본 보기" loading="lazy" decoding="async" src="/email-assets/zigzag/outdoor-final-2026-12-13/thumb/01-womens-lightweight-padding.jpg" width="640" height="640"/></a>
-        <figcaption>여성 경량 패딩</figcaption>
-      </figure>
-      <figure>
-        <a href="/email-assets/zigzag/outdoor-final-2026-12-13/02-hiking-mesh-cap.jpg"><img alt="등산 메쉬캡 원본 보기" loading="lazy" decoding="async" src="/email-assets/zigzag/outdoor-final-2026-12-13/thumb/02-hiking-mesh-cap.jpg" width="640" height="640"/></a>
-        <figcaption>등산 메쉬캡</figcaption>
-      </figure>
-      <figure>
-        <a href="/email-assets/zigzag/outdoor-final-2026-12-13/03-drynet-base-layer.jpg"><img alt="드라이넷 베이스레이어 원본 보기" loading="lazy" decoding="async" src="/email-assets/zigzag/outdoor-final-2026-12-13/thumb/03-drynet-base-layer.jpg" width="640" height="640"/></a>
-        <figcaption>드라이넷 베이스레이어</figcaption>
-      </figure>
-      <figure>
-        <a href="/email-assets/zigzag/outdoor-final-2026-12-13/04-lightweight-hiking-shoes.jpg"><img alt="경량 등산화 원본 보기" loading="lazy" decoding="async" src="/email-assets/zigzag/outdoor-final-2026-12-13/thumb/04-lightweight-hiking-shoes.jpg" width="640" height="640"/></a>
-        <figcaption>경량 등산화</figcaption>
-      </figure>
       </div>
     </details>
   </article>
@@ -4119,31 +4110,35 @@
 <!-- WHY ME -->
 <section id="philosophy">
   <div class="wrap">
-<div class="reading-visible reading-principles" id="reading-principles"><div class="reading-visible-heading"><div><h3>직접 운영하는 세 가지 기준</h3></div></div><div class="reading-detail-body">
-    <div class="story">
-      <div class="story-cell">
-        <div class="num">차이 01</div>
-        <h3>데이터 기반 예산 제안</h3>
-        <p>상품 가격대·타깃·구매 패턴을 비교해 매체별 예산을 제안합니다.</p>
-      </div>
-      <div class="story-cell">
-        <div class="num">차이 02</div>
-        <h3>전환 단계별 성과 점검</h3>
-        <p>클릭률, 전환수, 광고수익률을 함께 보고 어느 단계에서 성과가 달라졌는지 살핍니다.</p>
-      </div>
-      <div class="story-cell">
-        <div class="num">차이 03</div>
-        <h3>처음부터 직접 운영</h3>
-        <p><span class="sentence">첫 상담에서 확인한 목표를 바탕으로 계정 설정과 운영을 직접 맡습니다.</span></p>
-      </div>
-    </div>
-
-</div></div>
-<div class="work-summary"><h3 class="work-summary-title">진단부터 운영까지, 이렇게 진행합니다.</h3>
-<div class="work-overview" aria-label="광고 운영 과정 요약">
-  <article><span class="work-overview-phase">계정 인계 후 첫 7일</span><h3>현재 상태 진단</h3><p><span class="mobile-line">계정 구조와 성과를 살펴보고,</span> <span class="mobile-line">첫 리포트로 개선 우선순위를 안내합니다.</span></p></article>
-  <article><span class="work-overview-phase">첫 한 달</span><h3>구조 정리와 테스트</h3><p><span class="mobile-line">키워드·타깃·소재를 점검하고,</span> <span class="mobile-line">반응에 따라 입찰과 예산을 조정합니다.</span></p></article>
-  <article><span class="work-overview-phase">이후 지속 운영</span><h3>성과 점검과 최적화</h3><p>성과 흐름을 살피고 반응이 좋은 캠페인에 예산을 재배분합니다.</p></article>
+<div class="ops-merged" id="reading-principles">
+<h3 class="ops-merged-title">이렇게 운영합니다</h3>
+<div class="ops-merged-grid">
+  <article>
+    <span class="ops-merged-tag">운영 기준</span>
+    <ul>
+      <li><b>데이터 기반 예산 제안</b>상품 가격대·타깃·구매 패턴을 비교해 매체별 예산을 제안합니다.</li>
+      <li><b>전환 단계별 성과 점검</b>클릭률·전환수·광고수익률을 함께 보고 성과가 달라진 단계를 찾습니다.</li>
+      <li><b>처음부터 직접 운영</b>첫 상담에서 정한 목표로 계정 설정과 운영을 직접 맡습니다.</li>
+    </ul>
+  </article>
+  <article>
+    <span class="ops-merged-tag">진행 과정</span>
+    <ol>
+      <li><b>계정 인계 후 첫 7일</b>계정 구조와 성과를 진단하고, 첫 리포트로 개선 우선순위를 안내합니다.</li>
+      <li><b>첫 한 달</b>키워드·타깃·소재를 정리하고, 반응에 따라 입찰과 예산을 조정합니다.</li>
+      <li><b>이후 지속 운영</b>성과 흐름을 살피고 반응이 좋은 캠페인에 예산을 다시 나눕니다.</li>
+    </ol>
+  </article>
+  <article id="fit">
+    <span class="ops-merged-tag">잘 맞는 광고주</span>
+    <ul class="ops-fit">
+      <li>객단가가 있는 네이버 판매자</li>
+      <li>2030 여성 타깃 패션·뷰티 상품</li>
+      <li>한 명과 꾸준히 일하고 싶은 분</li>
+      <li>리포트만 받는 운영이 답답하신 분</li>
+    </ul>
+    <p class="ops-less"><b>덜 맞는 경우</b>한 달 안에 매출 급증을 기대하거나, 최저가 경쟁만 하는 초저가 상품, 소통 없이 맡기려는 경우</p>
+  </article>
 </div>
 <details class="reading-detail" id="reading-work"><summary><span><strong>광고 운영 과정 자세히 보기</strong><span class="reading-detail-hint">첫 7일 진단부터 장기 운영까지</span></span><span class="reading-detail-icon" aria-hidden="true"></span></summary><div class="reading-detail-body"><section id="work" class="soft">
   <div class="wrap">
@@ -4200,7 +4195,9 @@
       </div>
     </div>
   </div>
-</section></div></details></div>
+</section></div></details>
+</div>
+
 <div class="sim-shortcut-section reading-shortcut">
   <div class="wrap">
     <a href="#simulator" class="sim-shortcut" id="simShortcut">
@@ -4217,37 +4214,7 @@
     </a>
   </div>
 </div>
-<div class="reading-visible reading-fit" id="reading-fit"><div class="reading-detail-body"><section id="fit">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">GOOD FIT</span>
-<p class="reading-fit-hint">주요 상품군과 함께 일하는 방식</p>
-      <h2>이런 광고주분께 잘 맞습니다.</h2>
-      <p class="section-sub">대행사에 통째로 맡기는 것과, 계정을 직접 만지는 마케터에게 맡기는 것은 다릅니다.</p>
-    </div>
 
-    <div class="fit-grid">
-      <div class="fit-block good">
-        <div class="fit-title">이런 분께 잘 맞습니다</div>
-        <ul class="fit-list">
-          <li>객단가가 있는 네이버 판매자</li>
-          <li>2030 여성 타깃 패션·뷰티 상품</li>
-          <li>한 명과 꾸준히 일하고 싶은 분</li>
-          <li>리포트만 받는 운영이 답답하신 분</li>
-        </ul>
-      </div>
-      <div class="fit-block bad">
-        <div class="fit-title">이런 경우엔 덜 맞습니다</div>
-        <ul class="fit-list">
-          <li>한 달 내 매출 급증을 기대하는 경우</li>
-          <li>최저가 경쟁만 하는 초저가 상품</li>
-          <li>담당자와 소통 없이 맡기는 경우</li>
-        </ul>
-      </div>
-    </div>
-
-  </div>
-</section></div></div>
 <p class="reading-guide">궁금한 항목을 펼쳐 운영 방법과 점검 기준을 확인하세요.</p>
 <div class="reading-details">
 
@@ -4432,32 +4399,28 @@
 <!-- CASE STUDIES (진단 시나리오) -->
 
 
-<section id="insight-hub" aria-labelledby="hub-title">
-  <div class="wrap evidence">
+<section id="marketing-os" aria-labelledby="os-title">
+  <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow dual">INSIGHT HUB</span>
-      <h2 id="hub-title">인사이트 허브</h2>
-      <p class="section-sub">예지솔루션은 운영팀이 매일 내리는 광고 결정을 돕기 위해 인사이트 허브를 직접 개발했습니다. AI가 클릭률이 떨어진 소재를 짚으면, 이명수 팀장과 운영팀은 어떤 문구를 바꿀지 정하고 교체 후 실제 구매가 늘었는지 같은 화면에서 확인합니다.</p>
+      <span class="eyebrow dual">MARKETING OS</span>
+      <h2 id="os-title">이명수 마케팅 OS</h2>
+      <p class="section-sub"><span class="sentence">광고 운영을 위해 직접 만들어 매일 쓰는 시스템입니다.</span> <span class="sentence">네이버·지그재그·에이블리 행사 일정과 광고주별 할 일을 한곳에서 챙겨, 신청 마감을 놓치지 않습니다.</span></p>
     </div>
-    <div class="hub-grid">
+    <div class="os-cal" id="osCal" aria-label="마케팅 캘린더"><p class="os-empty">일정을 불러오는 중이에요.</p></div>
+    <div class="os-ops">
       <figure>
-        <figcaption><strong>광고 성과 대시보드 · AI 성과 요약</strong><p>이 데모 화면에서는 지난주보다 광고비를 157만 원 줄이면서 구매 전환은 63건 늘었습니다. 광고비 1만 원당 전환매출도 2만 8,400원에서 5만 6,800원으로 늘었습니다. 운영팀은 매체별 분석을 열어 어느 매체에서 개선 폭이 컸는지 확인합니다.</p></figcaption>
-        <div class="hub-week">
-          <div><b>광고비</b><em>▼ 3.6% 감소</em><span>전주 4,400만 원</span><strong>이번 주 4,243만 원</strong></div>
-          <div><b>구매 전환</b><em>▲ 12.1% 증가</em><span>전주 520건</span><strong>이번 주 583건</strong></div>
-          <div><b>전환매출</b><em>▲ 92.8% 증가</em><span>전주 1억 2,500만 원</span><strong>이번 주 2억 4,103만 원</strong></div>
-          <div><b>광고수익률</b><em>▲ 284%p 상승</em><span>전주 284%</span><strong>이번 주 568%</strong></div>
-        </div>
-<figure class="hub-spend"><figcaption><strong>7일 광고비 추이</strong><span>단위 만 원 · 반올림</span></figcaption><ol><li><b>412</b><i style="height:39.1px"></i>월</li><li><b>586</b><i style="height:55.7px"></i>화</li><li><b>735</b><i style="height:69.8px"></i>수</li><li><b>467</b><i style="height:44.4px"></i>목</li><li><b>884</b><i style="height:84.0px"></i>금</li><li><b>642</b><i style="height:61.0px"></i>토</li><li><b>517</b><i style="height:49.2px"></i>일</li></ol></figure>
-        <a href="/about/assets/insight-hub-summary-scaled.png" aria-label="클릭해서 대시보드 확대 · AI 성과 요약">
-          <img src="/about/assets/insight-hub-summary-scaled.png" width="1620" height="578" loading="lazy" alt="상단의 네 가지 성과 지표 아래 왼쪽에 AI 종합 요약, 오른쪽에 매체별 분석이 있는 인사이트 허브 화면">
-          <span class="hub-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4M7.5 10.5h6m-3-3v6"/></svg>클릭해서 대시보드 확대</span>
-        </a>
+        <a href="/media/ops-schedule-wm.webp"><img src="/media/ops-schedule-wm.webp" width="1600" height="940" loading="lazy" decoding="async" alt="오늘 할 일, 광고주 관리, 회사 업무, 잔액 관리 탭과 기한이 표시된 광고 운영 일정 화면. 광고주 이름은 가렸습니다"></a>
+        <figcaption hidden><strong>광고 운영 일정</strong> 광고주별 할 일과 기한, 잔액, 행사 맞춤 추천을 한 화면에서 관리합니다. 광고주 이름은 가렸습니다.</figcaption>
       </figure>
-    </div>
-    <div class="hub-grid hub-actions">
-<figure><figcaption class="hub-screen"><strong>네이버 소재 후속 조치</strong><dl><dt>제목 교체 후 변화</dt><dd>클릭률이 1.25%에서 0.85%로 떨어져 수요일에 제목을 바꿨습니다. 이후 하루 구매는 3건에서 일요일 11건으로 늘었습니다.</dd><dt>다음 결정</dt><dd>지난주 같은 요일과 광고비·구매당 비용을 비교해 새 제목을 다른 소재에도 적용할지 정합니다.</dd></dl></figcaption><a href="/about/assets/hub-followup-demo.png" aria-label="클릭해서 화면 확대 · 네이버 소재 후속 조치"><img loading="lazy" src="/about/assets/hub-followup-demo.png" alt="후속 조치 공개용 운영 화면 예시"><span class="hub-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4M7.5 10.5h6m-3-3v6"/></svg>클릭해서 화면 확대</span></a></figure>
-<figure><figcaption class="hub-screen"><strong>GFA 소재 효율 점검</strong><dl><dt>먼저 볼 배너</dt><dd>월요일부터 일요일까지 기획전 배너 클릭률은 1.20%에서 0.72%로 40% 떨어졌습니다. 상품 비교 배너의 하락 폭은 30%였습니다.</dd><dt>비교할 문구</dt><dd>기획전 배너의 노출 빈도와 구매당 비용을 확인한 뒤, 혜택 문구만 바꿔 같은 지면에서 기존 배너와 비교합니다.</dd></dl></figcaption><a href="/about/assets/hub-creative-demo.png" aria-label="클릭해서 화면 확대 · GFA 소재 효율 점검"><img loading="lazy" src="/about/assets/hub-creative-demo.png" alt="소재 효율 점검 공개용 운영 화면 예시"><span class="hub-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4M7.5 10.5h6m-3-3v6"/></svg>클릭해서 화면 확대</span></a></figure>
+      <div>
+        <h3>광고 운영 일정</h3>
+        <ul>
+          <li><b>광고주별 할 일과 기한</b>세팅·소재 교체·갱신 마감을 날짜별로 정리하고, 기한이 지나면 바로 표시됩니다.</li>
+          <li><b>잔액 관리</b>광고비 잔액이 부족한 계정을 미리 확인해 광고가 멈추지 않게 합니다.</li>
+          <li><b>행사 맞춤 추천</b>위 캘린더의 행사 중 광고주 업종에 맞는 것을 골라 신청을 안내합니다.</li>
+          <li><b>주간 리포트</b>매주 월요일 광고비·매출·잔액을 정리해 보내드립니다.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -5562,6 +5525,13 @@
     });
   }
 
+  (function(){
+    var sim = $('simulator'), start = $('simStart');
+    function expand(){ if (!sim.classList.contains('sim-collapsed')) return; sim.classList.remove('sim-collapsed'); var first = sim.querySelector('#simChecks input'); if (first) first.focus({preventScroll:true}); }
+    if (start) start.addEventListener('click', function(){ expand(); if (typeof gtag === 'function') gtag('event','simulator_start',{event_category:'engagement'}); });
+    if (selectedSituation) sim.classList.remove('sim-collapsed');
+  })();
+
   if (selectedSituation) {
     document.documentElement.classList.add('sim-entry-page');
     $('simulator').classList.add('sim-mail-entry');
@@ -5737,6 +5707,7 @@ document.querySelector('.hero-film a').addEventListener('click', event => {
   }
 });
 </script>
+<script src="/marketing-os.js?v=1" defer></script>
 <script src="/new-badge.js?v=2" defer></script>
 </body>
 </html>
