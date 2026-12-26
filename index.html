@@ -2173,6 +2173,12 @@
   .rc-summary { font-size: 14px; color: var(--text); font-weight: 700; line-height: 1.4; }
   .rc-metrics { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 10px; background: #F5F7FB; }
   .rc-row { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+  .rc-screens { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .rc-screens-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rc-screens-grid a { display: flex; flex-direction: column; gap: 4px; color: var(--text-dim); font-size: 11.5px; font-weight: 600; text-decoration: none; }
+  .rc-screens-grid img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .rc-screens-grid a:hover img { border-color: var(--zigzag); }
+  .rc-screens figcaption { font-size: 11px; line-height: 1.5; color: var(--text-dim); }
   .rc-row + .rc-row { padding-top: 8px; border-top: 1px solid var(--line); }
   .rc-label { color: var(--text-dim); font-size: 11.5px; font-weight: 600; min-width: 72px; }
   .rc-before { color: var(--text-dim); }
@@ -3254,7 +3260,7 @@
           <span class="featured-metric-label">전환매출</span>
           <div class="featured-metric"><span class="featured-before">4.40억 원</span><span class="featured-arrow" aria-label="에서">→</span><strong>8.46억 원</strong><span class="featured-delta">+92%</span></div>
         </div>
-        <div class="featured-case-footer"><p>비교 기간·광고비 비공개</p><span>상세 보기 <span aria-hidden="true">→</span></span></div>
+        <div class="featured-case-footer"><p>광고비 7,054만 → 8,371만 원</p><span>상세 보기 <span aria-hidden="true">→</span></span></div>
       </a>
     </div>
     <p class="case-note">광고수익률은 광고비 대비 전환매출입니다. 예산과 판매 시기가 달라 운영 변경만의 효과로 해석하기는 어렵습니다.</p>
@@ -3653,11 +3659,11 @@
           <div class="rc-header">
             <span class="rc-tag z">지그재그</span>
             <span class="rc-cat">여성패션</span>
-            <span class="rc-period">2025년</span>
+            <span class="rc-period">2024.12 → 2025.01</span>
           </div>
           <div class="rc-title"><span class="mobile-line">타깃을 세분화하고</span> <span class="mobile-line">소재와 예산 배분을 조정했습니다.</span></div>
           <p class="rc-detail">타깃을 나눠 반응을 확인하고, 타깃별로 소재를 다변화하며 예산을 확대했습니다.</p>
-          <p class="rc-context">전후 집계 구간과 총 광고비는 미공개입니다.</p>
+          <p class="rc-context">광고관리자 기준 2024년 12월과 2025년 1월 비교입니다.</p>
           <div class="rc-approach">
             <span class="rc-chip">타깃 세그먼트 세분화</span>
             <span class="rc-chip">소재 다변화</span>
@@ -3686,17 +3692,32 @@
               <span class="rc-after">3.1%</span>
               <span class="rc-delta">+1.3%p</span>
             </div>
+            <div class="rc-row">
+              <span class="rc-label">광고비</span>
+              <span class="rc-before">7,054만원</span>
+              <span class="rc-sep">→</span>
+              <span class="rc-after">8,371만원</span>
+              <span class="rc-delta">+19%</span>
+            </div>
           </div>
+          <figure class="rc-screens">
+            <div class="rc-screens-grid">
+              <a href="/media/zigzag-ref/fashion-before.webp" target="_blank" rel="noopener"><img src="/media/zigzag-ref/fashion-before-kpi.webp" width="1200" height="320" loading="lazy" decoding="async" alt="여성패션 2024.12 광고관리자 지표 화면"><span>2024.12</span></a>
+              <a href="/media/zigzag-ref/fashion-after.webp" target="_blank" rel="noopener"><img src="/media/zigzag-ref/fashion-after-kpi.webp" width="1200" height="320" loading="lazy" decoding="async" alt="여성패션 2025.01 광고관리자 지표 화면"><span>2025.01</span></a>
+            </div>
+            <figcaption>누르면 광고관리자 전체 화면이 열립니다. 화면 하단 안내대로 실제 운영 성과를 바탕으로 만든 예시 화면입니다.</figcaption>
+          </figure>
         </div>
 
         <div class="result-card">
           <div class="rc-header">
             <span class="rc-tag z">지그재그</span>
             <span class="rc-cat">패션 잡화</span>
-            <span class="rc-period">2025 상반기</span>
+            <span class="rc-period">2025.04 → 2025.06</span>
           </div>
           <div class="rc-title"><span class="mobile-line">카테고리마다 입찰과 ROAS 목표를</span> <span class="mobile-line">따로 설정했습니다.</span></div>
           <p class="rc-detail"><span class="mobile-line">서로 다른 상품군에 같은 목표를 적용하지 않도록</span> <span class="mobile-line">카테고리별 운영 기준을 분리했습니다.</span></p>
+          <p class="rc-context">광고관리자 기준 2025년 4월과 6월 비교입니다.</p>
           <div class="rc-approach">
             <span class="rc-chip">카테고리별 입찰 분리</span>
             <span class="rc-chip">ROAS 목표 세분화</span>
@@ -3725,17 +3746,32 @@
               <span class="rc-after">3.4%</span>
               <span class="rc-delta">+1.4%p</span>
             </div>
+            <div class="rc-row">
+              <span class="rc-label">광고비</span>
+              <span class="rc-before">4,217만원</span>
+              <span class="rc-sep">→</span>
+              <span class="rc-after">5,463만원</span>
+              <span class="rc-delta">+30%</span>
+            </div>
           </div>
+          <figure class="rc-screens">
+            <div class="rc-screens-grid">
+              <a href="/media/zigzag-ref/acc-before.webp" target="_blank" rel="noopener"><img src="/media/zigzag-ref/acc-before-kpi.webp" width="1200" height="320" loading="lazy" decoding="async" alt="패션 잡화 2025.04 광고관리자 지표 화면"><span>2025.04</span></a>
+              <a href="/media/zigzag-ref/acc-after.webp" target="_blank" rel="noopener"><img src="/media/zigzag-ref/acc-after-kpi.webp" width="1200" height="320" loading="lazy" decoding="async" alt="패션 잡화 2025.06 광고관리자 지표 화면"><span>2025.06</span></a>
+            </div>
+            <figcaption>누르면 광고관리자 전체 화면이 열립니다. 화면 하단 안내대로 실제 운영 성과를 바탕으로 만든 예시 화면입니다.</figcaption>
+          </figure>
         </div>
 
         <div class="result-card" data-featured="3">
           <div class="rc-header">
             <span class="rc-tag z">에이블리</span>
             <span class="rc-cat">일상복</span>
-            <span class="rc-period">2025년</span>
+            <span class="rc-period">2025.10 → 2025.11</span>
           </div>
           <div class="rc-title"><span class="mobile-line">신규 고객 타깃을 확장하고</span> <span class="mobile-line">시즌 상품에 맞춰 소재를 바꿨습니다.</span></div>
           <p class="rc-detail"><span class="mobile-line">새 고객층으로 노출 범위를 넓히면서 시즌 상품 소재를 교체한 뒤,</span> <span class="mobile-line">전환매출이 8,842만 원에서 1.94억 원으로 증가했습니다.</span></p>
+          <p class="rc-context">광고관리자 기준 2025년 10월과 11월 비교입니다.</p>
           <div class="rc-approach">
             <span class="rc-chip">시즌 컬렉션 연동</span>
             <span class="rc-chip">신규 유저 타깃 확장</span>
@@ -3764,7 +3800,21 @@
               <span class="rc-after">3.6%</span>
               <span class="rc-delta">+1.5%p</span>
             </div>
+            <div class="rc-row">
+              <span class="rc-label">광고비</span>
+              <span class="rc-before">1,338만원</span>
+              <span class="rc-sep">→</span>
+              <span class="rc-after">2,715만원</span>
+              <span class="rc-delta">+103%</span>
+            </div>
           </div>
+          <figure class="rc-screens">
+            <div class="rc-screens-grid">
+              <a href="/media/zigzag-ref/ably-before.webp" target="_blank" rel="noopener"><img src="/media/zigzag-ref/ably-before-kpi.webp" width="1200" height="320" loading="lazy" decoding="async" alt="일상복 2025.10 광고관리자 지표 화면"><span>2025.10</span></a>
+              <a href="/media/zigzag-ref/ably-after.webp" target="_blank" rel="noopener"><img src="/media/zigzag-ref/ably-after-kpi.webp" width="1200" height="320" loading="lazy" decoding="async" alt="일상복 2025.11 광고관리자 지표 화면"><span>2025.11</span></a>
+            </div>
+            <figcaption>누르면 광고관리자 전체 화면이 열립니다. 화면 하단 안내대로 실제 운영 성과를 바탕으로 만든 예시 화면입니다.</figcaption>
+          </figure>
         </div>
 
       </div>
