@@ -3301,7 +3301,7 @@
       <div class="hero-proof">
         <span class="hero-proof-eyebrow">네이버</span>
         <span class="hero-proof-label">총 전환매출</span>
-        <span class="hero-proof-metric"><span class="hero-proof-before">1.03억</span><span class="hero-proof-arrow" aria-label="에서">→</span><strong>5.61억 원</strong></span>
+        <span class="hero-proof-metric"><span class="hero-proof-before">1.03억</span><span class="hero-proof-arrow" aria-label="에서">→</span><strong data-count-from="1.03" data-count-to="5.61" data-count-fmt="eok">5.61억 원</strong></span>
         <span class="hero-proof-rows">
           <span><span class="hero-proof-row-label">총 전환수</span><span class="hero-proof-row-value"><span>3,670 →</span> <strong>10,580건</strong></span></span>
           <span><span class="hero-proof-row-label">광고비</span><span class="hero-proof-row-value"><span>1,589만 →</span> <strong>2,767만 원</strong></span></span>
@@ -3311,7 +3311,7 @@
       <div class="hero-proof hero-proof-zigzag">
         <span class="hero-proof-eyebrow">지그재그</span>
         <span class="hero-proof-label">광고수익률</span>
-        <span class="hero-proof-metric"><span class="hero-proof-before">624%</span><span class="hero-proof-arrow" aria-label="에서">→</span><strong>1,011%</strong></span>
+        <span class="hero-proof-metric"><span class="hero-proof-before">624%</span><span class="hero-proof-arrow" aria-label="에서">→</span><strong data-count-from="624" data-count-to="1011" data-count-fmt="pct">1,011%</strong></span>
         <span class="hero-proof-rows">
           <span><span class="hero-proof-row-label">전환매출</span><span class="hero-proof-row-value"><span>4.40억 →</span> <strong>8.46억 원</strong></span></span>
           <span><span class="hero-proof-row-label">광고비</span><span class="hero-proof-row-value"><span>7,054만 →</span> <strong>8,371만 원</strong></span></span>
@@ -3321,7 +3321,7 @@
       <div class="hero-proof hero-proof-meta">
         <span class="hero-proof-eyebrow">메타</span>
         <span class="hero-proof-label">구매 매출 <em class="hero-proof-x">약 20배</em></span>
-        <span class="hero-proof-metric"><span class="hero-proof-before">2,052만</span><span class="hero-proof-arrow" aria-label="에서">→</span><strong>4.18억 원</strong></span>
+        <span class="hero-proof-metric"><span class="hero-proof-before">2,052만</span><span class="hero-proof-arrow" aria-label="에서">→</span><strong data-count-from="0.21" data-count-to="4.18" data-count-fmt="eok">4.18억 원</strong></span>
         <span class="hero-proof-rows">
           <span><span class="hero-proof-row-label">광고수익률</span><span class="hero-proof-row-value"><span>145% →</span> <strong>372%</strong></span></span>
           <span><span class="hero-proof-row-label">광고비</span><span class="hero-proof-row-value"><span>1,415만 →</span> <strong>1.12억 원</strong></span></span>
@@ -4455,7 +4455,7 @@
       <div class="ops-copy">
         <span class="ops-badge">자체 개발</span>
         <h3 class="ops-head">여러 계정을 맡아도<br> 하나도 놓치지 않는 이유</h3>
-        <p class="ops-lead">직접 설계·개발한 운영<p class="ops-lead">기존 툴로는 부족해서 직접 설계·개발한 운영&nbsp;시스템으로 매일 관리합니다.</p>nbsp;시스템으로 매일 관리합니다.</p>
+        <p class="ops-lead">직접 설계·개발한 운영&nbsp;시스템으로 매일 관리합니다.</p>
         <ol class="ops-call">
           <li><i class="ops-mk" aria-hidden="true">1</i><p><b>기획전 마감을 미리 잡습니다</b><span>캘린더의 행사 중 업종에 맞는 것을 골라 신청 마감까지 챙겨, 혜택을 놓치지 않습니다.</span></p></li>
           <li><i class="ops-mk" aria-hidden="true">2</i><p><b>할 일을 매일 체크합니다</b><span>소재 교체, 입찰 조정, 검수 마감을 시간 단위로 정리하고 임박한 일부터 처리합니다.</span></p></li>
@@ -5716,5 +5716,17 @@ function playHeroWhenVisible(video) {
 <script src="/marketing-os.js?v=8" defer></script>
 <script src="/creative-show.js?v=3" defer></script>
 <script src="/new-badge.js?v=2" defer></script>
+<script>
+(()=>{const els=document.querySelectorAll('.hero-proof-metric strong[data-count-to]');
+if(!els.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const fmt=(v,f)=>f==='pct'?Math.round(v).toLocaleString('ko-KR')+'%':v.toFixed(2)+'억 원';
+const run=el=>{const a=+el.dataset.countFrom,b=+el.dataset.countTo,f=el.dataset.countFmt,t0=performance.now(),D=1100;
+const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(a+(b-a)*e,f);if(k<1)requestAnimationFrame(step);else el.textContent=el.dataset.final;};
+requestAnimationFrame(step);};
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);run(en.target);}}),{threshold:.6});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>els.forEach(el=>{el.dataset.final=el.textContent;el.setAttribute('aria-label',el.textContent);
+el.style.display='inline-block';el.style.minWidth=Math.ceil(el.getBoundingClientRect().width)+'px';
+el.textContent=fmt(+el.dataset.countFrom,el.dataset.countFmt);io.observe(el);}));})();
+</script>
 </body>
 </html>
