@@ -106,6 +106,7 @@
       open(title,kind,"<p>"+note+"</p>",[{url:link.href,caption:title+" · 상세 이미지"}]);
     };
   });
+  const baCell = v => { const i = v.indexOf(" → "); return i < 0 ? v : "<span class='nw'>"+v.slice(0,i)+"</span> <span class='nw'>→ "+v.slice(i+3)+"</span>"; };
   const nvRefs = [
     {name:"검색·디스플레이 통합", src:["/media/naver-admgr/admgr-before-wm.webp?v=5","/media/naver-admgr/admgr-after-wm.webp?v=5"], spend:"1,589만 → 2,767만", sales:"1.03억 → 5.61억", roas:"647% → 729%"},
     {name:"가전", src:["/media/naver-ref/appliance-before-wm.webp?v=1","/media/naver-ref/appliance-after-wm.webp?v=1"], spend:"250만 → 1,207만", sales:"4,770만 → 13.43억", roas:"1,911% → 11,131%"},
@@ -123,7 +124,7 @@
       caseIndex = -1;
       gallery = [];
       const first = Math.max(0, nvRefs.findIndex(r => r.name === trigger.dataset.ref));
-      const table = "<table class='zz-table'><thead><tr><th>사례</th><th>광고비</th><th>전환매출</th><th>광고수익률</th></tr></thead><tbody>" + nvRefs.map(r => "<tr><th scope='row'>"+r.name+"</th><td>"+r.spend+"</td><td>"+r.sales+"</td><td>"+r.roas+"</td></tr>").join("") + "</tbody></table>";
+      const table = "<table class='zz-table'><thead><tr><th>사례</th><th>광고비</th><th>전환매출</th><th>광고수익률</th></tr></thead><tbody>" + nvRefs.map(r => "<tr><th scope='row'>"+r.name+"</th><td>"+baCell(r.spend)+"</td><td>"+baCell(r.sales)+"</td><td>"+baCell(r.roas)+"</td></tr>").join("") + "</tbody></table>";
       const picker = "<div class='zz-refs' role='group' aria-label='사례 선택'>" + nvRefs.map((r,i) => "<button type='button' data-ref='"+i+"' aria-pressed='"+(i===first)+"'>"+r.name+"</button>").join("") + "</div>";
       open("네이버 운영 사례 4개","네이버 광고관리자","<p>각 화면의 캠페인 합계 행입니다. 사례를 고르면 아래에서 원본 화면을 볼 수 있습니다.</p>"+table+picker,nvSources(nvRefs[first]),["운영 전","운영 후"]);
       field("summary").querySelectorAll(".zz-refs button").forEach(btn => btn.onclick = () => {
@@ -147,7 +148,7 @@
       event.preventDefault();
       caseIndex = -1;
       gallery = [];
-      const table = "<table class='zz-table'><thead><tr><th>사례</th><th>광고비</th><th>전환매출</th><th>광고수익률</th></tr></thead><tbody>" + zzRefs.map(r => "<tr><th scope='row'>"+r.name+"</th><td>"+r.spend+"</td><td>"+r.sales+"</td><td>"+r.roas+"</td></tr>").join("") + "</tbody></table>";
+      const table = "<table class='zz-table'><thead><tr><th>사례</th><th>광고비</th><th>전환매출</th><th>광고수익률</th></tr></thead><tbody>" + zzRefs.map(r => "<tr><th scope='row'>"+r.name+"</th><td>"+baCell(r.spend)+"</td><td>"+baCell(r.sales)+"</td><td>"+baCell(r.roas)+"</td></tr>").join("") + "</tbody></table>";
       const picker = "<div class='zz-refs' role='group' aria-label='사례 선택'>" + zzRefs.map((r,i) => "<button type='button' data-ref='"+i+"' aria-pressed='"+(i===0)+"'>"+r.name+"</button>").join("") + "</div>";
       open("지그재그 운영 사례 3개","지그재그 광고관리자","<p>각 사례의 광고관리자 전체 광고 지표입니다. 사례를 고르면 아래에서 원본 화면을 볼 수 있습니다.</p>"+table+picker,zzSources(zzRefs[0]),["운영 전","운영 후"]);
       field("summary").querySelectorAll(".zz-refs button").forEach(btn => btn.onclick = () => {
@@ -172,7 +173,7 @@
       event.preventDefault();
       caseIndex = -1;
       gallery = [];
-      const table = "<table class='zz-table'><thead><tr><th>사례</th><th>광고비</th><th>구매 매출</th><th>광고수익률</th></tr></thead><tbody>" + metaRefs.map(r => "<tr><th scope='row'>"+r.name+"</th><td>"+r.spend+"</td><td>"+r.sales+"</td><td>"+r.roas+"</td></tr>").join("") + "</tbody></table>";
+      const table = "<table class='zz-table'><thead><tr><th>사례</th><th>광고비</th><th>구매 매출</th><th>광고수익률</th></tr></thead><tbody>" + metaRefs.map(r => "<tr><th scope='row'>"+r.name+"</th><td>"+baCell(r.spend)+"</td><td>"+baCell(r.sales)+"</td><td>"+baCell(r.roas)+"</td></tr>").join("") + "</tbody></table>";
       const picker = "<div class='zz-refs' role='group' aria-label='사례 선택'>" + metaRefs.map((r,i) => "<button type='button' data-ref='"+i+"' aria-pressed='"+(i===0)+"'>"+r.name+"</button>").join("") + "</div>";
       open("메타 운영 사례 3개","메타 광고관리자","<p>각 화면에 보이는 캠페인의 합계입니다. 사례를 고르면 아래에서 원본 화면을 볼 수 있습니다.</p>"+table+picker,metaSources(metaRefs[0]),["운영 전","운영 후"]);
       field("summary").querySelectorAll(".zz-refs button").forEach(btn => btn.onclick = () => {
