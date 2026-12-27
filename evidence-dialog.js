@@ -108,10 +108,10 @@
   });
   const baCell = v => { const i = v.indexOf(" → "); return i < 0 ? v : "<span class='nw'>"+v.slice(0,i)+"</span> <span class='nw'>→ "+v.slice(i+3)+"</span>"; };
   const nvRefs = [
-    {name:"검색·GFA", src:["/media/naver-admgr/admgr-before-wm.webp?v=5","/media/naver-admgr/admgr-after-wm.webp?v=5"], spend:"1,589만 → 2,767만", sales:"1.03억 → 5.61억", roas:"647% → 729%"},
     {name:"가전", src:["/media/naver-ref/appliance-before-wm.webp?v=1","/media/naver-ref/appliance-after-wm.webp?v=1"], spend:"250만 → 1,207만", sales:"4,770만 → 13.43억", roas:"1,911% → 11,131%"},
     {name:"완구", src:["/media/naver-ref/toy-before-wm.webp?v=1","/media/naver-ref/toy-after-wm.webp?v=1"], spend:"788만 → 2,662만", sales:"5,668만 → 3.35억", roas:"719% → 1,257%"},
-    {name:"위생용품", src:["/media/naver-ref/care-before-wm.webp?v=1","/media/naver-ref/care-after-wm.webp?v=1"], spend:"754만 → 2,312만", sales:"1,850만 → 1.90억", roas:"245% → 821%"}
+    {name:"위생용품", src:["/media/naver-ref/care-before-wm.webp?v=1","/media/naver-ref/care-after-wm.webp?v=1"], spend:"754만 → 2,312만", sales:"1,850만 → 1.90억", roas:"245% → 821%"},
+    {name:"검색·GFA", src:["/media/naver-admgr/admgr-before-wm.webp?v=5","/media/naver-admgr/admgr-after-wm.webp?v=5"], spend:"1,589만 → 2,767만", sales:"1.03억 → 5.61억", roas:"647% → 729%"}
   ];
   function nvSources(ref) {
     return [{url:ref.src[0],caption:ref.name+" · 운영 전 광고관리자 화면"},{url:ref.src[1],caption:ref.name+" · 운영 후 광고관리자 화면"}];
