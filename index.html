@@ -2158,6 +2158,12 @@
   .result-platform-row[data-platform="zigzag"] .result-card { border-left: 3px solid var(--zigzag); }
   .result-platform-row[data-platform="coupang"] .result-card { border-left: 3px solid var(--coupang); }
   .result-platform-row[data-platform="ohouse"] .result-card { border-left: 3px solid var(--todayhome); }
+  .result-platform-row[data-platform="meta"] .result-card { border-left: 3px solid #1257c9; }
+  .result-platform-row[data-platform="meta"] .result-card:hover .rc-title { color: #0b3f99; }
+  .rc-tag.m { background: #EAF1FD; color: #0b3f99; }
+  .rc-proof-btn { align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--brand); background: #fff; border: 1px solid var(--line-strong); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: border-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out); }
+  .rc-proof-btn:hover { border-color: var(--brand); }
+  @media (max-width: 720px) { .rc-proof-btn { min-height: 44px; padding: 10px 16px; } }
   /* hover 시 rc-title 색상도 플랫폼별 분리 */
   .result-platform-row[data-platform="naver"] .result-card:hover .rc-title { color: var(--naver-dark); }
   .result-platform-row[data-platform="zigzag"] .result-card:hover .rc-title { color: var(--zigzag-dark); }
@@ -3048,7 +3054,7 @@
 </style>
 <link rel="stylesheet" href="/evidence-dialog.css?v=20261227-nv5">
 <link rel="stylesheet" href="/marketing-os.css?v=8">
-<script src="/evidence-dialog.js?v=20261227-nv7" defer></script>
+<script src="/evidence-dialog.js?v=20261227-nv8" defer></script>
 <script src="/blog/post-list.js?v=20261226" defer></script>
 <script src="/reply-date.js?v=20261226" defer></script>
 <script src="/contact-phone.js?v=20261226" defer></script>
@@ -3639,7 +3645,7 @@
     <div class="section-head">
       <span class="eyebrow dual">RESULTS</span>
       <h2>사례별 대행 전후 비교</h2>
-      <p class="section-sub">네이버·지그재그·에이블리·쿠팡·오늘의집 사례를 매체별로 볼 수 있습니다.</p>
+      <p class="section-sub">네이버·지그재그·에이블리·메타·쿠팡·오늘의집 사례를 매체별로 볼 수 있습니다.</p>
     </div>
 
     <p class="result-method"><strong>수치 기준</strong><span class="sentence">광고수익률(ROAS)은 전환매출을 광고비로 나눈 값입니다.</span><span class="sentence">전환매출은 광고를 통해 기록된 매출입니다.</span><span class="sentence">카드의 연도는 운영 시점입니다. 비교 기간과 집행액은 공개된 자료가 있는 경우에만 표시합니다.</span></p>
@@ -3649,6 +3655,7 @@
       <button type="button" class="rf-tab is-active" role="tab" aria-selected="true" tabindex="0" data-filter="all">전체</button>
       <button type="button" class="rf-tab" role="tab" aria-selected="false" tabindex="-1" data-filter="naver">네이버</button>
       <button type="button" class="rf-tab" role="tab" aria-selected="false" tabindex="-1" data-filter="zigzag">지그재그·에이블리</button>
+      <button type="button" class="rf-tab" role="tab" aria-selected="false" tabindex="-1" data-filter="meta">메타</button>
       <button type="button" class="rf-tab" role="tab" aria-selected="false" tabindex="-1" data-filter="coupang">쿠팡</button>
       <button type="button" class="rf-tab" role="tab" aria-selected="false" tabindex="-1" data-filter="ohouse">오늘의집</button>
     </div>
@@ -3667,12 +3674,11 @@
             <span class="rc-tag n">NAVER</span>
             <span class="rc-cat">가전</span>
           </div>
-          <div class="rc-title"><span class="mobile-line">광고비를 약 5배 늘리는 동안</span> <span class="mobile-line">전환매출은 28배로 늘었습니다.</span></div>
-          <p class="rc-detail">광고관리자 캠페인 17개 합계입니다. 운영 전후 원본 화면은 맨 위 네이버 카드에서 볼 수 있습니다.</p>
+          <div class="rc-title"><span class="mobile-line">광고비를 약 4.8배 늘리며</span> <span class="mobile-line">전환매출을 28배로 키웠습니다.</span></div>
+          <p class="rc-detail">광고관리자 캠페인 17개 합계입니다.</p>
           <div class="rc-approach">
             <span class="rc-chip">쇼핑검색·ADVoost 쇼핑</span>
             <span class="rc-chip">캠페인 17개 합계</span>
-            <span class="rc-chip">광고관리자 원본 공개</span>
           </div>
           <hr class="rc-divider">
           <div class="rc-metrics">
@@ -3698,6 +3704,7 @@
               <span class="rc-delta">+383%</span>
             </div>
           </div>
+          <button type="button" class="rc-proof-btn nv-open" data-ref="가전">광고관리자 화면 보기 <span aria-hidden="true">→</span></button>
         </div>
 
         <div class="result-card">
@@ -3705,12 +3712,11 @@
             <span class="rc-tag n">NAVER</span>
             <span class="rc-cat">위생용품</span>
           </div>
-          <div class="rc-title"><span class="mobile-line">광고수익률을 218%에서</span> <span class="mobile-line">821%로 끌어올렸습니다.</span></div>
-          <p class="rc-detail">광고관리자 캠페인 17개 합계입니다. 운영 전후 원본 화면은 맨 위 네이버 카드에서 볼 수 있습니다.</p>
+          <div class="rc-title"><span class="mobile-line">광고비를 약 2.5배 늘리며</span> <span class="mobile-line">전환매출을 9.5배로 키웠습니다.</span></div>
+          <p class="rc-detail">광고관리자 캠페인 17개 합계입니다.</p>
           <div class="rc-approach">
             <span class="rc-chip">검색광고·디스플레이</span>
             <span class="rc-chip">캠페인 17개 합계</span>
-            <span class="rc-chip">광고관리자 원본 공개</span>
           </div>
           <hr class="rc-divider">
           <div class="rc-metrics">
@@ -3736,6 +3742,7 @@
               <span class="rc-delta">+152%</span>
             </div>
           </div>
+          <button type="button" class="rc-proof-btn nv-open" data-ref="위생용품">광고관리자 화면 보기 <span aria-hidden="true">→</span></button>
         </div>
 
         <div class="result-card featured-case-target" id="case-naver-total">
@@ -3744,11 +3751,10 @@
             <span class="rc-cat">패션</span>
           </div>
           <div class="rc-title"><span class="mobile-line">광고비를 약 1.8배 늘리며</span> <span class="mobile-line">전환매출을 9.1배로 키웠습니다.</span></div>
-          <p class="rc-detail">광고관리자 캠페인 18개 합계입니다. 운영 전후 원본 화면은 맨 위 네이버 카드에서 볼 수 있습니다.</p>
+          <p class="rc-detail">광고관리자 캠페인 18개 합계입니다.</p>
           <div class="rc-approach">
             <span class="rc-chip">검색광고·디스플레이 통합</span>
             <span class="rc-chip">캠페인 18개 합계</span>
-            <span class="rc-chip">광고관리자 원본 공개</span>
           </div>
           <hr class="rc-divider">
           <div class="rc-metrics">
@@ -3774,6 +3780,7 @@
               <span class="rc-delta">+82%</span>
             </div>
           </div>
+          <button type="button" class="rc-proof-btn nv-open" data-ref="패션">광고관리자 화면 보기 <span aria-hidden="true">→</span></button>
         </div>
 
         <div class="result-card">
@@ -3782,11 +3789,10 @@
             <span class="rc-cat">완구</span>
           </div>
           <div class="rc-title"><span class="mobile-line">광고비를 약 3.4배 늘리며</span> <span class="mobile-line">전환매출을 5.9배로 키웠습니다.</span></div>
-          <p class="rc-detail">광고관리자 캠페인 16개 합계입니다. 운영 전후 원본 화면은 맨 위 네이버 카드에서 볼 수 있습니다.</p>
+          <p class="rc-detail">광고관리자 캠페인 16개 합계입니다.</p>
           <div class="rc-approach">
             <span class="rc-chip">쇼핑검색·파워링크</span>
             <span class="rc-chip">캠페인 16개 합계</span>
-            <span class="rc-chip">광고관리자 원본 공개</span>
           </div>
           <hr class="rc-divider">
           <div class="rc-metrics">
@@ -3812,6 +3818,7 @@
               <span class="rc-delta">+238%</span>
             </div>
           </div>
+          <button type="button" class="rc-proof-btn nv-open" data-ref="완구">광고관리자 화면 보기 <span aria-hidden="true">→</span></button>
         </div>
 
         <div class="result-card">
@@ -3888,7 +3895,7 @@
             <span class="rc-cat">여성패션</span>
             <span class="rc-period">2024.12 → 2025.01</span>
           </div>
-          <div class="rc-title"><span class="mobile-line">타깃을 세분화하고</span> <span class="mobile-line">소재와 예산 배분을 조정했습니다.</span></div>
+          <div class="rc-title"><span class="mobile-line">광고비를 약 1.2배 늘리며</span> <span class="mobile-line">전환매출을 1.9배로 키웠습니다.</span></div>
           <p class="rc-detail">타깃을 나눠 반응을 확인하고, 타깃별로 소재를 다변화하며 예산을 확대했습니다.</p>
           <div class="rc-approach">
             <span class="rc-chip">타깃 세그먼트 세분화</span>
@@ -3898,13 +3905,6 @@
           <hr class="rc-divider">
           <div class="rc-metrics">
             <div class="rc-row">
-              <span class="rc-label">광고수익률</span>
-              <span class="rc-before">624%</span>
-              <span class="rc-sep">→</span>
-              <span class="rc-after">1,011%</span>
-              <span class="rc-delta">+62%</span>
-            </div>
-            <div class="rc-row">
               <span class="rc-label">전환매출</span>
               <span class="rc-before">4.40억원</span>
               <span class="rc-sep">→</span>
@@ -3912,13 +3912,21 @@
               <span class="rc-delta">+92%</span>
             </div>
             <div class="rc-row">
-              <span class="rc-label">클릭률</span>
-              <span class="rc-before">1.8%</span>
+              <span class="rc-label">광고수익률</span>
+              <span class="rc-before">624%</span>
               <span class="rc-sep">→</span>
-              <span class="rc-after">3.1%</span>
-              <span class="rc-delta">+1.3%p</span>
+              <span class="rc-after">1,011%</span>
+              <span class="rc-delta">+62%</span>
+            </div>
+            <div class="rc-row">
+              <span class="rc-label">광고비</span>
+              <span class="rc-before">7,054만원</span>
+              <span class="rc-sep">→</span>
+              <span class="rc-after">8,371만원</span>
+              <span class="rc-delta">+19%</span>
             </div>
           </div>
+          <button type="button" class="rc-proof-btn zz-open" data-ref="여성패션">광고관리자 화면 보기 <span aria-hidden="true">→</span></button>
         </div>
 
         <div class="result-card">
@@ -3927,7 +3935,7 @@
             <span class="rc-cat">패션 잡화</span>
             <span class="rc-period">2025.04 → 2025.06</span>
           </div>
-          <div class="rc-title"><span class="mobile-line">카테고리마다 입찰과 ROAS 목표를</span> <span class="mobile-line">따로 설정했습니다.</span></div>
+          <div class="rc-title"><span class="mobile-line">광고비를 약 1.3배 늘리며</span> <span class="mobile-line">전환매출을 2.3배로 키웠습니다.</span></div>
           <p class="rc-detail"><span class="mobile-line">서로 다른 상품군에 같은 목표를 적용하지 않도록</span> <span class="mobile-line">카테고리별 운영 기준을 분리했습니다.</span></p>
           <div class="rc-approach">
             <span class="rc-chip">카테고리별 입찰 분리</span>
@@ -3937,13 +3945,6 @@
           <hr class="rc-divider">
           <div class="rc-metrics">
             <div class="rc-row">
-              <span class="rc-label">광고수익률</span>
-              <span class="rc-before">567%</span>
-              <span class="rc-sep">→</span>
-              <span class="rc-after">1,007%</span>
-              <span class="rc-delta">+78%</span>
-            </div>
-            <div class="rc-row">
               <span class="rc-label">전환매출</span>
               <span class="rc-before">2.39억원</span>
               <span class="rc-sep">→</span>
@@ -3951,23 +3952,31 @@
               <span class="rc-delta">+130%</span>
             </div>
             <div class="rc-row">
-              <span class="rc-label">클릭률</span>
-              <span class="rc-before">2.0%</span>
+              <span class="rc-label">광고수익률</span>
+              <span class="rc-before">567%</span>
               <span class="rc-sep">→</span>
-              <span class="rc-after">3.4%</span>
-              <span class="rc-delta">+1.4%p</span>
+              <span class="rc-after">1,007%</span>
+              <span class="rc-delta">+78%</span>
+            </div>
+            <div class="rc-row">
+              <span class="rc-label">광고비</span>
+              <span class="rc-before">4,217만원</span>
+              <span class="rc-sep">→</span>
+              <span class="rc-after">5,463만원</span>
+              <span class="rc-delta">+30%</span>
             </div>
           </div>
+          <button type="button" class="rc-proof-btn zz-open" data-ref="패션 잡화">광고관리자 화면 보기 <span aria-hidden="true">→</span></button>
         </div>
 
-        <div class="result-card" data-featured="3">
+        <div class="result-card">
           <div class="rc-header">
             <span class="rc-tag z">에이블리</span>
             <span class="rc-cat">일상복</span>
             <span class="rc-period">2025.10 → 2025.11</span>
           </div>
-          <div class="rc-title"><span class="mobile-line">신규 고객 타깃을 확장하고</span> <span class="mobile-line">시즌 상품에 맞춰 소재를 바꿨습니다.</span></div>
-          <p class="rc-detail"><span class="mobile-line">새 고객층으로 노출 범위를 넓히면서 시즌 상품 소재를 교체한 뒤,</span> <span class="mobile-line">전환매출이 8,842만 원에서 1.94억 원으로 증가했습니다.</span></p>
+          <div class="rc-title"><span class="mobile-line">광고비를 약 2배 늘리며</span> <span class="mobile-line">전환매출을 2.2배로 키웠습니다.</span></div>
+          <p class="rc-detail">새 고객층으로 노출 범위를 넓히면서 시즌 상품 소재를 교체했습니다.</p>
           <div class="rc-approach">
             <span class="rc-chip">시즌 컬렉션 연동</span>
             <span class="rc-chip">신규 유저 타깃 확장</span>
@@ -3976,6 +3985,13 @@
           <hr class="rc-divider">
           <div class="rc-metrics">
             <div class="rc-row">
+              <span class="rc-label">전환매출</span>
+              <span class="rc-before">8,842만원</span>
+              <span class="rc-sep">→</span>
+              <span class="rc-after">1.94억원</span>
+              <span class="rc-delta">+120%</span>
+            </div>
+            <div class="rc-row">
               <span class="rc-label">광고수익률</span>
               <span class="rc-before">661%</span>
               <span class="rc-sep">→</span>
@@ -3983,20 +3999,139 @@
               <span class="rc-delta">+8%</span>
             </div>
             <div class="rc-row">
-              <span class="rc-label">전환매출</span>
-              <span class="rc-before">8,842만원</span>
+              <span class="rc-label">광고비</span>
+              <span class="rc-before">1,338만원</span>
               <span class="rc-sep">→</span>
-              <span class="rc-after">1.94억원</span>
-              <span class="rc-delta">+119%</span>
-            </div>
-            <div class="rc-row">
-              <span class="rc-label">클릭률</span>
-              <span class="rc-before">2.1%</span>
-              <span class="rc-sep">→</span>
-              <span class="rc-after">3.6%</span>
-              <span class="rc-delta">+1.5%p</span>
+              <span class="rc-after">2,715만원</span>
+              <span class="rc-delta">+103%</span>
             </div>
           </div>
+          <button type="button" class="rc-proof-btn zz-open" data-ref="일상복">광고관리자 화면 보기 <span aria-hidden="true">→</span></button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 메타 -->
+    <div class="result-platform-row" data-platform="meta">
+      <div class="result-platform-lbl">
+        <span class="rc-tag m">META</span>
+        <span class="rpl-name">메타 광고</span>
+      </div>
+      <div class="result-grid">
+
+        <div class="result-card featured-case-target" id="case-meta-daily" data-featured="3">
+          <div class="rc-header">
+            <span class="rc-tag m">META</span>
+            <span class="rc-cat">데일리웨어</span>
+          </div>
+          <div class="rc-title"><span class="mobile-line">광고비를 약 7.9배 늘리며</span> <span class="mobile-line">구매 매출을 20배로 키웠습니다.</span></div>
+          <p class="rc-detail">광고관리자 화면에 보이는 캠페인의 합계입니다.</p>
+          <div class="rc-approach">
+            <span class="rc-chip">웹사이트 구매 기준</span>
+            <span class="rc-chip">캠페인 합계</span>
+          </div>
+          <hr class="rc-divider">
+          <div class="rc-metrics">
+            <div class="rc-row">
+              <span class="rc-label">구매 매출</span>
+              <span class="rc-before">2,052만원</span>
+              <span class="rc-sep">→</span>
+              <span class="rc-after">4.18억원</span>
+              <span class="rc-delta">+1,934%</span>
+            </div>
+            <div class="rc-row">
+              <span class="rc-label">광고수익률</span>
+              <span class="rc-before">145%</span>
+              <span class="rc-sep">→</span>
+              <span class="rc-after">372%</span>
+              <span class="rc-delta">+156%</span>
+            </div>
+            <div class="rc-row">
+              <span class="rc-label">광고비</span>
+              <span class="rc-before">1,415만원</span>
+              <span class="rc-sep">→</span>
+              <span class="rc-after">1.12억원</span>
+              <span class="rc-delta">+694%</span>
+            </div>
+          </div>
+          <button type="button" class="rc-proof-btn meta-open" data-ref="데일리웨어">광고관리자 화면 보기 <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="result-card">
+          <div class="rc-header">
+            <span class="rc-tag m">META</span>
+            <span class="rc-cat">뷰티</span>
+          </div>
+          <div class="rc-title"><span class="mobile-line">광고비를 약 7.3배 늘리며</span> <span class="mobile-line">구매 매출을 18.8배로 키웠습니다.</span></div>
+          <p class="rc-detail">광고관리자 화면에 보이는 캠페인의 합계입니다.</p>
+          <div class="rc-approach">
+            <span class="rc-chip">웹사이트 구매 기준</span>
+            <span class="rc-chip">캠페인 합계</span>
+          </div>
+          <hr class="rc-divider">
+          <div class="rc-metrics">
+            <div class="rc-row">
+              <span class="rc-label">구매 매출</span>
+              <span class="rc-before">2,532만원</span>
+              <span class="rc-sep">→</span>
+              <span class="rc-after">4.75억원</span>
+              <span class="rc-delta">+1,775%</span>
+            </div>
+            <div class="rc-row">
+              <span class="rc-label">광고수익률</span>
+              <span class="rc-before">148%</span>
+              <span class="rc-sep">→</span>
+              <span class="rc-after">381%</span>
+              <span class="rc-delta">+158%</span>
+            </div>
+            <div class="rc-row">
+              <span class="rc-label">광고비</span>
+              <span class="rc-before">1,713만원</span>
+              <span class="rc-sep">→</span>
+              <span class="rc-after">1.25억원</span>
+              <span class="rc-delta">+627%</span>
+            </div>
+          </div>
+          <button type="button" class="rc-proof-btn meta-open" data-ref="뷰티">광고관리자 화면 보기 <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="result-card">
+          <div class="rc-header">
+            <span class="rc-tag m">META</span>
+            <span class="rc-cat">패션</span>
+          </div>
+          <div class="rc-title"><span class="mobile-line">광고비를 약 4.5배 늘리며</span> <span class="mobile-line">구매 매출을 12.7배로 키웠습니다.</span></div>
+          <p class="rc-detail">광고관리자 화면에 보이는 캠페인의 합계입니다.</p>
+          <div class="rc-approach">
+            <span class="rc-chip">웹사이트 구매 기준</span>
+            <span class="rc-chip">캠페인 합계</span>
+          </div>
+          <hr class="rc-divider">
+          <div class="rc-metrics">
+            <div class="rc-row">
+              <span class="rc-label">구매 매출</span>
+              <span class="rc-before">2,889만원</span>
+              <span class="rc-sep">→</span>
+              <span class="rc-after">3.68억원</span>
+              <span class="rc-delta">+1,174%</span>
+            </div>
+            <div class="rc-row">
+              <span class="rc-label">광고수익률</span>
+              <span class="rc-before">126%</span>
+              <span class="rc-sep">→</span>
+              <span class="rc-after">361%</span>
+              <span class="rc-delta">+186%</span>
+            </div>
+            <div class="rc-row">
+              <span class="rc-label">광고비</span>
+              <span class="rc-before">2,290만원</span>
+              <span class="rc-sep">→</span>
+              <span class="rc-after">1.02억원</span>
+              <span class="rc-delta">+345%</span>
+            </div>
+          </div>
+          <button type="button" class="rc-proof-btn meta-open" data-ref="패션">광고관리자 화면 보기 <span aria-hidden="true">→</span></button>
         </div>
 
       </div>
