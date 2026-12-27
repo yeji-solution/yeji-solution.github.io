@@ -109,9 +109,9 @@
   const baCell = v => { const i = v.indexOf(" → "); return i < 0 ? v : "<span class='nw'>"+v.slice(0,i)+"</span> <span class='nw'>→ "+v.slice(i+3)+"</span>"; };
   const nvRefs = [
     {name:"가전", src:["/media/naver-ref/appliance-before-wm.webp?v=1","/media/naver-ref/appliance-after-wm.webp?v=1"], spend:"250만 → 1,207만", sales:"4,770만 → 13.43억", roas:"1,911% → 11,131%"},
-    {name:"완구", src:["/media/naver-ref/toy-before-wm.webp?v=1","/media/naver-ref/toy-after-wm.webp?v=1"], spend:"788만 → 2,662만", sales:"5,668만 → 3.35억", roas:"719% → 1,257%"},
     {name:"위생용품", src:["/media/naver-ref/care-before-wm.webp?v=1","/media/naver-ref/care-after-wm.webp?v=1"], spend:"754만 → 2,312만", sales:"1,850만 → 1.90억", roas:"245% → 821%"},
-    {name:"검색·GFA", src:["/media/naver-admgr/admgr-before-wm.webp?v=5","/media/naver-admgr/admgr-after-wm.webp?v=5"], spend:"1,589만 → 2,767만", sales:"1.03억 → 5.61억", roas:"647% → 729%"}
+    {name:"패션", src:["/media/naver-ref/fashion-before-wm.webp?v=1","/media/naver-ref/fashion-after-wm.webp?v=1"], spend:"3,966만 → 7,205만", sales:"1.60억 → 14.56억", roas:"403% → 2,021%"},
+    {name:"완구", src:["/media/naver-ref/toy-before-wm.webp?v=1","/media/naver-ref/toy-after-wm.webp?v=1"], spend:"788만 → 2,662만", sales:"5,668만 → 3.35억", roas:"719% → 1,257%"}
   ];
   function nvSources(ref) {
     return [{url:ref.src[0],caption:ref.name+" · 운영 전 광고관리자 화면"},{url:ref.src[1],caption:ref.name+" · 운영 후 광고관리자 화면"}];
@@ -124,7 +124,7 @@
       caseIndex = -1;
       gallery = [];
       const first = Math.max(0, nvRefs.findIndex(r => r.name === trigger.dataset.ref));
-      const table = "<table class='zz-table'><thead><tr><th>사례</th><th>광고비</th><th>전환매출</th><th>광고수익률</th></tr></thead><tbody>" + nvRefs.map(r => "<tr><th scope='row'>"+r.name+"</th><td>"+baCell(r.spend)+"</td><td>"+baCell(r.sales)+"</td><td>"+baCell(r.roas)+"</td></tr>").join("") + "</tbody></table>";
+      const table = "<table class='zz-table'><thead><tr><th>사례</th><th>광고비</th><th>총 전환매출</th><th>총 광고수익률</th></tr></thead><tbody>" + nvRefs.map(r => "<tr><th scope='row'>"+r.name+"</th><td>"+baCell(r.spend)+"</td><td>"+baCell(r.sales)+"</td><td>"+baCell(r.roas)+"</td></tr>").join("") + "</tbody></table>";
       const picker = "<div class='zz-refs' role='group' aria-label='사례 선택'>" + nvRefs.map((r,i) => "<button type='button' data-ref='"+i+"' aria-pressed='"+(i===first)+"'>"+r.name+"</button>").join("") + "</div>";
       open("네이버 운영 사례 4개","네이버 광고관리자","<p>각 화면의 캠페인 합계 행입니다. 사례를 고르면 아래에서 원본 화면을 볼 수 있습니다.</p>"+table+picker,nvSources(nvRefs[first]),["운영 전","운영 후"]);
       field("summary").querySelectorAll(".zz-refs button").forEach(btn => btn.onclick = () => {
