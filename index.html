@@ -3053,9 +3053,9 @@
 .report-example dl {display:grid;grid-template-columns:auto 1fr;gap:8px 14px}.report-example dt {font-weight:700}.report-example dd {margin:0}
 @media(max-width:720px){.case-panels,.hub-grid {grid-template-columns:1fr}.report-example dl {display:block}.report-example dt:not(:first-child){margin-top:10px}}
 </style>
-<link rel="stylesheet" href="/evidence-dialog.css?v=20261227-nv5">
+<link rel="stylesheet" href="/evidence-dialog.css?v=20261227-mobile1">
 <link rel="stylesheet" href="/marketing-os.css?v=8">
-<script src="/evidence-dialog.js?v=20261227-meta11" defer></script>
+<script src="/evidence-dialog.js?v=20261227-mobile1" defer></script>
 <script src="/blog/post-list.js?v=20261226" defer></script>
 <script src="/reply-date.js?v=20261226" defer></script>
 <script src="/contact-phone.js?v=20261226" defer></script>
@@ -3236,14 +3236,26 @@
   .hero-proofs .hero-proof-rows > span { padding: 10px 11px; }
   .hero-proofs .hero-proof-row-value strong { font-size: 16.5px; }
 }
+.hero-proofs-nav { display: none; }
 @media (max-width: 959px) {
-  .hero-proofs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(300px, 58%); gap: 12px; margin-right: -32px; padding: 4px 32px 10px 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .hero-proofs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(300px, 62%); gap: 12px; margin-right: 0; padding: 4px 0 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; scrollbar-width: none; overscroll-behavior-x: contain; }
   .hero-proofs::-webkit-scrollbar { display: none; }
-  .hero-proofs .hero-proof { scroll-snap-align: start; grid-template-rows: auto auto auto 1fr auto; }
+  .hero-proofs .hero-proof { scroll-snap-align: start; scroll-snap-stop: always; grid-template-rows: auto auto auto 1fr auto; }
+  .hero-proofs-nav { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+  .hpn-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid #cfdbec; border-radius: 50%; background: #fff; color: #203d69; cursor: pointer; box-shadow: 0 2px 8px #172b4814; }
+  .hpn-btn:hover:not(:disabled) { border-color: var(--brand); background: #f3f6fb; }
+  .hpn-btn:disabled { opacity: .35; cursor: default; }
+  .hpn-dots { display: flex; align-items: center; }
+  .hpn-dots button { position: relative; width: 28px; height: 40px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .hpn-dots button::before { content: ""; position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; border-radius: 999px; background: #c3d0e4; transform: translate(-50%, -50%); transition: width .18s, background .18s; }
+  .hpn-dots button[aria-selected="true"]::before { width: 22px; background: var(--brand); }
+  .hpn-count { min-width: 36px; color: #52617a; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: left; }
+  .hpn-btn:focus-visible, .hpn-dots button:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
 }
 @media (max-width: 720px) {
-  .hero-proofs { grid-auto-columns: 86%; margin-right: -20px; padding-right: 20px; }
+  .hero-proofs { grid-auto-columns: calc(100% - 40px); gap: 12px; }
 }
+@media (prefers-reduced-motion: reduce) { .hpn-dots button::before { transition: none; } }
 </style>
 </head>
 <body>
@@ -3339,6 +3351,16 @@
         </span>
         <button type="button" class="hero-proof-btn meta-open" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14h10M7 17h6"/></svg>광고관리자 화면 보기</button>
       </div>
+    </div>
+    <div class="hero-proofs-nav" aria-label="매체별 성과 카드 넘기기">
+      <button type="button" class="hpn-btn hpn-prev" aria-label="이전 성과 카드" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+      <div class="hpn-dots" role="tablist" aria-label="네이버·지그재그·메타 성과 카드">
+        <button type="button" role="tab" aria-selected="true" aria-label="네이버 성과 카드 보기"></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="지그재그 성과 카드 보기"></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="메타 성과 카드 보기"></button>
+      </div>
+      <span class="hpn-count" aria-live="polite">1 / 3</span>
+      <button type="button" class="hpn-btn hpn-next" aria-label="다음 성과 카드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
     </div>
     <div class="hero-experience">
       <h2>숫자로 보는 운영 경험</h2>
@@ -4940,7 +4962,7 @@
   </div>
   <div class="ed-tools"><strong id="evidence-caption"></strong></div>
   <div class="ed-stage">
-    <div class="ed-image"><img id="evidence-image" alt=""></div>
+    <div class="ed-image"><img id="evidence-image" alt=""><span class="ed-zoom-hint" id="evidence-zoom-hint" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>확대해서 보기</span></div>
     <nav id="evidence-browse" aria-label="같은 매체의 광고 소재" hidden>
       <button type="button" aria-label="이전 소재" title="이전 소재"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
       <span id="evidence-count" aria-live="polite"></span>
@@ -5276,6 +5298,27 @@
   }
 })();
 </script>
+
+<!-- CAPTURE ZOOM VIEWER -->
+<dialog id="zoom-dialog" aria-labelledby="zoom-caption">
+  <div class="zv-bar">
+    <strong id="zoom-caption"></strong>
+    <button type="button" id="zoom-close" aria-label="확대 보기 닫기">닫기 ×</button>
+  </div>
+  <div class="zv-stage" id="zoom-stage">
+    <img id="zoom-image" alt="">
+  </div>
+  <div class="zv-controls">
+    <div class="zv-group zv-switch" id="zoom-switch" role="group" aria-label="운영 전후 화면 전환" hidden></div>
+    <div class="zv-group zv-zoom" role="group" aria-label="확대 축소">
+      <button type="button" id="zoom-out" aria-label="축소">−</button>
+      <output id="zoom-level" aria-live="polite">100%</output>
+      <button type="button" id="zoom-in" aria-label="확대">+</button>
+      <button type="button" id="zoom-original">원본 100%</button>
+      <button type="button" id="zoom-fit">화면 맞춤</button>
+    </div>
+  </div>
+</dialog>
 
 <!-- CERTIFICATE LIGHTBOX -->
 <div class="cert-lightbox" id="certLightbox" role="dialog" aria-modal="true" aria-labelledby="certLightboxCaption">
@@ -5981,6 +6024,21 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{const el=en.target;if(en.i
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>els.forEach(el=>{el.dataset.final=el.textContent;el.setAttribute('aria-label',el.textContent);
 el.style.display='inline-block';el.style.minWidth=Math.ceil(el.getBoundingClientRect().width)+'px';
 el.textContent=fmt(+el.dataset.countFrom,el.dataset.countFmt);io.observe(el);}));})();
+</script>
+<script>
+(()=>{const track=document.querySelector('.hero-proofs'),nav=document.querySelector('.hero-proofs-nav');
+if(!track||!nav)return;const cards=[...track.querySelectorAll('.hero-proof')];if(cards.length<2)return;
+const dots=[...nav.querySelectorAll('.hpn-dots button')],prev=nav.querySelector('.hpn-prev'),next=nav.querySelector('.hpn-next'),count=nav.querySelector('.hpn-count');
+const cardLeft=c=>c.getBoundingClientRect().left-track.getBoundingClientRect().left+track.scrollLeft;
+const nearest=()=>{let best=0,min=Infinity;cards.forEach((c,i)=>{const d=Math.abs(cardLeft(c)-track.scrollLeft);if(d<min){min=d;best=i;}});return best;};
+const setActive=i=>{dots.forEach((d,k)=>{const on=k===i;d.setAttribute('aria-selected',String(on));d.tabIndex=on?0:-1;});prev.disabled=i===0;next.disabled=i===cards.length-1;count.textContent=(i+1)+' / '+cards.length;};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const goTo=i=>{i=Math.max(0,Math.min(cards.length-1,i));setActive(i);track.scrollTo({left:cardLeft(cards[i]),behavior:still?'auto':'smooth'});};
+let raf=0;track.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>setActive(nearest()));},{passive:true});
+dots.forEach((d,i)=>d.addEventListener('click',()=>goTo(i)));
+prev.addEventListener('click',()=>goTo(nearest()-1));next.addEventListener('click',()=>goTo(nearest()+1));
+window.addEventListener('resize',()=>setActive(nearest()));
+setActive(0);})();
 </script>
 </body>
 </html>
