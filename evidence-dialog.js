@@ -56,8 +56,20 @@
     rows.innerHTML = "";
     image.src = item.url;
     image.alt = item.caption;
+    markImage();
     field("caption").textContent = item.caption;
     Array.from(periods.children).forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+  }
+  function markImage() {
+    if (dialog.classList.contains("hub-preview")) {
+      image.removeAttribute("role");
+      image.removeAttribute("tabindex");
+      image.removeAttribute("aria-label");
+    } else {
+      image.setAttribute("role", "button");
+      image.tabIndex = 0;
+      image.setAttribute("aria-label", image.alt + " — 크게 보기");
+    }
   }
   function open(title, kind, html, items, labels) {
     const names = labels || ["대행 전 · 9월","대행 후 · 10월"];
@@ -197,4 +209,131 @@
   });
   field("close").onclick = () => dialog.close();
   dialog.addEventListener("click", e => { if(e.target === dialog) {const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();} });
+
+  // Capture zoom viewer: tap (or Enter on) the dialog image to read Naver / Zigzag / Meta captures large.
+  const zoomDialog = document.getElementById("zoom-dialog");
+  if (zoomDialog) {
+    const zvStage = document.getElementById("zoom-stage");
+    const zvImage = document.getElementById("zoom-image");
+    const zvCaption = document.getElementById("zoom-caption");
+    const zvSwitch = document.getElementById("zoom-switch");
+    const zvOut = document.getElementById("zoom-out");
+    const zvIn = document.getElementById("zoom-in");
+    const zvLevel = document.getElementById("zoom-level");
+    const zvFit = document.getElementById("zoom-fit");
+    const zvOriginal = document.getElementById("zoom-original");
+    const zvClose = document.getElementById("zoom-close");
+    const ZV_READ_WIDTH = 1200, ZV_MAX = 2.5;
+    let zvIndex = 0, zvScale = 1, zvFitScale = 1, zvReady = false;
+    const zvCalcFit = () => Math.max(0.05, Math.max(120, zvStage.clientWidth - 16) / (zvImage.naturalWidth || 1600));
+    function zvLayout(scale, keepCenter) {
+      const before = zvImage.getBoundingClientRect();
+      const prevW = before.width || 1, prevH = before.height || 1;
+      const cx = (zvStage.scrollLeft + zvStage.clientWidth / 2) / prevW;
+      const cy = (zvStage.scrollTop + zvStage.clientHeight / 2) / prevH;
+      zvScale = Math.max(zvFitScale, Math.min(ZV_MAX, scale));
+      const w = Math.round((zvImage.naturalWidth || 1600) * zvScale);
+      zvImage.style.setProperty("--zv-w", w + "px");
+      zvLevel.textContent = Math.round(zvScale * 100) + "%";
+      zvOut.disabled = zvScale <= zvFitScale * 1.001;
+      zvIn.disabled = zvScale >= ZV_MAX - 0.001;
+      if (keepCenter) {
+        const nh = zvImage.getBoundingClientRect().height || prevH;
+        zvStage.scrollLeft = Math.max(0, cx * w - zvStage.clientWidth / 2);
+        zvStage.scrollTop = Math.max(0, cy * nh - zvStage.clientHeight / 2);
+      }
+    }
+    function zvInitView() {
+      zvReady = true;
+      zvFitScale = zvCalcFit();
+      const read = Math.min(1, Math.max(zvFitScale, ZV_READ_WIDTH / (zvImage.naturalWidth || 1600)));
+      zvLayout(read, false);
+      zvStage.scrollLeft = 0;
+      zvStage.scrollTop = 0;
+    }
+    function zvMarkSwitch() {
+      zvSwitch.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === zvIndex)));
+    }
+    function zvShow(index) {
+      if (index < 0 || index >= sources.length) return;
+      zvIndex = index;
+      const item = sources[index];
+      zvReady = false;
+      zvImage.src = item.url;
+      zvImage.alt = item.caption;
+      zvCaption.textContent = item.caption;
+      zvMarkSwitch();
+      display(index);
+      zvStage.scrollLeft = 0;
+      zvStage.scrollTop = 0;
+      if (zvImage.complete && zvImage.naturalWidth) zvInitView();
+    }
+    function openZoom() {
+      if (!sources.length || dialog.classList.contains("hub-preview")) return;
+      zvIndex = Math.max(0, Math.min(sources.length - 1, current));
+      zvSwitch.innerHTML = "";
+      const labels = Array.from(periods.children).map(b => b.textContent);
+      sources.forEach((item, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = labels[i] || ("화면 " + (i + 1));
+        b.setAttribute("aria-pressed", String(i === zvIndex));
+        b.onclick = () => zvShow(i);
+        zvSwitch.appendChild(b);
+      });
+      zvSwitch.hidden = sources.length < 2;
+      zvCaption.textContent = sources[zvIndex].caption;
+      zvImage.alt = sources[zvIndex].caption;
+      zvImage.src = sources[zvIndex].url;
+      zvImage.style.removeProperty("--zv-w");
+      zvLevel.textContent = "100%";
+      zvOut.disabled = true;
+      zvIn.disabled = false;
+      zvReady = false;
+      if (!zoomDialog.open) zoomDialog.showModal();
+      zvStage.scrollLeft = 0;
+      zvStage.scrollTop = 0;
+      if (zvImage.complete && zvImage.naturalWidth) zvInitView();
+    }
+    zvImage.addEventListener("load", () => { if (zoomDialog.open) zvInitView(); });
+    zvClose.onclick = () => zoomDialog.close();
+    zoomDialog.addEventListener("close", () => { zvReady = false; if (dialog.open) image.focus(); });
+    zoomDialog.addEventListener("click", e => { if (e.target === zoomDialog) zoomDialog.close(); });
+    zvOut.onclick = () => zvLayout(zvScale / 1.35, true);
+    zvIn.onclick = () => zvLayout(zvScale * 1.35, true);
+    zvFit.onclick = () => { zvFitScale = zvCalcFit(); zvLayout(zvFitScale, false); zvStage.scrollLeft = 0; zvStage.scrollTop = 0; };
+    zvOriginal.onclick = () => zvLayout(1, true);
+    zoomDialog.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft" && sources.length > 1) { e.preventDefault(); zvShow(zvIndex - 1); }
+      else if (e.key === "ArrowRight" && sources.length > 1) { e.preventDefault(); zvShow(zvIndex + 1); }
+      else if (e.key === "+" || e.key === "=") { e.preventDefault(); zvLayout(zvScale * 1.35, true); }
+      else if (e.key === "-") { e.preventDefault(); zvLayout(zvScale / 1.35, true); }
+    });
+    // mouse drag pans; touch uses native scroll + pinch zoom (touch-action on .zv-stage)
+    let zvDrag = null;
+    zvStage.addEventListener("pointerdown", e => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      zvDrag = { x: e.clientX, y: e.clientY, l: zvStage.scrollLeft, t: zvStage.scrollTop };
+      zvStage.classList.add("dragging");
+      try { zvStage.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    zvStage.addEventListener("pointermove", e => {
+      if (!zvDrag) return;
+      zvStage.scrollLeft = zvDrag.l - (e.clientX - zvDrag.x);
+      zvStage.scrollTop = zvDrag.t - (e.clientY - zvDrag.y);
+    });
+    const zvEndDrag = () => { zvDrag = null; zvStage.classList.remove("dragging"); };
+    zvStage.addEventListener("pointerup", zvEndDrag);
+    zvStage.addEventListener("pointercancel", zvEndDrag);
+    zvImage.addEventListener("dragstart", e => e.preventDefault());
+    window.addEventListener("resize", () => {
+      if (!zoomDialog.open || !zvReady) return;
+      const wasFit = zvScale <= zvFitScale * 1.02;
+      zvFitScale = zvCalcFit();
+      zvLayout(wasFit ? zvFitScale : zvScale, !wasFit);
+    });
+    dialog.addEventListener("close", () => { if (zoomDialog.open) zoomDialog.close(); });
+    image.addEventListener("click", openZoom);
+    image.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openZoom(); } });
+  }
 })();
