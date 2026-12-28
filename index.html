@@ -3730,7 +3730,7 @@
           <button type="button" class="rc-proof-btn nv-open" data-ref="가전">광고관리자 화면 보기 <span aria-hidden="true">→</span></button>
         </div>
 
-        <div class="result-card">
+        <div class="result-card featured-case-target" id="case-naver-care">
           <div class="rc-header">
             <span class="rc-tag n">NAVER</span>
             <span class="rc-cat">위생용품</span>
@@ -3806,7 +3806,7 @@
           <button type="button" class="rc-proof-btn nv-open" data-ref="패션">광고관리자 화면 보기 <span aria-hidden="true">→</span></button>
         </div>
 
-        <div class="result-card">
+        <div class="result-card featured-case-target" id="case-naver-toy">
           <div class="rc-header">
             <span class="rc-tag n">NAVER</span>
             <span class="rc-cat">완구</span>
@@ -5886,6 +5886,8 @@
     var target;
     try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return; }
     if (!target) return;
+    // 접힌 목록 안의 사례로 바로 들어온 경우 목록을 펼친다
+    if (target.matches('.result-card') && target.closest('.results-collapsed')) document.getElementById('resultsToggle')?.click();
     var row = target.closest('.result-platform-row[hidden]');
     if (row) {
       var tab = Array.from(document.querySelectorAll('.rf-tab')).find(function (item) {
