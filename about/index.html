@@ -34,6 +34,15 @@
   .profile-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: 9px; font-weight: 700; }
   .profile-links a:first-child { color: #fff; background: var(--brand); border-color: var(--brand); }
   @media (max-width: 600px) { .profile-main { padding-top: 45px; } .profile-hero { grid-template-columns: 1fr 110px; gap: 16px; } .profile-photo { width: 110px; height: 145px; } .profile-hero p:not(.profile-kicker) { font-size: 15px; } }
+  main.profile-main, footer > .wrap { max-width: 1080px; }
+  .profile-hero { grid-template-columns: minmax(0, 1fr) 260px; gap: 56px; }
+  .profile-photo { width: 260px; height: auto; aspect-ratio: 804 / 1085; }
+  .profile-hero p:not(.profile-kicker) { max-width: 560px; word-break: keep-all; }
+  .profile-section { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 48px; padding: 44px 0; }
+  .profile-section h2 { grid-row: 1 / span 2; margin: 0; line-height: 1.45; word-break: keep-all; }
+  .profile-section p { grid-column: 2; word-break: keep-all; }
+  @media (max-width: 860px) { .profile-hero { grid-template-columns: minmax(0, 1fr) 180px; gap: 32px; } .profile-photo { width: 180px; } .profile-section { display: block; padding: 34px 0; } .profile-section h2 { margin-bottom: 14px; } }
+  @media (max-width: 600px) { .profile-hero { grid-template-columns: minmax(0, 1fr) 110px; gap: 16px; } .profile-photo { width: 110px; } }
 </style>
 <script type="application/ld+json">
 {
@@ -95,7 +104,7 @@ if (["#campaigns", "#insight-hub"].includes(location.hash)) {
     <p>운영 비중은 네이버 쪽을 가장 크게 두고 있습니다. 검색광고·쇼핑검색광고·파워링크·ADVoost까지 상품과 구매 의도에 맞춰 구조를 잡고, 지그재그는 2030 여성 타깃 상품에서 함께 운영합니다.</p>
   </section>
   <section class="profile-section">
-    <h2>공식 대행사의 기준 위에, 한 사람이 끝까지 책임지는 운영</h2>
+    <h2>공식 대행사의 기준 위에, 한&nbsp;사람이 끝까지 책임지는 운영</h2>
     <p>예지솔루션은 네이버·지그재그 공식 대행사입니다. 그 기준에 맞춰 계정을 관리하되, 상담한 사람이 직접 세팅하고 운영합니다. 맡긴 계정의 담당자가 중간에 바뀌지 않는다는 뜻입니다.</p>
     <p>계정 구조를 설계하고 키워드·타깃·소재를 점검합니다. 운영 중에는 전환 성과를 기준으로 입찰과 예산을 조정합니다.</p>
   </section>
